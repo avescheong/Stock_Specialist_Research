@@ -1,0 +1,114 @@
+{
+  "schema": "ssr_live_prices.v1",
+  "source": "SSR Studio v1.5.4 Baseline (Ready for GitHub Actions Daily Sync)",
+  "updated_utc": "2026-12-07 08:45 UTC",
+  "updated_myt": "2026-12-07 16:45 MYT",
+  "usd_myr": 4.1763,
+  "fresh_count": 17,
+  "counters": {
+    "5296_MRDIY": {
+      "symbol": "5296.KL",
+      "spot": 1.05,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "NASDAQ_NVDA": {
+      "symbol": "NVDA",
+      "spot": 138.81,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "NASDAQ_SPCX": {
+      "symbol": "SPCX",
+      "spot": 132.01,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "1155_MAYBANK": {
+      "symbol": "1155.KL",
+      "spot": 10.22,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "1023_CIMB": {
+      "symbol": "1023.KL",
+      "spot": 7.25,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "5285_SDGUTHRIE": {
+      "symbol": "5285.KL",
+      "spot": 5.85,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "1066_RHBBANK": {
+      "symbol": "1066.KL",
+      "spot": 7.42,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "1295_PBBANK": {
+      "symbol": "1295.KL",
+      "spot": 4.62,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "4197_SIME": {
+      "symbol": "4197.KL",
+      "spot": 2.06,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "5326_99SMART": {
+      "symbol": "5326.KL",
+      "spot": 3.36,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "5183_PCHEM": {
+      "symbol": "5183.KL",
+      "spot": 3.56,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "5819_HLBANK": {
+      "symbol": "5819.KL",
+      "spot": 21.0,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "5347_TENAGA": {
+      "symbol": "5347.KL",
+      "spot": 12.82,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "5238_AAGB": {
+      "symbol": "5238.KL",
+      "spot": 0.43,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    }
+  },
+  "etfs": {
+    "0828EA_GOLDETF": {
+      "symbol": "0828EA.KL",
+      "spot": 4.79,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "US_GLD": {
+      "symbol": "GLD",
+      "spot": 345.17,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    },
+    "US_SLV": {
+      "symbol": "SLV",
+      "spot": 41.48,
+      "day_chg_pct": 0.0,
+      "status": "seed"
+    }
+  }
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SSR Sovereign Research Studio v1.5.2 — Institutional Equity Research GUI</title>
+<title>SSR Sovereign Research Studio v1.5.4 — Institutional Equity Research GUI</title>
 <style>
   :root {
     --bg: #F5F7FA;
@@ -710,6 +710,44 @@
   }
   .font-scale-btn:hover { background: var(--surface-2); color: var(--text); }
 
+
+  /* === v1.5.4 TOUGH-CUSTOMER INNOVATIONS: DONUT, ETF SLEEVE, ARCH DIAGRAM === */
+  .pf-visual-row { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: center; }
+  @media (max-width: 780px) { .pf-visual-row { grid-template-columns: 1fr; } }
+  .pf-donut-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .pf-etf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  @media (max-width: 820px) { .pf-etf-grid { grid-template-columns: 1fr; } }
+  .pf-etf-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .pf-etf-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+  .pf-etf-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pf-etf-field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; font-weight: 500; }
+  .pf-etf-field input { width: 100%; box-sizing: border-box; }
+  .arch-svg-wrap {
+    width: 100%; overflow-x: auto; background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  }
+  .arch-svg-wrap svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .freshness-pill {
+    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px;
+    background: var(--green-soft); color: var(--green); border: 1px solid var(--border);
+  }
+  .freshness-pill.stale { background: var(--amber-soft); color: var(--amber); }
+  .trigger-line {
+    font-size: 11.5px; font-weight: 600; margin-top: 6px; padding: 4px 8px;
+    border-radius: 6px; background: var(--surface-2); color: var(--text-2);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .trigger-line.active { background: var(--green-soft); color: var(--green); }
+  .trigger-line.trim { background: var(--red-soft); color: var(--red); }
+  .kbd-hint {
+    font-family: var(--font-mono); font-size: 10.5px; padding: 1px 5px; border-radius: 4px;
+    border: 1px solid var(--border-strong); color: var(--muted); background: var(--surface);
+    margin-left: 6px;
+  }
+
 </style>
 </head>
 <body>
@@ -937,6 +975,17 @@
       <div class="table-wrap" id="pfHoldingsHost"></div>
     </div>
 
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Macro Hedge &amp; Precious Metals ETF Sleeve (Private Local)</h2>
+          <p class="card-sub">Track non-equity hedges (Gold &amp; Silver ETFs) so your real total portfolio value, sector cap, and USD/MYR stress tests reflect 100% of your capital.</p>
+        </div>
+        <span class="badge badge-amber" id="pfEtfTotalBadge">RM 0 (0.0%)</span>
+      </div>
+      <div class="pf-etf-grid" id="pfEtfHost"></div>
+    </div>
+
     <div class="pf-stress-grid">
       <div class="card">
         <div class="card-header">
@@ -972,7 +1021,7 @@
           </div>
           <span class="badge badge-navy" id="pfBasisBadge">Using Sample / Allocator</span>
         </div>
-        <div id="pfSectorHost"></div>
+        <div class="pf-visual-row"><div class="pf-donut-wrap" id="pfDonutHost"></div><div id="pfSectorHost"></div></div>
       </div>
     </div>
 
@@ -1035,6 +1084,75 @@
 
   <!-- VIEW 4: GEMINI BRIDGE & OFFLINE ENGINE -->
   <section id="view-bridge" class="view">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Closed-Loop Self-Hosted System Architecture Blueprint</h2>
+          <p class="card-sub">Visual map of how your Google Drive Data Vault, AI Research Engine, Self-Hosted GitHub Pages App, and Private Browser Holdings operate as one sovereign loop.</p>
+        </div>
+        <span class="freshness-pill" id="archFreshnessPill">Data Fresh &middot; 2026-12-07</span>
+      </div>
+      <div class="arch-svg-wrap">
+        <svg viewBox="0 0 980 270" width="980" height="270" role="img" aria-label="SSR Sovereign Research Studio Closed-Loop Self-Hosted Architecture Diagram" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+            <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#15623E" />
+            </marker>
+          </defs>
+          <!-- Layer 1: Primary Vault -->
+          <rect x="16" y="34" width="205" height="122" rx="12" fill="#FFFFFF" stroke="#16243B" stroke-width="1.8" />
+          <text x="118" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#6B7280">PILLAR 1 &middot; STORAGE</text>
+          <text x="118" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#18181B">Google Drive Data Vault</text>
+          <text x="118" y="103" text-anchor="middle" font-size="11.5" fill="#3F3F46">14 Stock Folders &middot; 137 Files</text>
+          <text x="118" y="121" text-anchor="middle" font-size="11" fill="#6B7280">Audited AR PDFs &amp; Facts JSON</text>
+          <text x="118" y="140" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15623E">Heavy PDFs stay off GitHub</text>
+
+          <!-- Arrow 1 -> 2 -->
+          <line x1="221" y1="95" x2="268" y2="95" stroke="#475569" stroke-width="2" marker-end="url(#arrNavy)" />
+          <text x="245" y="85" text-anchor="middle" font-size="10" font-weight="600" fill="#6B7280">Primary</text>
+
+          <!-- Layer 2: AI Research Engine -->
+          <rect x="272" y="34" width="215" height="122" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8" />
+          <text x="379" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">PILLAR 2 &middot; ENGINE</text>
+          <text x="379" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#18181B">Gemini SSR Staff v1.7.0</text>
+          <text x="379" y="103" text-anchor="middle" font-size="11.5" fill="#3F3F46">Live Quotes + 5-Model FV</text>
+          <text x="379" y="121" text-anchor="middle" font-size="11" fill="#6B7280">CAPM Hurdle + 0.000% Audit</text>
+          <text x="379" y="140" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">HA-L5-CHL Governance Gate</text>
+
+          <!-- Arrow 2 -> 3 -->
+          <line x1="487" y1="95" x2="534" y2="95" stroke="#15623E" stroke-width="2" marker-end="url(#arrGreen)" />
+          <text x="510" y="85" text-anchor="middle" font-size="10" font-weight="600" fill="#15623E">Sync</text>
+
+          <!-- Layer 3: Self-Hosted Studio -->
+          <rect x="538" y="34" width="210" height="122" rx="12" fill="#FFFFFF" stroke="#15623E" stroke-width="1.8" />
+          <text x="643" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#15623E">PILLAR 3 &middot; SELF-HOSTED</text>
+          <text x="643" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#18181B">SSR Studio HTML / GitHub</text>
+          <text x="643" y="103" text-anchor="middle" font-size="11.5" fill="#3F3F46">index.html &middot; 100% Offline</text>
+          <text x="643" y="121" text-anchor="middle" font-size="11" fill="#6B7280">7 Views &middot; Smart Money &middot; Stress</text>
+          <text x="643" y="140" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15623E">Zero Backend &middot; Zero CDN</text>
+
+          <!-- Arrow 3 -> 4 -->
+          <line x1="748" y1="95" x2="788" y2="95" stroke="#9A5B13" stroke-width="2" marker-end="url(#arrNavy)" />
+
+          <!-- Layer 4: Private Browser Vault -->
+          <rect x="792" y="34" width="172" height="122" rx="12" fill="#FEF9EC" stroke="#9A5B13" stroke-width="1.8" stroke-dasharray="5 3" />
+          <text x="878" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#9A5B13">PRIVATE DEVICE ONLY</text>
+          <text x="878" y="82" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181B">My Holdings &amp; ETFs</text>
+          <text x="878" y="103" text-anchor="middle" font-size="11" fill="#3F3F46">localStorage + JSON</text>
+          <text x="878" y="121" text-anchor="middle" font-size="11" fill="#6B7280">Never pushed to GitHub</text>
+          <text x="878" y="140" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9A5B13">100% Private Privacy Wall</text>
+
+          <!-- Closed Loop Feedback Arrow at bottom -->
+          <path d="M 643 156 L 643 218 L 118 218 L 118 160" fill="none" stroke="#15623E" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrGreen)" />
+          <rect x="243" y="202" width="280" height="30" rx="15" fill="#ECFDF5" stroke="#15623E" stroke-width="1.2" />
+          <text x="383" y="221" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15623E">Closed-Loop Prompt Pack / @SSR Refresh</text>
+        </svg>
+      </div>
+    </div>
+
     <div class="grid-2">
       <div class="card">
         <div class="card-header">
@@ -11238,8 +11356,15 @@
   // MY HOLDINGS, MACRO STRESS TEST & 12M DIVIDEND CALENDAR (v1.5.0)
   // =========================================================================
   const HOLDINGS_STORAGE_KEY = 'SSR_SOVEREIGN_HOLDINGS_V1';
+  const ETF_STORAGE_KEY = 'SSR_SOVEREIGN_ETFS_V1';
+  const ETF_CATALOG = [
+    { id: '0828EA_GOLDETF', ticker: '0828EA · GOLDETF', name: 'TradePlus Shariah Gold ETF', currency: 'MYR', spot: 4.79, fxSens: 0.70, oprSens: -0.04 },
+    { id: 'US_GLD', ticker: 'NYSE · GLD', name: 'SPDR Gold Shares (USD)', currency: 'USD', spot: 345.17, fxSens: 1.00, oprSens: -0.05 },
+    { id: 'US_SLV', ticker: 'NYSE · SLV', name: 'iShares Silver Trust (USD)', currency: 'USD', spot: 41.48, fxSens: 1.00, oprSens: -0.06 }
+  ];
   const pfState = {
     holdings: {}, // { [id]: { shares: number, avgCost: number } }
+    etfs: {},     // { [etfId]: { shares: number, avgCost: number } }
     oprBps: 0,
     fxRate: 4.18,
     mktPct: 0
@@ -11271,10 +11396,18 @@
         if (parsed && typeof parsed === 'object') pfState.holdings = parsed;
       } catch (e) { pfState.holdings = {}; }
     }
+    const rawE = safeStorageGet(ETF_STORAGE_KEY);
+    if (rawE) {
+      try {
+        const parsedE = JSON.parse(rawE);
+        if (parsedE && typeof parsedE === 'object') pfState.etfs = parsedE;
+      } catch (e) { pfState.etfs = {}; }
+    }
   }
 
   function saveHoldingsToStorage() {
     safeStorageSet(HOLDINGS_STORAGE_KEY, JSON.stringify(pfState.holdings));
+    safeStorageSet(ETF_STORAGE_KEY, JSON.stringify(pfState.etfs));
   }
 
   function getSectorBucket(r) {
@@ -11427,7 +11560,69 @@
       </table>
     `;
 
-    // 3. Sector Concentration
+    // 2B. Render Macro Hedge & Precious Metals ETF Sleeve
+    const etfHost = document.getElementById('pfEtfHost');
+    const etfBadge = document.getElementById('pfEtfTotalBadge');
+    let etfTotalMyr = 0, etfCostMyr = 0, etfCount = 0;
+    const fxBaseNow = 4.1763;
+    const etfItems = ETF_CATALOG.map(e => {
+      const h = pfState.etfs[e.id] || { shares: 0, avgCost: 0 };
+      const sh = Math.max(0, Number(h.shares) || 0);
+      const ac = Math.max(0, Number(h.avgCost) || 0);
+      const fx = e.currency === 'USD' ? fxBaseNow : 1.0;
+      const mkt = sh * e.spot * fx;
+      const cost = sh * ac * fx;
+      if (mkt > 0) { etfTotalMyr += mkt; etfCostMyr += cost; etfCount++; }
+      return { ...e, sh, ac, mkt, cost, fx };
+    });
+    const grandTotalMkt = totalMkt + etfTotalMyr;
+    const grandTotalCost = totalCost + etfCostMyr;
+    if (etfBadge) {
+      const etfPct = grandTotalMkt > 0 ? (etfTotalMyr / grandTotalMkt) * 100 : 0;
+      etfBadge.textContent = 'RM ' + Math.round(etfTotalMyr).toLocaleString() + ' (' + etfPct.toFixed(1) + '%)';
+    }
+    if (etfHost) {
+      etfHost.innerHTML = etfItems.map(e => {
+        const curSym = e.currency === 'USD' ? '$' : 'RM ';
+        const pnl = e.mkt - e.cost;
+        const pnlPct = e.cost > 0 ? (pnl / e.cost) * 100 : 0;
+        return `
+          <div class="pf-etf-card">
+            <div class="pf-etf-head">
+              <span>${escapeHtml(e.ticker)}</span>
+              <span style="color:var(--muted);font-weight:600;">${curSym}${e.spot.toFixed(2)}</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(e.name)}</div>
+            <div class="pf-etf-inputs">
+              <div class="pf-etf-field">
+                <label>Units / Shares</label>
+                <input type="number" min="0" step="1" class="pf-input-num" data-etf-shares="${escapeHtml(e.id)}" value="${e.sh || ''}" placeholder="0" />
+              </div>
+              <div class="pf-etf-field">
+                <label>Avg Cost (${e.currency})</label>
+                <input type="number" min="0" step="0.01" class="pf-input-num" data-etf-cost="${escapeHtml(e.id)}" value="${e.ac || ''}" placeholder="${e.spot.toFixed(2)}" />
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;padding-top:4px;border-top:1px solid var(--border);">
+              <strong>RM ${Math.round(e.mkt).toLocaleString()}</strong>
+              <span style="color:${pnl >= 0 ? 'var(--green)' : 'var(--red)'};font-weight:600;">${e.sh > 0 && e.ac > 0 ? ((pnl >= 0 ? '+' : '') + pnlPct.toFixed(1) + '%') : '—'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    // Update top KPI #1 & #2 to include ETFs when entered
+    if (etfTotalMyr > 0 && kpiEl.children.length >= 2) {
+      const gUnreal = grandTotalMkt - grandTotalCost;
+      const gUnrealPct = grandTotalCost > 0 ? (gUnreal / grandTotalCost) * 100 : 0;
+      kpiEl.children[0].querySelector('.sm-kpi-val').textContent = 'RM ' + Math.round(grandTotalMkt).toLocaleString();
+      kpiEl.children[0].querySelector('.sm-kpi-sub').textContent = 'Equities RM ' + Math.round(totalMkt).toLocaleString() + ' + Metals ETFs RM ' + Math.round(etfTotalMyr).toLocaleString();
+      kpiEl.children[1].querySelector('.sm-kpi-val').textContent = (gUnreal >= 0 ? '+' : '') + 'RM ' + Math.round(gUnreal).toLocaleString() + ' (' + (gUnrealPct >= 0 ? '+' : '') + gUnrealPct.toFixed(1) + '%)';
+      kpiEl.children[1].querySelector('.sm-kpi-val').style.color = gUnreal >= 0 ? 'var(--green)' : 'var(--red)';
+      kpiEl.children[1].querySelector('.sm-kpi-sub').textContent = 'Total Cost Basis: RM ' + Math.round(grandTotalCost).toLocaleString();
+    }
+
+    // 3. Sector Concentration + Inline SVG Donut Chart
     const secMap = {};
     pos.items.forEach(it => {
       if (it.mktMyr <= 0) return;
@@ -11436,12 +11631,38 @@
       secMap[b.name].myr += it.mktMyr;
       secMap[b.name].count += 1;
     });
+    if (etfTotalMyr > 0) {
+      secMap['Gold & Silver ETFs'] = { name: 'Gold & Silver ETFs', color: '#B45309', myr: etfTotalMyr, count: etfCount };
+    }
     const secList = Object.values(secMap).sort((a, b) => b.myr - a.myr);
+    const denomMkt = grandTotalMkt > 0 ? grandTotalMkt : totalMkt;
     const maxSec = secList.length ? secList[0] : null;
-    const maxSecPct = (maxSec && totalMkt > 0) ? (maxSec.myr / totalMkt) * 100 : 0;
+    const maxSecPct = (maxSec && denomMkt > 0) ? (maxSec.myr / denomMkt) * 100 : 0;
+
+    // Render SVG Donut
+    const donutEl = document.getElementById('pfDonutHost');
+    if (donutEl) {
+      const rCirc = 68, circ = 2 * Math.PI * rCirc;
+      let offset = 0;
+      const arcs = secList.map(s => {
+        const frac = denomMkt > 0 ? (s.myr / denomMkt) : 0;
+        const dash = frac * circ;
+        const seg = `<circle cx="95" cy="95" r="${rCirc}" fill="none" stroke="${s.color}" stroke-width="24" stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 95 95)"><title>${escapeHtml(s.name)}: ${(frac*100).toFixed(1)}% (RM ${Math.round(s.myr).toLocaleString()})</title></circle>`;
+        offset += dash;
+        return seg;
+      }).join('');
+      donutEl.innerHTML = `
+        <svg viewBox="0 0 190 190" width="190" height="190" role="img" aria-label="Portfolio Sector Allocation Donut Chart">
+          <circle cx="95" cy="95" r="${rCirc}" fill="none" stroke="var(--border)" stroke-width="24" />
+          ${arcs}
+          <text x="95" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">Total Active</text>
+          <text x="95" y="109" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">RM ${Math.round(denomMkt / 1000).toLocaleString()}k</text>
+        </svg>
+      `;
+    }
 
     secEl.innerHTML = secList.map(s => {
-      const pct = totalMkt > 0 ? (s.myr / totalMkt) * 100 : 0;
+      const pct = denomMkt > 0 ? (s.myr / denomMkt) * 100 : 0;
       const over = pct > 35;
       return `
         <div class="pf-sector-row">
@@ -12263,7 +12484,7 @@
   loadHoldingsFromStorage();
   const pfHoldingsEl = document.getElementById('pfHoldingsHost');
   if (pfHoldingsEl) {
-    pfHoldingsEl.addEventListener('input', (e) => {
+    pfHoldingsEl.addEventListener('change', (e) => {
       const shId = e.target.dataset.pfShares;
       const cId = e.target.dataset.pfCost;
       if (shId) {
@@ -12332,6 +12553,15 @@
           const h = (parsed && parsed.holdings && typeof parsed.holdings === 'object') ? parsed.holdings : parsed;
           if (!h || typeof h !== 'object') throw new Error('Invalid holdings JSON');
           pfState.holdings = h;
+          if (parsed && parsed._meta && parsed._meta.untracked_etf_notes) {
+            const notes = parsed._meta.untracked_etf_notes;
+            pfState.etfs = {};
+            Object.keys(notes).forEach(k => {
+              pfState.etfs[k] = { shares: Number(notes[k].shares) || 0, avgCost: Number(notes[k].avgCost) || 0 };
+            });
+          } else if (parsed && parsed.etfs && typeof parsed.etfs === 'object') {
+            pfState.etfs = parsed.etfs;
+          }
           saveHoldingsToStorage();
           renderPortfolioView();
           showToast('Imported private holdings (' + Object.keys(h).length + ' counters) locally!', '');
@@ -12346,7 +12576,7 @@
   const btnPfExport = document.getElementById('btnPfExport');
   if (btnPfExport) {
     btnPfExport.addEventListener('click', () => {
-      const payload = { _meta: { schema: 'ssr_private_holdings.v1', exported: new Date().toISOString() }, holdings: pfState.holdings };
+      const payload = { _meta: { schema: 'ssr_private_holdings.v1', exported: new Date().toISOString() }, holdings: pfState.holdings, etfs: pfState.etfs };
       triggerDownload(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'my_holdings_local.json');
       showToast('Exported private my_holdings_local.json!', '');
     });
@@ -12395,10 +12625,113 @@
     });
   }
 
+
+  // Macro Hedge ETF Sleeve listeners + '/' Quick Search shortcut (v1.5.4)
+  const pfEtfHostEl = document.getElementById('pfEtfHost');
+  if (pfEtfHostEl) {
+    pfEtfHostEl.addEventListener('change', (e) => {
+      const shId = e.target.dataset.etfShares;
+      const cId = e.target.dataset.etfCost;
+      if (shId) {
+        if (!pfState.etfs[shId]) pfState.etfs[shId] = { shares: 0, avgCost: 0 };
+        pfState.etfs[shId].shares = Math.max(0, Number(e.target.value) || 0);
+        saveHoldingsToStorage();
+        renderPortfolioView();
+      } else if (cId) {
+        if (!pfState.etfs[cId]) pfState.etfs[cId] = { shares: 0, avgCost: 0 };
+        pfState.etfs[cId].avgCost = Math.max(0, Number(e.target.value) || 0);
+        saveHoldingsToStorage();
+        renderPortfolioView();
+      }
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      if (state.activeView !== 'watchlist') switchView('watchlist');
+      const sInp = document.getElementById('inpSearch');
+      if (sInp) { sInp.focus(); sInp.select(); }
+    }
+  });
+
+  // === v1.5.4 FREE DAILY PRICE SYNC OVERLAY (GitHub Actions -> data/live_prices.json) ===
+  async function loadLivePricesOverlay() {
+    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+    try {
+      const res = await fetch('./data/live_prices.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const live = await res.json();
+      if (!live || !live.counters) return;
+
+      let updatedCount = 0;
+      const liveFx = Number(live.usd_myr);
+      const validFx = Number.isFinite(liveFx) && liveFx > 2.5 && liveFx < 8.0;
+
+      state.reports.forEach((r) => {
+        const entry = live.counters[r.id];
+        if (entry && Number.isFinite(Number(entry.spot)) && Number(entry.spot) > 0) {
+          const newSpot = Number(entry.spot);
+          r.market_snapshot.spot_price = newSpot;
+          if (validFx) r.market_snapshot.usd_myr = liveFx;
+          const dps = Number(r.market_snapshot.dps_annual) || 0;
+          if (dps > 0) {
+            const grossY = Number(((dps / newSpot) * 100).toFixed(2));
+            r.market_snapshot.yield_gross_pct = grossY;
+            const isUsd = (r.meta && r.meta.currency === 'USD');
+            r.market_snapshot.yield_net_my_pct = isUsd ? Number((grossY * 0.70).toFixed(2)) : grossY;
+          }
+          const adjFv = Number(r.valuation_5model && r.valuation_5model.adjusted_base_fv);
+          if (Number.isFinite(adjFv) && adjFv > 0) {
+            const capUpside = ((adjFv - newSpot) / newSpot) * 100;
+            const netY = Number(r.market_snapshot.yield_net_my_pct) || 0;
+            r.valuation_5model.expected_return_12m_pct = Number((capUpside + netY).toFixed(2));
+          }
+          updatedCount++;
+        }
+      });
+
+      if (live.etfs && Array.isArray(ETF_CATALOG)) {
+        ETF_CATALOG.forEach((etf) => {
+          const eEntry = live.etfs[etf.id];
+          if (eEntry && Number.isFinite(Number(eEntry.spot)) && Number(eEntry.spot) > 0) {
+            etf.spot = Number(eEntry.spot);
+          }
+        });
+      }
+
+      if (validFx && typeof pfState === 'object' && pfState) {
+        pfState.fxRate = Number(liveFx.toFixed(4));
+      }
+
+      const freshPill = document.getElementById('archFreshnessPill');
+      if (freshPill && live.updated_myt) {
+        freshPill.textContent = 'Auto-Synced · ' + live.updated_myt + (validFx ? (' · USD/MYR ' + liveFx.toFixed(4)) : '');
+        freshPill.classList.remove('stale');
+      }
+
+      if (updatedCount > 0) {
+        renderWatchlist();
+        if (state.activeView === 'portfolio' && typeof renderPortfolioView === 'function') {
+          renderPortfolioView();
+        } else if (state.activeView === 'reader' && typeof renderReader === 'function') {
+          renderReader();
+        } else if (state.activeView === 'compare' && typeof renderCompare === 'function') {
+          renderCompare();
+        }
+      }
+    } catch (_err) {
+      // Offline or local preview without live_prices.json: silently retain embedded snapshot
+    }
+  }
+
   // Boot (render active Watchlist Hub first, warm up background views asynchronously for 0ms INP)
   loadInitialReports();
   renderWatchlist();
   updateSaveStatusPill();
+  loadLivePricesOverlay();
   // Other views (Reader, Compare, Upload, Bridge) render lazily on switchView()
 })();
 </script>

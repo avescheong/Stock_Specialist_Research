@@ -1,0 +1,42 @@
+name: Daily Free Price Sync (Bursa + US + FX)
+
+on:
+  schedule:
+    # Mon-Fri 10:15 UTC = 6:15 PM MYT (after Bursa Malaysia 5:00 PM close)
+    - cron: '15 10 * * 1-5'
+    # Mon-Fri 22:15 UTC = 6:15 AM MYT (after NYSE/NASDAQ close)
+    - cron: '15 22 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install yfinance
+        run: pip install --quiet yfinance
+
+      - name: Fetch latest closing prices & FX
+        run: python scripts/fetch_prices.py
+
+      - name: Commit updated live_prices.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live_prices.json
+          if git diff --staged --quiet; then
+            echo "No price changes detected."
+          else
+            git commit -m "chore(prices): auto-sync Bursa, US & FX closing prices"
+            git push
+          fi

@@ -1,11 +1,11 @@
-# SSR Sovereign Research Studio (`v1.5.2`)
+# SSR Sovereign Research Studio (`v1.5.3`)
 ### Personal AI Stock Researcher — Closed-Loop Self-Hosting Architecture
 
 **SSR Sovereign Research Studio** is a private, **100% offline-first, self-hosted personal equity research workstation** built for disciplined Bursa Malaysia and global equity investing. It replaces scattered spreadsheets, static PDFs, and ephemeral AI chats with a **closed-loop, auditable research system** where you own 100% of your data, valuation models, and private portfolio holdings.
 
 - **Live Self-Hosted App (GitHub Pages):** `https://avescheong.github.io/Stock_Specialist_Research/` (served directly from `index.html`)
 - **Zero-Backend Privacy:** No external database, no third-party CDNs, no tracking, and no cloud login required. Your personal share counts and cost basis live strictly in your own browser (`localStorage`) and your own exported HTML file.
-- **Active Build:** `SSR_Sovereign_Studio_v1.5.2_Offline.html` (14 audited counters, **6/6 veto pillars across all 13 counters**, Light + Dark Mode, Print A4 PDF, `0` JS errors, `0` MWG warnings, `CLS = 0`).
+- **Active Build:** `SSR_Sovereign_Studio_v1.5.3_Offline.html` (14 audited counters, **6/6 veto pillars across all 13 counters**, Light + Dark Mode, Print A4 PDF, `0` JS errors, `0` MWG warnings, `CLS = 0`).
 
 ---
 
@@ -18,7 +18,7 @@ Most investors lose their research trail across disconnected chat threads and br
 2. **Deterministic AI Research Engine (`SSR Staff v1.7.0` + `HA-L5-CHL` Hurdle):**
    Whenever you onboard a new ticker (`@SSR <ticker>`) or run a live market refresh, the AI research engine pulls live quotes/FX, cross-checks primary audited filings (`0.000%` Balance Sheet footing variance), runs a deterministic 5-model valuation against your CAPM hurdle (`MGS 10Y + Blume Beta × ERP + 300 bps`), and enforces strict ex-dividend & news-decay rules.
 3. **Self-Hosted Sovereign GUI (`index.html` on GitHub Pages + Local Offline HTML):**
-   Updated reports write directly back into the single-file Studio HTML (`SSR_Sovereign_Studio_v1.5.2_Offline.html`), which you publish to GitHub Pages or open offline on any laptop/phone. You can also export a self-contained snapshot via **Save HTML** or import delta updates anytime via **Update Data (Prompt Pack)**.
+   Updated reports write directly back into the single-file Studio HTML (`SSR_Sovereign_Studio_v1.5.3_Offline.html`), which you publish to GitHub Pages or open offline on any laptop/phone. You can also export a self-contained snapshot via **Save HTML** or import delta updates anytime via **Update Data (Prompt Pack)**.
 
 ---
 
@@ -28,7 +28,7 @@ Most investors lose their research trail across disconnected chat threads and br
 2. **5-Part Compendium Reader:** Executive Thesis & SWOT, 5-Year Audited Financials (with FCF/Dividend Coverage & Debt Bridge), 5-Model Valuation + Interactive What-If Simulator, Smart Money & Technicals, and Phase 5 IVP Audit Trail.
 3. **Compare & Allocate (`Alpha Radar`):** Interactive Quality vs. Hurdle Alpha scatter plot paired with a live capital allocator.
 4. **Smart Money Flow (`EPF & Inst.`):** Auto-aggregated institutional cross-holdings roll-up for **EPF (KWSP)**, **PNB / ASNB**, **KWAP**, **Sovereign Anchors** (Khazanah, PETRONAS, HLFG), and **Foreign / 13F funds** with 100% stacked capital-footing bars and live Buying vs. Trimming filters.
-5. **Portfolio & Risk (`Stress & Divs` — NEW in v1.5.2):**
+5. **Portfolio & Risk (`Stress & Divs` — NEW in v1.5.3):**
    - **Private My Holdings & Cost Basis:** Track actual shares held, average cost, unrealized P&L, portfolio weights, and Yield-on-Cost locally.
    - **Portfolio Macro Stress-Test Simulator:** Stress-test correlated portfolio impact from **BNM OPR shocks (`±75 bps`)**, **USD/MYR FX moves (`3.80–4.60`)**, and **Market Multiple shocks (`±20%`)**.
    - **Sector Concentration Guardrail:** Automatic 35% single-sector cap warning (preventing unintentional over-concentration in Malaysian banks or US tech).
@@ -60,8 +60,20 @@ Most investors lose their research trail across disconnected chat threads and br
 
 ## Self-Hosting & 1-Click GitHub Publishing
 
-1. **Local / Offline Use:** Double-click `index.html` (or `SSR_Sovereign_Studio_v1.5.2_Offline.html`) in any modern browser — works 100% offline with zero dependencies.
+1. **Local / Offline Use:** Double-click `index.html` (or `SSR_Sovereign_Studio_v1.5.3_Offline.html`) in any modern browser — works 100% offline with zero dependencies.
 2. **Publish to Your GitHub Repo:** Run `./push_to_github.sh` (macOS/Linux/Git Bash) or `push_to_github.bat` (Windows) from this folder to commit and push to `https://github.com/avescheong/Stock_Specialist_Research.git`.
 3. **Enable GitHub Pages:** In GitHub **Settings → Pages**, choose **Deploy from a branch** → `main` → `/ (root)` to access your personal research desk anywhere at `https://avescheong.github.io/Stock_Specialist_Research/`.
 
 *Disclaimer: Personal investment research workspace built for educational and private decision-support use only; not licensed financial advice.*
+
+
+## Free Daily Price Sync (GitHub Actions — Zero Server)
+
+Starting in **v1.5.4**, this repository includes an automated, free-tier GitHub Actions workflow (`.github/workflows/daily_price_sync.yml`) + `scripts/fetch_prices.py` that refreshes `data/live_prices.json` every weekday at **6:15 PM MYT** (after Bursa Malaysia close) and **6:15 AM MYT** (after NYSE/NASDAQ close).
+
+### One-Time Setup on GitHub (30 Seconds)
+1. Push this release to your GitHub repository (`push_to_github.bat` or `push_to_github.sh`).
+2. Open your repo on GitHub -> **Settings** -> **Actions** -> **General** -> scroll to **Workflow permissions** -> select **Read and write permissions** -> click **Save**.
+3. Open the **Actions** tab -> click **Daily Free Price Sync (Bursa + US + FX)** -> click **Run workflow** to test your first live sync immediately.
+
+Your personal share counts and cost basis remain 100% private inside your browser's `localStorage` and local JSON backup.
