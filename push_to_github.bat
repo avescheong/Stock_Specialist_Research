@@ -6,8 +6,8 @@ if not exist ".git" (
 ) else (
   git remote set-url origin %REPO_URL%
 )
-git add index.html SSR_Sovereign_Studio_v1.5.1_Offline.html README.md .gitignore ANTIGRAVITY_HANDOVER.md data/
-git commit -m "Release SSR Sovereign Research Studio v1.5.1 (Portfolio Stress Test, 12M Div Calendar, Holdings Tracker & 6/6 Veto Parity)"
+git add index.html SSR_Sovereign_Studio_v1.5.2_Offline.html README.md .gitignore ANTIGRAVITY_HANDOVER.md data/
+git commit -m "Release SSR Sovereign Research Studio v1.5.2 (Portfolio Stress Test, 12M Div Calendar, Holdings Tracker & 6/6 Veto Parity)"
 git push -u origin main
-echo DONE: Pushed v1.5.1 to %REPO_URL%
+echo DONE: Pushed v1.5.2 to %REPO_URL%
 pause

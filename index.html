@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SSR Sovereign Research Studio v1.5.1 — Institutional Equity Research GUI</title>
+<title>SSR Sovereign Research Studio v1.5.2 — Institutional Equity Research GUI</title>
 <style>
   :root {
     --bg: #F5F7FA;
@@ -553,6 +553,163 @@
   }
   .pf-alert-box.ok { background: var(--green-soft); color: var(--green); }
 
+
+  /* === CINEMA VISUAL POLISH & FOCUS TYPOGRAPHY LAYER (v1.5.2) === */
+  :root {
+    /* 3. Warm Editorial Paper Canvas (eliminates harsh blue-white glare) */
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --surface-2: #F3F2EC;
+    --border: #E6E4DC;
+    --border-strong: #D4D1C7;
+    --text: #18181B;
+    --text-2: #3F3F46;
+    --muted: #6B7280;
+    --navy: #16243B;
+    --navy-2: #1E3252;
+    --blue: #1D4ED8;
+    --blue-soft: #EFF6FF;
+    --green: #15623E;
+    --green-soft: #ECFDF5;
+    --amber: #9A4E0F;
+    --amber-soft: #FFFBEB;
+    --red: #A32020;
+    --red-soft: #FEF2F2;
+    --gold: #9A5B13;
+    --gold-soft: #FEF9EC;
+    --shadow: 0 1px 2px rgba(24,24,27,0.04);
+    --shadow-md: 0 6px 20px rgba(24,24,27,0.07), 0 1px 3px rgba(24,24,27,0.04);
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-scale: 1;
+  }
+  body.dark {
+    --bg: #0D1117;
+    --surface: #131922;
+    --surface-2: #1B2330;
+    --border: #263142;
+    --border-strong: #36455B;
+    --text: #E8EDF4;
+    --text-2: #B8C4D4;
+    --muted: #8494AA;
+    --navy: #1B2A44;
+    --navy-2: #24385A;
+    --blue: #60A5FA;
+    --blue-soft: rgba(96,165,250,0.12);
+    --green: #4ADE80;
+    --green-soft: rgba(74,222,128,0.12);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251,191,36,0.12);
+    --red: #F87171;
+    --red-soft: rgba(248,113,113,0.12);
+  }
+  body.font-lg { --font-scale: 1.09; }
+  body.font-xl { --font-scale: 1.18; }
+
+  /* 2. Calm Reading Floor & Crisp Rendering */
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+  body {
+    font-size: calc(14.5px * var(--font-scale));
+    line-height: 1.62;
+    letter-spacing: -0.005em;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* 5. Luxury Restraint in Top Bar (quiet chrome, let content lead) */
+  .topbar {
+    padding: 10px 22px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
+  }
+  .brand-title { font-family: var(--font-serif); font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
+  .brand-sub { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0.01em; }
+  .btn {
+    font-size: 12.5px; font-weight: 500; padding: 6px 12px;
+    border-color: var(--border); background: transparent; color: var(--text-2);
+  }
+  .btn:hover { background: var(--surface-2); border-color: var(--border-strong); color: var(--text); }
+  .btn-gold {
+    background: var(--gold-soft); color: var(--gold); border-color: rgba(154,91,19,0.28); font-weight: 600;
+  }
+  .btn-gold:hover { background: var(--gold); color: #FFFFFF; border-color: var(--gold); }
+  .btn-primary { background: var(--navy); color: #FFFFFF; border-color: var(--navy); font-weight: 600; }
+  .nav-bar { padding: 0 22px; gap: 4px; background: var(--surface); }
+  .nav-tab { font-size: 13px; font-weight: 500; padding: 11px 13px; color: var(--muted); }
+  .nav-tab.active { color: var(--text); border-bottom-color: var(--navy); font-weight: 700; }
+  .nav-badge { font-size: 10.5px; font-weight: 600; background: var(--surface-2); color: var(--muted); border: none; }
+
+  /* 1 & 4. Disciplined Type Hierarchy: Editorial Serif Titles + Calm Weights */
+  .card { padding: 20px 22px; border-radius: 12px; box-shadow: var(--shadow); }
+  .card-title { font-family: var(--font-serif); font-size: calc(17px * var(--font-scale)); font-weight: 700; letter-spacing: -0.015em; color: var(--text); }
+  .card-sub { font-size: calc(13px * var(--font-scale)); color: var(--muted); line-height: 1.5; margin-top: 4px; }
+
+  /* 9. Calm Executive KPI Strip */
+  .cmd-card, .sm-kpi-card { padding: 16px 18px; border-radius: 12px; box-shadow: var(--shadow); }
+  .cmd-lbl, .sm-kpi-label, .kpi-lbl {
+    font-size: 11.5px; font-weight: 600; text-transform: none; letter-spacing: 0.01em; color: var(--muted);
+  }
+  .cmd-val, .sm-kpi-val, .kpi-val {
+    font-size: calc(21px * var(--font-scale)); font-weight: 700; letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums; margin-top: 5px;
+  }
+  .cmd-sub, .sm-kpi-sub, .kpi-sub { font-size: calc(12.5px * var(--font-scale)); color: var(--muted); line-height: 1.45; }
+
+  /* 6, 7 & 8. Watchlist Cards: Strip Nested Gray Boxes, Quiet Footer, Generous Breathing Room */
+  .ticker-grid { gap: 18px; }
+  .ticker-card {
+    padding: 20px 22px; border-radius: 12px; border-top-width: 2.5px;
+    box-shadow: var(--shadow);
+  }
+  .ticker-code { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.03em; }
+  .ticker-name {
+    font-family: var(--font-serif); font-size: calc(17px * var(--font-scale));
+    font-weight: 700; color: var(--text); margin: 4px 0 3px; line-height: 1.3; letter-spacing: -0.01em;
+  }
+  .ticker-metrics {
+    background: transparent; border: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    border-radius: 0; padding: 13px 0; margin: 12px 0; gap: 12px 16px;
+  }
+  .tm-lbl { font-size: 11.5px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
+  .tm-val { font-size: calc(16px * var(--font-scale)); font-weight: 700; letter-spacing: -0.015em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .range-labels { font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 4px; }
+  .ticker-foot { padding-top: 10px; border-top: none; font-size: 12px; color: var(--muted); }
+  /* Quiet footer metadata so only the top Verdict badge pops */
+  .ticker-foot .badge {
+    background: transparent; border: none; padding: 0; font-size: 11px; font-weight: 600;
+    color: var(--muted); letter-spacing: 0.02em;
+  }
+
+  /* 2 & 8. Reader & Tables: Generous Padding, 13.5px-14.5px Floor, Clean Reading Measure */
+  .report-title { font-family: var(--font-serif); font-size: calc(23px * var(--font-scale)); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+  .report-subtitle { font-size: calc(14px * var(--font-scale)); color: var(--text-2); line-height: 1.55; max-width: 78ch; }
+  .part-tab { font-size: 13px; font-weight: 600; padding: 8px 14px; }
+  table.data-table { font-size: calc(13.5px * var(--font-scale)); line-height: 1.48; }
+  table.data-table th {
+    font-size: 11.5px; font-weight: 600; text-transform: none; letter-spacing: 0.01em;
+    padding: 11px 14px; background: var(--navy);
+  }
+  table.data-table td { padding: 11px 14px; }
+  table.data-table .tr-bold td { font-weight: 700; }
+  .swot-list { font-size: calc(13.5px * var(--font-scale)); line-height: 1.62; }
+  .swot-list li { margin-bottom: 6px; }
+  .sm-card { padding: 20px; gap: 14px; }
+  .sm-card-title { font-family: var(--font-serif); font-size: calc(16.5px * var(--font-scale)); font-weight: 700; }
+  .sm-holder-table { font-size: calc(13px * var(--font-scale)); }
+  .sm-holder-table th { font-size: 11.5px; text-transform: none; font-weight: 600; padding: 8px 8px; }
+  .sm-holder-table td { padding: 8px 8px; }
+  .sm-note { font-size: calc(13.5px * var(--font-scale)); line-height: 1.6; padding: 11px 14px; }
+  .alert-bar { font-size: calc(13.5px * var(--font-scale)); line-height: 1.55; padding: 13px 16px; }
+
+  /* 10. Focus Font Scale Pill in Topbar */
+  .font-scale-btn {
+    padding: 5px 9px; font-size: 12px; font-weight: 600; border-radius: 7px;
+    border: 1px solid var(--border); background: transparent; color: var(--text-2); cursor: pointer;
+  }
+  .font-scale-btn:hover { background: var(--surface-2); color: var(--text); }
+
 </style>
 </head>
 <body>
@@ -579,6 +736,7 @@
     <button type="button" class="btn btn-gold btn-sm" id="btnOpenPromptPack" title="Copy Latest-Data Prompt Pack & Apply Updates">Update Data (Prompt Pack)</button>
     <button type="button" class="btn btn-sm" id="btnSaveSelfHtml" title="Download Self-Contained Updated HTML with Latest Data Baked In">Save HTML</button>
     <button type="button" class="btn btn-sm" id="btnSaveVault" title="Save Local Vault as JSON">Save JSON</button>
+    <button type="button" class="font-scale-btn" id="btnFontScale" title="Adjust reading text size (Normal / Large / Extra Large)">Text: A</button>
     <button type="button" class="btn btn-sm" id="btnThemeToggle" title="Toggle White / Dark Editorial Theme">Dark Mode</button>
     <button type="button" class="btn btn-primary btn-sm" id="btnPrintA4" title="Print or Save A4 Institutional PDF">Print A4 PDF</button>
   </div>
@@ -12208,6 +12366,32 @@
       if (fxS) fxS.value = '4.18';
       if (mktS) mktS.value = '0';
       renderPortfolioView();
+    });
+  }
+
+
+  // Focus Reading Text Scale toggle (v1.5.2)
+  const FONT_SCALE_KEY = 'SSR_FONT_SCALE_V1';
+  const fontModes = [
+    { cls: '', label: 'Text: A' },
+    { cls: 'font-lg', label: 'Text: A+' },
+    { cls: 'font-xl', label: 'Text: A++' }
+  ];
+  let fontIdx = Math.max(0, Math.min(2, Number(safeStorageGet(FONT_SCALE_KEY)) || 0));
+  function applyFontScale() {
+    document.body.classList.remove('font-lg', 'font-xl');
+    if (fontModes[fontIdx].cls) document.body.classList.add(fontModes[fontIdx].cls);
+    const b = document.getElementById('btnFontScale');
+    if (b) b.textContent = fontModes[fontIdx].label;
+  }
+  applyFontScale();
+  const btnFontEl = document.getElementById('btnFontScale');
+  if (btnFontEl) {
+    btnFontEl.addEventListener('click', () => {
+      fontIdx = (fontIdx + 1) % fontModes.length;
+      safeStorageSet(FONT_SCALE_KEY, String(fontIdx));
+      applyFontScale();
+      showToast('Reading size set to ' + fontModes[fontIdx].label.replace('Text: ', ''), '');
     });
   }
 
