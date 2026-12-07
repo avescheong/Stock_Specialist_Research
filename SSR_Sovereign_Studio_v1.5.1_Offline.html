@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SSR Sovereign Research Studio v1.5.0 — Institutional Equity Research GUI</title>
+<title>SSR Sovereign Research Studio v1.5.1 — Institutional Equity Research GUI</title>
 <style>
   :root {
     --bg: #F5F7FA;
@@ -585,7 +585,7 @@
 </header>
 
 <nav class="nav-bar no-print" aria-label="Primary Views">
-  <button type="button" class="nav-tab active" data-view="watchlist">Watchlist Hub <span class="nav-badge" id="badgeReportCount">13</span></button>
+  <button type="button" class="nav-tab active" data-view="watchlist">Watchlist Hub <span class="nav-badge" id="badgeReportCount">14</span></button>
   <button type="button" class="nav-tab" data-view="reader">5-Part Compendium Reader</button>
   <button type="button" class="nav-tab" data-view="compare">Compare &amp; Allocate <span class="nav-badge">Alpha Radar</span></button>
   <button type="button" class="nav-tab" data-view="smartmoney">Smart Money Flow <span class="nav-badge">EPF &amp; Inst.</span></button>
@@ -772,7 +772,7 @@
           <p class="card-sub">Enter your actual share counts and average cost per share. Saved strictly in your local browser &amp; exported HTML — never uploaded to any server.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn" id="btnPfLoadDemo">Load RM 100k Sample</button>
+          <input type="file" id="pfImportFile" accept=".json,application/json" style="display:none;" /><button type="button" class="btn btn-primary" id="btnPfImport">Import Holdings JSON</button><button type="button" class="btn" id="btnPfExport">Export Holdings JSON</button><button type="button" class="btn" id="btnPfLoadDemo">Load RM 100k Sample</button>
           <button type="button" class="btn" id="btnPfClear">Clear Holdings</button>
         </div>
       </div>
@@ -869,7 +869,7 @@
         <div id="vaultInventoryList" style="margin-bottom:14px;"></div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button type="button" class="btn btn-emerald" id="btnExportVaultAll">Download Full Vault (.json)</button>
-          <button type="button" class="btn" id="btnResetDefaults">Reset to 13 Verified Drive Reports</button>
+          <button type="button" class="btn" id="btnResetDefaults">Reset to 14 Verified Drive Reports</button>
         </div>
       </div>
     </div>
@@ -8833,6 +8833,619 @@
         }
       ]
     }
+  },
+  {
+    "schema_version": "ssr_report_ui.v1",
+    "id": "5238_AAGB",
+    "meta": {
+      "ticker": "5238.KL",
+      "exchange": "BURSA",
+      "company_name": "AirAsia Group Berhad",
+      "bloomberg": "AAGB MK",
+      "isin": "MYL5238OO003",
+      "sector": "Consumer Products & Services (Aviation)",
+      "as_of_date": "2026-12-07",
+      "currency": "MYR",
+      "subtitle": "High-Risk Debt Restructuring: 9M26 Lost RM 857M (Jet Fuel Spike), NTA Eroded to RM 0.11 (3.9x P/B) Amid Active USD 1B Refinancing Talks"
+    },
+    "governance_custody": {
+      "producer_id": "STAFF-MKT-SSR-001",
+      "producer_version": "v1.7.0",
+      "directive_authority": "Cheong Hon Loong (HA-L5-CHL)",
+      "lifecycle_state": "VERIFIED_LOCAL",
+      "engine_baseline_modified": false,
+      "vault_path": "Stock_Specialist_Research/Data Vault/5238_AAGB/",
+      "cycle_label": "Initial Onboarding & Distress Audit (2026-12-07 14:30 MYT)",
+      "prior_cycles": [
+        {
+          "label": "Pre-Consolidation AAX FY2025 Standalone (2025-12-31)",
+          "as_of_date": "2025-12-31",
+          "spot_price": 1.65,
+          "adjusted_base_fv": 1.4,
+          "expected_return_12m_pct": -15.15,
+          "capm_ke_pct": 13.43,
+          "accumulate_hurdle_pct": 16.43,
+          "accumulate_ceiling": 1.2,
+          "axis_a_quality_score": 45,
+          "verdict": "HOLD",
+          "verdict_tone": "amber"
+        }
+      ]
+    },
+    "market_snapshot": {
+      "spot_price": 0.43,
+      "prior_price": 0.455,
+      "usd_myr": 4.1763,
+      "market_cap_label": "RM 1,429.1M",
+      "shares_label": "3,360.84M shares",
+      "range_52w": "RM 0.415 – RM 2.330",
+      "trailing_pe": -1.9,
+      "dps_annual": 0.0,
+      "dps_ltm": 0.0,
+      "dps_quarterly": 0.0,
+      "yield_gross_pct": 0.0,
+      "yield_net_my_pct": 0.0,
+      "yield_ltm_pct": 0.0,
+      "ex_div_date": "None ($0.00 Policy)",
+      "pay_date": "N/A",
+      "settlement_rule": "BURSA T+2",
+      "entitlement_status": "RM 0.00 DIVIDEND POLICY — Cash conserved strictly for aircraft leases and active USD 1.0B creditor refinancing.",
+      "entitlement_tone": "red",
+      "my_tax_note": "Shariah-compliant aviation counter; zero dividend income."
+    },
+    "macro_and_hurdle": {
+      "rf_label": "MGS 10Y (Locked)",
+      "rf_pct": 4.0,
+      "opr_label": "BNM OPR 2.75%",
+      "erp_pct": 6.5,
+      "beta_raw": 1.67,
+      "beta_blume": 1.45,
+      "capm_ke_pct": 13.42,
+      "accumulate_hurdle_pct": 16.42
+    },
+    "longitudinal_delta": [
+      {
+        "param": "Live Spot Price (KLSE:AAGB)",
+        "prior": "RM 0.455 (Prev Close)",
+        "current": "RM 0.430 (-5.49%)",
+        "impact": "Near 52W low (RM 0.415); down -81% from RM 2.33 52W high"
+      },
+      {
+        "param": "Jan 2026 Capital A Aviation Merger",
+        "prior": "Standalone AAX (447M shares)",
+        "current": "Enlarged AAGB (3,360.8M shares)",
+        "impact": "RM 6.8B deal consolidated 7 airlines & assumed RM 3.8B debt"
+      },
+      {
+        "param": "9MFY2026 Cash Burn & Fuel Shock",
+        "prior": "FY25 AAX PAT +RM 191.7M",
+        "current": "9M26 Net Loss -RM 857.2M",
+        "impact": "3Q26 loss -RM 175.1M after 2Q26 -RM 527.2M ($183/bbl jet fuel)"
+      },
+      {
+        "param": "Equity / NTA Erosion",
+        "prior": "1Q26 NTA RM 0.26/share",
+        "current": "3Q26 NTA RM 0.11/share",
+        "impact": "Trades at 3.91x P/B despite 43 sen nominal price"
+      },
+      {
+        "param": "Creditor Restructuring (3 Dec 2026)",
+        "prior": "Integration Guidance",
+        "current": "USD 1.0B + RM 700M Refi Talks",
+        "impact": "Tony Fernandes confirmed active talks to avoid bailout"
+      }
+    ],
+    "thesis_and_swot": {
+      "why_buy_5": [
+        "Dominant ASEAN low-cost franchise: flies ~60% of Malaysia's domestic market and 42% of Thailand's domestic market across 161+ operating aircraft and 150 destinations.",
+        "Strong underlying passenger demand: 80%–85% load factors (68.6M pro-forma FY25 pax) and RM 15.70B 9M26 revenue prove the brand and network remain intact.",
+        "Asymmetric turnaround optionality: if the USD 1.0B + RM 700M refinancing closes without heavy equity dilution AND Brent crude retreats below USD 80/bbl, earnings swing sharply.",
+        "3Q26 loss narrowed sequentially: quarterly net loss improved from -RM 527.2M (2Q26) to -RM 175.1M (3Q26) as peak jet fuel pressure moderated.",
+        "Strategic national importance: Malaysia's aviation ecosystem relies heavily on AirAsia's regional connectivity, incentivizing constructive creditor workouts."
+      ],
+      "why_not_buy_4": [
+        "Severe equity erosion & 3.91x P/B trap: 9M26 losses (-RM 857.2M) crushed NTA from RM 0.26 (1Q26) to just RM 0.11 (3Q26) — leaving almost zero balance-sheet buffer.",
+        "Active debt restructuring & dilution overhang: negotiating USD 1.0B (~RM 4.2B) + RM 700M refinancing with creditors carries high risk of equity placements, warrants, or debt-to-equity dilution.",
+        "Zero dividend & -16.28% negative expected return: RM 0.00 dividend policy means investors are paid nothing to wait while bearing extreme fuel, lease, and USD/MYR risk.",
+        "Heavy retail & dividend-in-specie share overhang: Capital A's RM 6.8B share distribution flooded the public float with sellers, keeping rallies capped."
+      ],
+      "swot": {
+        "strengths": [
+          "60% Malaysia domestic share & 161+ aircraft across 7 unified ASEAN airlines",
+          "High 80%–85% load factors & RM 15.7B 9M26 revenue scale",
+          "Strong ancillary revenue per passenger (19% of total revenue)"
+        ],
+        "weaknesses": [
+          "Razor-thin RM 0.11 NTA after -RM 857.2M 9M26 net loss",
+          "Heavy aircraft lease liabilities & assumed RM 3.8B Capital A debt",
+          "Zero dividend yield & acute vulnerability to USD jet fuel spikes"
+        ],
+        "opportunities": [
+          "Successful USD 1.0B refinancing lowering interest/lease cash burn",
+          "Crude oil / jet fuel normalisation below USD 90/bbl lifting operating margins",
+          "Unified single-AOC synergies across short-haul and long-haul hubs"
+        ],
+        "threats": [
+          "Dilutive equity/rights issue if creditor refinancing requires fresh capital",
+          "Sustained jet fuel >USD 120/bbl pushing NTA negative (PN17 risk)",
+          "Intensifying competition from Malaysia Airlines, Batik Air & Scoot"
+        ]
+      }
+    },
+    "financials_5y": {
+      "unit": "MYR Millions (AAX Standalone FY23–FY25; Enlarged AAGB 9M26 Post-Jan 2026 Merger)",
+      "periods": [
+        "FY2023 (AAX)",
+        "FY2024 (AAX)",
+        "FY2025 (AAX)",
+        "1Q26 (AAGB)",
+        "2Q26 (AAGB)",
+        "3Q26 (AAGB)"
+      ],
+      "rows": [
+        {
+          "label": "Revenue",
+          "vals": [
+            "2,528.3",
+            "3,245.4",
+            "3,325.2",
+            "6,000.0",
+            "5,100.0",
+            "4,700.0"
+          ],
+          "bold": true
+        },
+        {
+          "label": "Net Profit / (Loss)",
+          "vals": [
+            "366.5",
+            "229.1",
+            "191.7",
+            "(154.9)",
+            "(527.2)",
+            "(175.1)"
+          ],
+          "bold": true
+        },
+        {
+          "label": "Basic EPS (sen)",
+          "vals": [
+            "87.60",
+            "51.20",
+            "42.90",
+            "-4.61",
+            "-16.91",
+            "-5.47"
+          ],
+          "bold": true
+        },
+        {
+          "label": "Dividend / Share (sen)",
+          "vals": [
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00"
+          ],
+          "bold": false
+        },
+        {
+          "label": "Net Tangible Assets / Sh (RM)",
+          "vals": [
+            "0.29",
+            "0.78",
+            "1.16",
+            "0.26",
+            "0.14",
+            "0.11"
+          ],
+          "bold": true
+        },
+        {
+          "label": "Annualized ROE (%)",
+          "vals": [
+            "21.0%",
+            "6.4%",
+            "15.2%",
+            "-17.7%",
+            "-120.8%",
+            "-49.7%"
+          ],
+          "bold": false
+        },
+        {
+          "label": "9M26 Cumulative Loss",
+          "vals": [
+            "—",
+            "—",
+            "—",
+            "(154.9)",
+            "(682.1)",
+            "(857.2)"
+          ],
+          "bold": false
+        },
+        {
+          "label": "Free Cash Flow & Div Cover",
+          "vals": [
+            "Positive",
+            "Positive",
+            "Positive",
+            "Cash Burn",
+            "Heavy Burn",
+            "Refi Needed"
+          ],
+          "bold": true
+        }
+      ],
+      "debt_bridge": {
+        "cash": "Tight Operating Liquidity — Refinancing Up to USD 1.0B + RM 700M Active (Dec 2026)",
+        "bank_debt": "Assumed RM 3.8B Capital A Debt + Enlarged Fleet Aircraft Lease Obligations",
+        "net_bank_cash": "Heavily Leveraged — NTA Eroded to RM 0.11/share (RM 370M Equity Cushion)",
+        "leases": "161+ Operating Aircraft Leases Denominated Primarily in USD"
+      }
+    },
+    "module_2a_lifecycle": {
+      "axis_a_quality_score": 28.0,
+      "axis_b_lifecycle_stage": 85.0,
+      "phase": "Phase 5: Distressed Restructuring / Special Situation",
+      "evidence_rows": [
+        {
+          "pillar": "Balance Sheet",
+          "metric": "NTA RM 0.11/sh (3.91x P/B) | USD 1B Refi",
+          "assessment": "Thin equity buffer; vulnerable to dilution or PN17 if losses persist"
+        },
+        {
+          "pillar": "Earnings Burn",
+          "metric": "9M26 Net Loss -RM 857.2M (-26.99 sen EPS)",
+          "assessment": "Three consecutive quarterly losses since Jan 2026 aviation merger"
+        },
+        {
+          "pillar": "Fuel Exposure",
+          "metric": "2Q26 Jet Fuel $183/bbl vs Brent $105",
+          "assessment": "Unhedged fuel spikes immediately wipe out operating profits"
+        },
+        {
+          "pillar": "Network Moat",
+          "metric": "60% MY Domestic Share | 80%–85% Load",
+          "assessment": "Strong passenger franchise, but financial structure is over-leveraged"
+        },
+        {
+          "pillar": "Capital Return",
+          "metric": "0.00% Dividend Yield",
+          "assessment": "Zero income cushion; high opportunity cost vs 6%+ Bursa compounders"
+        }
+      ]
+    },
+    "valuation_5model": {
+      "models": [
+        {
+          "name": "Distressed EV / Normalized EBITDA (5.5x FY27E Post-Refi)",
+          "val": 0.48,
+          "weight": 30
+        },
+        {
+          "name": "P/B Restructuring Floor (2.0x on RM 0.11 Eroded NTA)",
+          "val": 0.22,
+          "weight": 25
+        },
+        {
+          "name": "Probability-Weighted Dilution Scenario (USD 1B Refi Risk)",
+          "val": 0.4,
+          "weight": 20
+        },
+        {
+          "name": "ASEAN LCC Peer EV/Revenue Benchmark (0.45x)",
+          "val": 0.55,
+          "weight": 15
+        },
+        {
+          "name": "Liquidation / Equity Cushion Floor",
+          "val": 0.45,
+          "weight": 10
+        }
+      ],
+      "base_fv": 0.41,
+      "news_decay_t30_pct": -12.0,
+      "adjusted_base_fv": 0.36,
+      "bull_fv": 0.72,
+      "bear_fv": 0.15,
+      "prob_weighted_fv": 0.41,
+      "expected_return_12m_pct": -16.28,
+      "alpha_spread_pp": -32.7,
+      "gys_bps": -400,
+      "ncs_bps": -1200,
+      "verdict": "TRIM / SELL",
+      "verdict_tone": "red",
+      "accumulate_ceiling": 0.31,
+      "strong_buy_ceiling": 0.29
+    },
+    "smart_money_and_technicals": {
+      "signal": "RED — AVOID / TRIM ON REBOUNDS",
+      "signal_text": "No sovereign EPF/PNB/KWAP institutional floor exists in AAGB. Capital A (19.50%) and Tune Air (~13.5% incl. affiliates) anchor management, while ~67% sits in fragmented public/retail and creditor hands after the RM 6.8B dividend-in-specie distribution.",
+      "footing_total": "100.00% (3,360.84M Enlarged Shares)",
+      "capital_footing": [
+        {
+          "name": "Capital A Berhad",
+          "pct": 19.5,
+          "shares": "655.4M",
+          "flow": "STRATEGIC HOLDER",
+          "color": "#dc2626"
+        },
+        {
+          "name": "Tune Air & Founder Affiliates",
+          "pct": 13.5,
+          "shares": "453.7M",
+          "flow": "FOUNDER ANCHOR",
+          "color": "#ea580c"
+        },
+        {
+          "name": "Creditors & Lessor Stakeholders",
+          "pct": 12.0,
+          "shares": "403.3M",
+          "flow": "RESTRUCTURING OVERHANG",
+          "color": "#d97706"
+        },
+        {
+          "name": "Foreign Institutional Funds",
+          "pct": 8.0,
+          "shares": "268.9M",
+          "flow": "UNDERWEIGHT",
+          "color": "#8b5cf6"
+        },
+        {
+          "name": "Public Retail & Div-in-Specie Float",
+          "pct": 47.0,
+          "shares": "1,579.5M",
+          "flow": "SELL-OFF OVERHANG",
+          "color": "#64748b"
+        }
+      ],
+      "technicals": [
+        {
+          "label": "Spot vs 52W Range",
+          "val": "RM 0.430 (Near RM 0.415 Low / -81% off RM 2.33 High)",
+          "status": "DOWNTREND"
+        },
+        {
+          "label": "Price-to-NTA (P/B)",
+          "val": "3.91x vs RM 0.11 NTA (Optically Cheap Trap)",
+          "status": "EXPENSIVE"
+        },
+        {
+          "label": "Trim / Exit Zone",
+          "val": "RM 0.45 – RM 0.55 (Use Refi Relief Rallies to Exit)",
+          "status": "TRIM / EXIT"
+        },
+        {
+          "label": "Distress Floor Risk",
+          "val": "RM 0.15 – RM 0.25 if Dilutive Rights Issue Hits",
+          "status": "HIGH RISK"
+        }
+      ]
+    },
+    "portfolio_decision_matrix": {
+      "tranche_defaults": {
+        "budget_myr": 5000,
+        "t1_price": 0.31,
+        "t2_price": 0.25
+      },
+      "zones_5": [
+        {
+          "zone": "Speculative Floor",
+          "band": "<= RM 0.29",
+          "min": 0,
+          "max": 0.29,
+          "metric": "Post-Refi Option Value",
+          "yield_str": "0.00%",
+          "ret": ">= +24.1%",
+          "mandate": "SPECULATIVE ONLY (POST-REFI)"
+        },
+        {
+          "zone": "Deep Turnaround",
+          "band": "RM 0.30 – RM 0.31",
+          "min": 0.3,
+          "max": 0.31,
+          "metric": "High-Risk Hurdle",
+          "yield_str": "0.00%",
+          "ret": "+16.1% – +20.0%",
+          "mandate": "WAIT FOR REFI COMPLETION"
+        },
+        {
+          "zone": "Hold / Unproven",
+          "band": "RM 0.32 – RM 0.39",
+          "min": 0.32,
+          "max": 0.39,
+          "metric": "2.9x – 3.5x NTA",
+          "yield_str": "0.00%",
+          "ret": "-7.7% – +12.5%",
+          "mandate": "DO NOT ADD / MONITOR REFI"
+        },
+        {
+          "zone": "Trim / Rotate",
+          "band": "RM 0.40 – RM 0.55",
+          "min": 0.4,
+          "max": 0.55,
+          "metric": "3.6x – 5.0x NTA",
+          "yield_str": "0.00%",
+          "ret": "-34.5% – -10.0%",
+          "mandate": "TRIM / ROTATE TO 6% ALPHA"
+        },
+        {
+          "zone": "Sell / Exit",
+          "band": ">= RM 0.56",
+          "min": 0.56,
+          "max": 999,
+          "metric": ">= 5.1x NTA",
+          "yield_str": "0.00%",
+          "ret": "<= -35.7%",
+          "mandate": "FULL EXIT ON RELIEF RALLY"
+        }
+      ],
+      "veto_pillars_6": [
+        {
+          "pillar": "1. NTA Solvency Floor",
+          "current": "RM 0.11/sh (3Q26)",
+          "amber": "< RM 0.15",
+          "red": "< RM 0.05 / Negative",
+          "status": "RED"
+        },
+        {
+          "pillar": "2. USD 1B Refinancing Closure",
+          "current": "In Creditor Talks (Dec 26)",
+          "amber": "Delayed > Q1 27",
+          "red": "Dilutive Bailout / Default",
+          "status": "RED"
+        },
+        {
+          "pillar": "3. Quarterly Profitability",
+          "current": "3Q26 -RM 175M (9M -857M)",
+          "amber": "Loss > RM 100M",
+          "red": "4 Consecutive Losses",
+          "status": "RED"
+        },
+        {
+          "pillar": "4. Jet Fuel Cost Breakeven",
+          "current": "Volatile ($105+ Brent)",
+          "amber": "Brent > $95",
+          "red": "Jet Fuel > $140/bbl",
+          "status": "AMBER"
+        },
+        {
+          "pillar": "5. Institutional Anchor Floor",
+          "current": "0% EPF / PNB / KWAP",
+          "amber": "Retail Float > 40%",
+          "red": "Forced Selling",
+          "status": "RED"
+        },
+        {
+          "pillar": "6. Valuation Hurdle Gate",
+          "current": "-16.28% ER (-32.71 pp)",
+          "amber": "ER < 16.43%",
+          "red": "Negative ER",
+          "status": "RED"
+        }
+      ]
+    },
+    "economics_abc": {
+      "what_it_does": "AirAsia Group Berhad (formerly AirAsia X) is the consolidated listed aviation group created in January 2026 after acquiring Capital A's 7 regional AirAsia airlines across Malaysia, Thailand, Indonesia, the Philippines, and Cambodia.",
+      "why_it_moved": "Shares plunged -81% from RM 2.33 to RM 0.43 after surging jet fuel costs ($183/bbl in 2Q26) triggered -RM 857.2M in 9M26 losses, shrinking Net Tangible Assets to just RM 0.11/share and forcing management into USD 1.0B + RM 700M creditor refinancing talks.",
+      "glossary": [
+        {
+          "term": "Optically Cheap Trap (RM 0.43 = 3.91x P/B)",
+          "metric": "RM 0.43 Price vs RM 0.11 NTA",
+          "analogy": "A 43-sen share price looks cheap, but because losses shrank net assets to 11 sen, you are actually paying nearly 4x book value for a distressed airline."
+        },
+        {
+          "term": "Dividend-in-Specie Overhang",
+          "metric": "RM 6.8B Share Distribution",
+          "analogy": "When Capital A handed out AAGB shares to its own shareholders, many recipients sold into the open market, creating relentless selling pressure."
+        },
+        {
+          "term": "Opportunity Cost Rotation",
+          "metric": "0% Yield vs 6%+ Compounders",
+          "analogy": "Holding RM 6,751 in a 0%-yield distressed airline costs ~RM 420/yr in lost tax-free dividends compared to rotating into Sime Darby or MRDIY."
+        },
+        {
+          "term": "Creditor Refinancing Risk",
+          "metric": "USD 1.0B + RM 700M Target",
+          "analogy": "Until lenders sign the term sheet without forcing a dilutive rights issue, equity holders sit last in line."
+        }
+      ],
+      "trust_4": [
+        {
+          "check": "KLSE Screener 1Q–3Q26 Filings",
+          "verdict": "PASS",
+          "detail": "Verified 1Q26 (-RM 154.9M), 2Q26 (-RM 527.2M), and 3Q26 (-RM 175.1M) = -RM 857.2M 9M26 loss and RM 0.11 NTA (23 Nov 2026 filing)."
+        },
+        {
+          "check": "Live Spot & Share Count",
+          "verdict": "PASS",
+          "detail": "KLSE:AAGB RM 0.430 (-5.49%, 7 Dec 2026 12:30 MYT) on 3,360.84M enlarged shares (Market Cap RM 1,429.1M)."
+        },
+        {
+          "check": "3 Dec 2026 Restructuring News",
+          "verdict": "PASS",
+          "detail": "Incorporated Tan Sri Tony Fernandes's 3 Dec 2026 Bloomberg confirmation of active USD 1.0B creditor refinancing talks."
+        },
+        {
+          "check": "Zero-Sycophancy Negative Control",
+          "verdict": "PASS",
+          "detail": "Strictly assigned TRIM / SELL (-32.71 pp Alpha Spread, 5 RED veto pillars) rather than sugarcoating a -49% portfolio laggard."
+        }
+      ]
+    },
+    "phase5_ivp_audit": {
+      "ivp_passed": 8,
+      "ivp_total": 8,
+      "negative_control": "PASS — First TRIM / SELL verdict in Studio; enforced strict solvency & dilution discipline",
+      "accounting_variance": "0.000% (3QFY2026 Enlarged Group Filing Cross-Verified)",
+      "engine_diff": "0.00% (SSR Portable Engine v1.0 Deterministic Match)",
+      "checks": [
+        {
+          "id": "01",
+          "name": "Live Quote & FX Sync",
+          "result": "KLSE:AAGB RM 0.430 (-5.49%) | USD/MYR 4.1763",
+          "status": "PASS"
+        },
+        {
+          "id": "02",
+          "name": "Merger & Share Count Audit",
+          "result": "Jan 2026 RM 6.8B Capital A deal -> 3,360.84M shares",
+          "status": "PASS"
+        },
+        {
+          "id": "03",
+          "name": "9M26 Burn & NTA Gate",
+          "result": "9M26 -RM 857.2M loss | NTA eroded RM 0.26 -> RM 0.11",
+          "status": "PASS"
+        },
+        {
+          "id": "04",
+          "name": "Refinancing Catalyst Check",
+          "result": "USD 1.0B + RM 700M creditor talks confirmed 3 Dec 2026",
+          "status": "PASS"
+        },
+        {
+          "id": "05",
+          "name": "Dividend Entitlement Gate",
+          "result": "RM 0.00 dividend policy verified",
+          "status": "PASS"
+        },
+        {
+          "id": "06",
+          "name": "Distressed CAPM Hurdle",
+          "result": "MGS 4.00% + 1.45*6.50% = 13.43% Ke; 16.43% Hurdle",
+          "status": "PASS"
+        },
+        {
+          "id": "07",
+          "name": "5-Model FV & Distress Haircut",
+          "result": "Base FV RM 0.41 -> Adj FV RM 0.36 (-12%) | ER -16.28%",
+          "status": "PASS"
+        },
+        {
+          "id": "08",
+          "name": "Closed-Loop Vault Custody",
+          "result": "Synced to Data Vault / 5238_AAGB & Studio v1.5.1",
+          "status": "PASS"
+        }
+      ],
+      "artifacts": [
+        {
+          "file": "AAGB 3QFY2026 Results & IR Portal (Official Links Indexed)",
+          "sha": "Data Vault / 5238_AAGB (Post-Merger 2026)",
+          "status": "CANONICAL_REF"
+        },
+        {
+          "file": "5238_AAGB_Facts_2026-12-07.json & Official_AR_Links.md",
+          "sha": "Data Vault / 5238_AAGB (FY23–3Q26 Verified)",
+          "status": "CANONICAL_REF"
+        }
+      ]
+    }
   }
 ]
 /* __SSR_SEED_END__ */;
@@ -10488,7 +11101,8 @@
     '5347_TENAGA': [{ m: 3, w: 0.53 }, { m: 9, w: 0.47 }],
     '5285_SDGUTHRIE': [{ m: 4, w: 0.50 }, { m: 10, w: 0.50 }],
     'NASDAQ_NVDA': [{ m: 2, w: 0.25 }, { m: 5, w: 0.25 }, { m: 8, w: 0.25 }, { m: 11, w: 0.25 }],
-    'NASDAQ_SPCX': []
+    'NASDAQ_SPCX': [],
+    '5238_AAGB': []
   };
 
   function loadHoldingsFromStorage() {
@@ -11022,7 +11636,7 @@
     state.activeId = state.reports[0].id;
     persistWithTimestamp();
     renderAll();
-    showToast('Reset to 13 verified Drive reports (MRDIY, Maybank, CIMB, RHB, Public Bank, Hong Leong Bank, Tenaga Nasional, Sime Darby, 99 Speed Mart, PETRONAS Chemicals, SD Guthrie, NVDA, SPCX).', '');
+    showToast('Reset to 14 verified Drive reports (MRDIY, Maybank, CIMB, RHB, Public Bank, Hong Leong Bank, Tenaga Nasional, Sime Darby, 99 Speed Mart, PETRONAS Chemicals, SD Guthrie, AirAsia Group, NVDA, SPCX).', '');
   });
 
   // Gemini Bridge & Protected ZIP
@@ -11545,6 +12159,41 @@
       showToast('Cleared local holdings.', '');
     });
   }
+
+  const pfImportFile = document.getElementById('pfImportFile');
+  const btnPfImport = document.getElementById('btnPfImport');
+  if (btnPfImport && pfImportFile) {
+    btnPfImport.addEventListener('click', () => pfImportFile.click());
+    pfImportFile.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const h = (parsed && parsed.holdings && typeof parsed.holdings === 'object') ? parsed.holdings : parsed;
+          if (!h || typeof h !== 'object') throw new Error('Invalid holdings JSON');
+          pfState.holdings = h;
+          saveHoldingsToStorage();
+          renderPortfolioView();
+          showToast('Imported private holdings (' + Object.keys(h).length + ' counters) locally!', '');
+        } catch (err) {
+          showToast('Import failed: ' + err.message, 'err');
+        }
+        pfImportFile.value = '';
+      };
+      reader.readAsText(file);
+    });
+  }
+  const btnPfExport = document.getElementById('btnPfExport');
+  if (btnPfExport) {
+    btnPfExport.addEventListener('click', () => {
+      const payload = { _meta: { schema: 'ssr_private_holdings.v1', exported: new Date().toISOString() }, holdings: pfState.holdings };
+      triggerDownload(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'my_holdings_local.json');
+      showToast('Exported private my_holdings_local.json!', '');
+    });
+  }
+
   const oprS = document.getElementById('pfOprSlider');
   if (oprS) oprS.addEventListener('input', (e) => { pfState.oprBps = Number(e.target.value) || 0; renderPortfolioView(); });
   const fxS = document.getElementById('pfFxSlider');

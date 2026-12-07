@@ -10,3 +10,4 @@ __pycache__/
 *.pyc
 .env
 .vscode/
+my_holdings_local.json
