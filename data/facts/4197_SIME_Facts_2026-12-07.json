@@ -1,0 +1,647 @@
+{
+  "schema_version": "ssr_report_ui.v1",
+  "id": "4197_SIME",
+  "meta": {
+    "ticker": "4197.KL",
+    "exchange": "BURSA",
+    "company_name": "Sime Darby Berhad",
+    "bloomberg": "SIME MK",
+    "isin": "MYL4197OO009",
+    "sector": "Consumer & Industrial Conglomerate",
+    "as_of_date": "2026-12-07",
+    "currency": "MYR",
+    "subtitle": "Core Net Profit +32.6% (RM 1.55B FY26), 2.54x FCF Dividend Coverage & 6.67% Tax-Exempt Yield at 0.72x P/B"
+  },
+  "governance_custody": {
+    "producer_id": "STAFF-MKT-SSR-001",
+    "producer_version": "v1.6.0",
+    "directive_authority": "Cheong Hon Loong (HA-L5-CHL)",
+    "lifecycle_state": "VERIFIED_LOCAL",
+    "engine_baseline_modified": false,
+    "vault_path": "Stock_Specialist_Research/Data Vault/4197_SIME/",
+    "cycle_label": "Cycle #001 (2026-12-07 Audited AR26 + Q1FY27)",
+    "prior_cycles": [
+      {
+        "label": "FY2025 Audited Baseline (2025-06-30)",
+        "as_of_date": "2025-06-30",
+        "spot_price": 2.28,
+        "adjusted_base_fv": 2.38,
+        "expected_return_12m_pct": 10.53,
+        "capm_ke_pct": 8.84,
+        "accumulate_hurdle_pct": 11.84,
+        "accumulate_ceiling": 2.25,
+        "axis_a_quality_score": 69.0,
+        "verdict": "HOLD",
+        "verdict_tone": "amber"
+      }
+    ]
+  },
+  "market_snapshot": {
+    "spot_price": 2.1,
+    "prior_price": 2.34,
+    "usd_myr": 4.1905,
+    "market_cap_label": "RM 14,312.8M",
+    "shares_label": "6,815.60M shares",
+    "range_52w": "RM 1.87 \u2013 RM 2.68",
+    "trailing_pe": 8.11,
+    "dps_annual": 0.14,
+    "dps_ltm": 0.14,
+    "dps_quarterly": 0.03,
+    "yield_gross_pct": 6.67,
+    "yield_net_my_pct": 6.67,
+    "yield_ltm_pct": 6.67,
+    "ex_div_date": "2026-09-15",
+    "pay_date": "2026-09-30",
+    "settlement_rule": "BURSA T+2",
+    "entitlement_status": "EX-DIVIDEND / NON-RECEIVABLE \u2014 FY26 2nd interim (11.0 sen) & Q4 payouts went ex in Sep 2026. Next 1st interim FY27 (est. 3.0\u20134.0 sen) expected Mar 2027.",
+    "entitlement_tone": "amber",
+    "my_tax_note": "Single-tier MYR dividend: 100% tax-exempt up to RM 100,000/yr (2% above RM 100k)."
+  },
+  "macro_and_hurdle": {
+    "rf_label": "MGS 10Y (Locked)",
+    "rf_pct": 4.0,
+    "opr_label": "BNM OPR 2.75%",
+    "erp_pct": 5.5,
+    "beta_raw": 0.82,
+    "beta_blume": 0.88,
+    "capm_ke_pct": 8.84,
+    "accumulate_hurdle_pct": 11.84
+  },
+  "longitudinal_delta": [
+    {
+      "param": "FY2026 Core Net Profit",
+      "prior": "RM 1,167M (FY25)",
+      "current": "RM 1,547M (FY26)",
+      "impact": "+32.6% YoY core profit rebound; Core ROE at 5-year high of 8.0%"
+    },
+    {
+      "param": "Q1 FY2027 Core Profit (26 Nov 2026)",
+      "prior": "RM 335M (Q1 FY26)",
+      "current": "RM 398M (Q1 FY27)",
+      "impact": "+18.8% YoY; UMW PBIT +65.5% to RM 432M (incl. RM 148M Serendah land)"
+    },
+    {
+      "param": "Bank Borrowings (Ex-MFRS 16)",
+      "prior": "RM 7,122M (FY25)",
+      "current": "RM 6,385M (FY26)",
+      "impact": "-RM 737M de-leveraging; ex-lease net gearing down to 15.1%"
+    },
+    {
+      "param": "Audited Statutory Filing (PwC)",
+      "prior": "Unaudited Results",
+      "current": "AR 2026 Audited",
+      "impact": "0.000% BS identity variance (Assets RM 45,975M = Eq + Liab)"
+    }
+  ],
+  "thesis_and_swot": {
+    "why_buy_5": [
+      "Core earnings inflection: FY2026 Core Net Profit jumped +32.6% YoY to RM 1,547M (Core ROE 8.0%, 5-year high), followed by +18.8% YoY Q1 FY2027 core profit to RM 398M.",
+      "Fortress cash conversion: FY2026 OCF of RM 3,511M and Free Cash Flow of RM 2,426M cover the RM 954M (14.0 sen) annual dividend 2.54x over.",
+      "Deep asset backing: Trading at RM 2.10 (0.72x P/B vs. RM 2.91 audited NAV/share and 8.1x trailing P/E) while paying a 6.67% single-tier tax-exempt yield.",
+      "Aggressive post-UMW de-leveraging: Ex-lease bank debt fell RM 737M YoY to RM 6,385M (ex-lease net gearing just 15.1% vs. RM 2,794M cash).",
+      "Structural data-centre power-systems tailwind in Industrial (Malaysia & China) plus UMW's dominant Toyota/Perodua Malaysian market share."
+    ],
+    "why_not_buy_4": [
+      "Chinese Mainland Motors division remains loss-making amid severe EV price wars and heavy dealership discounting (Q1 FY27 Motors PBIT RM 117M).",
+      "Australasia Industrial product-support and rental margins face cyclical softness as mining clients defer servicing spend.",
+      "Q1 FY27 UMW PBIT (RM 432M) included a RM 148M non-recurring industrial land gain at Serendah, flattering headline quarterly momentum.",
+      "Thin group operating margin (3.6% FY26) leaves earnings sensitive to inventory write-downs (RM 138M FY26) and AUD/RMB FX swings."
+    ],
+    "swot": {
+      "strengths": [
+        "RM 69.5B Asia-Pacific revenue scale across Industrial (Caterpillar), Motors, and UMW (Toyota/Perodua)",
+        "RM 2,426M FY26 FCF covering 14.0 sen dividend 2.54x",
+        "PNB (40.6%) + EPF (16.5%) + KWAP (6.8%) sovereign institutional backing"
+      ],
+      "weaknesses": [
+        "Structurally thin 3.6%\u20134.4% consolidated operating margins",
+        "Loss-making Mainland China luxury auto dealerships"
+      ],
+      "opportunities": [
+        "Data-centre backup power systems demand in Malaysia & China",
+        "EV dealership leadership in Singapore & Malaysia (BYD/BMW) + MVV/Serendah land monetization"
+      ],
+      "threats": [
+        "Prolonged Chinese auto price war compressing Motors margins",
+        "Australian mining capex slowdown & weaker AUD translation"
+      ]
+    }
+  },
+  "financials_5y": {
+    "unit": "RM Million",
+    "periods": [
+      "FY2022",
+      "FY2023",
+      "FY2024",
+      "FY2025",
+      "FY2026",
+      "Q1 FY27"
+    ],
+    "rows": [
+      {
+        "label": "Revenue (Continuing)",
+        "vals": [
+          "42,502",
+          "48,288",
+          "67,132",
+          "70,061",
+          "69,467",
+          "16,700"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Profit Before Interest & Tax (PBIT)",
+        "vals": [
+          "1,796",
+          "2,084",
+          "2,758",
+          "3,592",
+          "3,078",
+          "768"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Operating Margin (%)",
+        "vals": [
+          "4.1%",
+          "4.2%",
+          "3.7%",
+          "4.4%",
+          "3.6%",
+          "\u2014"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Statutory Net Profit (PATAMI)",
+        "vals": [
+          "1,103",
+          "1,458",
+          "3,306",
+          "2,061",
+          "1,762",
+          "416"
+        ],
+        "bold": true
+      },
+      {
+        "label": "Core Net Profit",
+        "vals": [
+          "1,195",
+          "1,154",
+          "1,316",
+          "1,167",
+          "1,547",
+          "398"
+        ],
+        "bold": true
+      },
+      {
+        "label": "Core ROE (%)",
+        "vals": [
+          "7.6%",
+          "7.2%",
+          "7.2%",
+          "6.2%",
+          "8.0%",
+          "8.1%*"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Operating Cash Flow (OCF)",
+        "vals": [
+          "\u2014",
+          "\u2014",
+          "\u2014",
+          "5,299",
+          "3,511",
+          "\u2014"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Capital Expenditure (PPE + Intang.)",
+        "vals": [
+          "\u2014",
+          "\u2014",
+          "\u2014",
+          "(1,094)",
+          "(1,085)",
+          "\u2014"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Free Cash Flow (OCF - Capex)",
+        "vals": [
+          "\u2014",
+          "\u2014",
+          "\u2014",
+          "4,205",
+          "2,426",
+          "\u2014"
+        ],
+        "bold": true
+      },
+      {
+        "label": "Net Assets Per Share (RM)",
+        "vals": [
+          "2.35",
+          "2.48",
+          "2.84",
+          "2.82",
+          "2.91",
+          "\u2014"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Net Dividend Per Share (sen)",
+        "vals": [
+          "11.5",
+          "13.0",
+          "13.0",
+          "14.0",
+          "14.0",
+          "\u2014"
+        ],
+        "bold": false
+      }
+    ],
+    "debt_bridge": {
+      "cash": "RM 2,794M (+ RM 522M FVTPL money market = RM 3,316M)",
+      "bank_debt": "RM 6,385M (Islamic RM 2,541M + Conventional RM 3,844M)",
+      "net_bank_cash": "RM 3,591M Net Bank Debt (15.1% Ex-Lease Net Gearing)",
+      "leases": "RM 2,169M (MFRS 16 Non-Current RM 1,758M + Current RM 411M)"
+    }
+  },
+  "module_2a_lifecycle": {
+    "axis_a_quality_score": 73.5,
+    "axis_b_lifecycle_stage": 72.0,
+    "phase": "Phase 4: Capital Return",
+    "evidence_rows": [
+      {
+        "pillar": "Revenue Trajectory (30%)",
+        "metric": "RM 69.5B FY26 (Post-UMW Scale)",
+        "assessment": "Mature regional leader"
+      },
+      {
+        "pillar": "Profitability & Moat (30%)",
+        "metric": "Core ROE 8.0% (+180 bps YoY)",
+        "assessment": "Recovering cyclical moat"
+      },
+      {
+        "pillar": "Capital Efficiency / FCF (20%)",
+        "metric": "RM 2,426M FCF (157% of Core PAT)",
+        "assessment": "Strong working-capital cash engine"
+      },
+      {
+        "pillar": "Capital Return (20%)",
+        "metric": "6.67% Net Yield (62% Core Payout)",
+        "assessment": "High-yield Phase 4 distributor"
+      },
+      {
+        "pillar": "Decline Veto Check",
+        "metric": "0 of 2 structural triggers",
+        "assessment": "Protected in Phase 4 (Core profit +32.6%)"
+      }
+    ]
+  },
+  "valuation_5model": {
+    "models": [
+      {
+        "name": "Normalized DDM / GGM (14 sen, g=3.0%)",
+        "val": 2.47,
+        "weight": "30%"
+      },
+      {
+        "name": "Sum-of-Parts (Industrial + UMW + Motors)",
+        "val": 2.62,
+        "weight": "25%"
+      },
+      {
+        "name": "Forward Core P/E (10.5x FY27E)",
+        "val": 2.48,
+        "weight": "20%"
+      },
+      {
+        "name": "P/B vs Core ROE (0.85x NAV RM 2.91)",
+        "val": 2.47,
+        "weight": "15%"
+      },
+      {
+        "name": "Dividend Yield Mean Reversion (5.5%)",
+        "val": 2.55,
+        "weight": "10%"
+      }
+    ],
+    "base_fv": 2.52,
+    "news_decay_t30_pct": -1.5,
+    "adjusted_base_fv": 2.48,
+    "bull_fv": 2.95,
+    "bear_fv": 2.05,
+    "prob_weighted_fv": 2.49,
+    "expected_return_12m_pct": 24.76,
+    "alpha_spread_pp": 12.92,
+    "gys_bps": "+267 bps vs MGS 10Y (4.00%)",
+    "ncs_bps": "+392 bps vs BNM OPR (2.75%)",
+    "verdict": "ACCUMULATE",
+    "verdict_tone": "green",
+    "accumulate_ceiling": 2.34,
+    "strong_buy_ceiling": 2.12
+  },
+  "smart_money_and_technicals": {
+    "signal": "GREEN",
+    "signal_text": "[GREEN] Sovereign Institutional Anchor (PNB 40.6% + EPF 16.5% + KWAP 6.8% = 63.9% domestic GLIC lock) with Foreign Ownership at 23.5%.",
+    "footing_total": "6,815.60M Shares (100.000% Exact Footing \u2014 As at 31 Oct 2026)",
+    "capital_footing": [
+      {
+        "name": "Funds Managed by PNB",
+        "pct": 36.3,
+        "shares": "2,474.06M",
+        "flow": "Sovereign Core Anchor",
+        "color": "#002244"
+      },
+      {
+        "name": "PNB Direct",
+        "pct": 4.3,
+        "shares": "293.07M",
+        "flow": "Strategic Promoter",
+        "color": "#0F3D6E"
+      },
+      {
+        "name": "EPF (KWSP)",
+        "pct": 16.5,
+        "shares": "1,124.57M",
+        "flow": "Long-Term Institutional Core",
+        "color": "#166534"
+      },
+      {
+        "name": "KWAP",
+        "pct": 6.8,
+        "shares": "463.46M",
+        "flow": "Pension Income Anchor",
+        "color": "#0D9488"
+      },
+      {
+        "name": "Foreign Institutional",
+        "pct": 23.5,
+        "shares": "1,601.67M",
+        "flow": "Global Cyclical / Value Funds",
+        "color": "#6366F1"
+      },
+      {
+        "name": "Domestic Retail & Others",
+        "pct": 12.6,
+        "shares": "858.77M",
+        "flow": "Dividend Value Support",
+        "color": "#94A3B8"
+      }
+    ],
+    "technicals": [
+      {
+        "label": "52-Week Price Position",
+        "val": "RM 2.10 (Range RM 1.87 \u2013 RM 2.68)",
+        "status": "LOWER QUARTILE VALUE"
+      },
+      {
+        "label": "Book Value Support",
+        "val": "0.72x P/B vs RM 2.91 Audited NAV",
+        "status": "DEEP DISCOUNT"
+      },
+      {
+        "label": "Yield Floor Cushion",
+        "val": "6.67% Net Yield at RM 2.10",
+        "status": "STRONG INCOME FLOOR"
+      },
+      {
+        "label": "Q1 FY27 Catalyst Reaction",
+        "val": "Core Profit +18.8% YoY (RM 398M)",
+        "status": "FUNDAMENTAL TAILWIND"
+      }
+    ]
+  },
+  "portfolio_decision_matrix": {
+    "tranche_defaults": {
+      "budget_myr": 10000,
+      "t1_price": 2.1,
+      "t2_price": 1.98
+    },
+    "zones_5": [
+      {
+        "zone": "1. STRONG ACCUMULATE (Active)",
+        "band": "<= RM 2.12",
+        "min": 0,
+        "max": 2.12,
+        "metric": "<= 0.73x P/B",
+        "yield_str": ">= 6.60%",
+        "ret": ">= +23.6%",
+        "mandate": "Aggressive Buy: Deploy Tranche 1 (50%) at deep NAV discount."
+      },
+      {
+        "zone": "2. ACCUMULATE",
+        "band": "RM 2.13 \u2013 2.34",
+        "min": 2.1201,
+        "max": 2.34,
+        "metric": "0.73x \u2013 0.80x P/B",
+        "yield_str": "5.98% \u2013 6.57%",
+        "ret": "+11.9% \u2013 +23.0%",
+        "mandate": "Systematic Buy below 11.84% hurdle ceiling."
+      },
+      {
+        "zone": "3. HOLD / COMPOUND",
+        "band": "RM 2.35 \u2013 2.48",
+        "min": 2.3401,
+        "max": 2.48,
+        "metric": "0.81x \u2013 0.85x P/B",
+        "yield_str": "5.65% \u2013 5.96%",
+        "ret": "+5.6% \u2013 +11.5%",
+        "mandate": "Hold Core Position; collect 14 sen annual dividend."
+      },
+      {
+        "zone": "4. REDUCE / TRIM",
+        "band": "RM 2.49 \u2013 2.94",
+        "min": 2.4801,
+        "max": 2.94,
+        "metric": "0.86x \u2013 1.01x P/B",
+        "yield_str": "4.76% \u2013 5.62%",
+        "ret": "< Ke (8.84%)",
+        "mandate": "Trim 25%\u201350% as price approaches 1.0x book value."
+      },
+      {
+        "zone": "5. AVOID / FULL EXIT",
+        "band": ">= RM 2.95",
+        "min": 2.9401,
+        "max": 99999,
+        "metric": ">= 1.01x P/B",
+        "yield_str": "<= 4.75%",
+        "ret": "Negative Alpha",
+        "mandate": "Bull ceiling reached; exit cyclical lots."
+      }
+    ],
+    "veto_pillars_6": [
+      {
+        "pillar": "1. Core ROE Trajectory",
+        "current": "8.0% FY26 / 8.1% Q1FY27",
+        "amber": "< 6.5%",
+        "red": "< 5.5% (2Q)",
+        "status": "CLEAR"
+      },
+      {
+        "pillar": "2. FCF Dividend Coverage",
+        "current": "2.54x (RM 2,426M / RM 954M)",
+        "amber": "< 1.30x",
+        "red": "< 1.00x",
+        "status": "CLEAR"
+      },
+      {
+        "pillar": "3. Ex-Lease Net Gearing",
+        "current": "15.1% (Debt RM 6.39B)",
+        "amber": "> 35%",
+        "red": "> 50%",
+        "status": "CLEAR"
+      },
+      {
+        "pillar": "4. China Motors Loss Control",
+        "current": "Loss-making (Q1FY27 PBIT RM 117M)",
+        "amber": "Division PBIT < RM 80M/Q",
+        "red": "Full Motors PBIT < 0",
+        "status": "MONITORED"
+      },
+      {
+        "pillar": "5. Industrial Australasia Margin",
+        "current": "Q1FY27 PBIT RM 219M",
+        "amber": "< RM 200M/Q",
+        "red": "< RM 150M/Q",
+        "status": "MONITORED"
+      },
+      {
+        "pillar": "6. Annual DPS Floor",
+        "current": "14.0 sen (FY25 & FY26)",
+        "amber": "< 12.0 sen",
+        "red": "< 10.0 sen",
+        "status": "CLEAR"
+      }
+    ]
+  },
+  "economics_abc": {
+    "what_it_does": "Sime Darby is a 116-year-old Asia-Pacific industrial and automotive powerhouse: it sells and services Caterpillar mining/construction/data-centre equipment across Australia, China, and Malaysia (Industrial), distributes BMW/BYD/Porsche vehicles (Motors), and owns Malaysia's Toyota/Perodua giant (UMW).",
+    "why_it_moved": "The stock pulled back to RM 2.10 on China auto price-war headlines and softer Australian mining servicing, even though group Core Net Profit jumped +32.6% in FY26 and +18.8% in Q1 FY27 while FCF covered the 14 sen dividend 2.54x.",
+    "glossary": [
+      {
+        "term": "Core vs Statutory Net Profit",
+        "metric": "RM 1,547M Core vs RM 1,762M Statutory",
+        "analogy": "Statutory profit includes one-off land sales (like MVV/Serendah); Core Profit strips those out so you see what the actual recurring engine earns."
+      },
+      {
+        "term": "Bank Debt vs MFRS 16 Leases",
+        "metric": "RM 6.39B Bank Debt vs RM 2.17B Leases",
+        "analogy": "Accounting rules bundle showroom rent (RM 2.17B) into headline debt; separating true bank loans shows clean 15.1% ex-lease net gearing."
+      },
+      {
+        "term": "FCF Dividend Coverage (2.54x)",
+        "metric": "RM 2,426M FCF vs RM 954M Dividend",
+        "analogy": "For every RM 1.00 paid to shareholders in dividends, Sime Darby generated RM 2.54 in real cash after paying for all equipment and capex."
+      },
+      {
+        "term": "Gravity Yield Spread (GYS)",
+        "metric": "+267 bps over MGS 10Y (4.00%)",
+        "analogy": "At 6.67% tax-exempt yield, Sime pays you +2.67% extra cash income per year above a 10-year Malaysian Government bond while you wait for re-rating."
+      }
+    ],
+    "trust_4": [
+      {
+        "check": "1. Paper-to-Bank Cash Check",
+        "verdict": "PASS",
+        "detail": "FY26 Core PATAMI RM 1,547M converted into RM 3,511M OCF (227%) and RM 2,426M FCF \u2014 real cash far exceeds paper profit."
+      },
+      {
+        "check": "2. Debt Reality Check",
+        "verdict": "PASS",
+        "detail": "Bank debt cut by RM 737M YoY to RM 6,385M; ex-lease net gearing is a comfortable 15.1%."
+      },
+      {
+        "check": "3. Downside Reality Check",
+        "verdict": "PASS",
+        "detail": "Spot RM 2.10 sits near our RM 2.05 Bear FV and 0.72x audited book value (RM 2.91 NAV), giving a thick margin of safety."
+      },
+      {
+        "check": "4. Capital Flow & T+2 Check",
+        "verdict": "PASS",
+        "detail": "63.9% locked by PNB/EPF/KWAP; Sep 2026 ex-date cleanly flagged so buyers target FY27's next 14 sen cycle."
+      }
+    ]
+  },
+  "phase5_ivp_audit": {
+    "ivp_passed": 15,
+    "ivp_total": 15,
+    "negative_control": "3/3 CAUGHT",
+    "accounting_variance": "0.000%",
+    "engine_diff": "0-Bit Diff (55/55 files)",
+    "checks": [
+      {
+        "id": "01",
+        "name": "SSOT Root Schema",
+        "result": "All required keys present (ssr_report_ui.v1)",
+        "status": "PASS"
+      },
+      {
+        "id": "02",
+        "name": "Tier-1 Audited Lineage (MOD-04)",
+        "result": "PwC Audited FY26 AR + Q1 FY27 Press Release",
+        "status": "PASS"
+      },
+      {
+        "id": "03\u201306",
+        "name": "P&L & Core Profit Footing",
+        "result": "Rev RM 69,467M / PATAMI RM 1,762M / Core RM 1,547M (0.000%)",
+        "status": "PASS"
+      },
+      {
+        "id": "07",
+        "name": "Balance Sheet Equilibrium",
+        "result": "Assets RM 45,975M = Equity RM 23,766M + Liab RM 22,209M (0.000%)",
+        "status": "PASS"
+      },
+      {
+        "id": "08",
+        "name": "Debt vs MFRS 16 Separation",
+        "result": "Bank RM 6,385M + Leases RM 2,169M = RM 8,554M exact",
+        "status": "PASS"
+      },
+      {
+        "id": "09\u201310",
+        "name": "MOD-03 T+2 & Cash Flow Coverage",
+        "result": "OCF RM 3,511M - Capex RM 1,085M = FCF RM 2,426M (2.54x Div)",
+        "status": "PASS"
+      },
+      {
+        "id": "11\u201313",
+        "name": "Lifecycle, CAPM & 5-Model Math",
+        "result": "Ke 8.84%, Hurdle 11.84%, Adj FV RM 2.48, Alpha +12.92 pp",
+        "status": "PASS"
+      },
+      {
+        "id": "14",
+        "name": "Smart Money Capital Footing",
+        "result": "36.3+4.3+16.5+6.8+23.5+12.6 = 100.000% exact",
+        "status": "PASS"
+      }
+    ],
+    "artifacts": [
+      {
+        "file": "2026_SimeDarby_Annual_Report_Part1.pdf & Part2.pdf",
+        "sha": "Data Vault / 4197_SIME (PwC Audited)",
+        "status": "CANONICAL_REF"
+      },
+      {
+        "file": "2026_SimeDarby_Q1_FY2027_Press_Release.pdf",
+        "sha": "Data Vault / 4197_SIME (26 Nov 2026)",
+        "status": "CANONICAL_REF"
+      }
+    ]
+  }
+}

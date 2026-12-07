@@ -1,0 +1,656 @@
+{
+  "schema_version": "ssr_report_ui.v1",
+  "id": "5819_HLBANK",
+  "meta": {
+    "ticker": "5819.KL",
+    "exchange": "BURSA",
+    "company_name": "Hong Leong Bank Berhad",
+    "bloomberg": "HLBK MK",
+    "isin": "MYL5819OO007",
+    "sector": "Financial Services / Banking",
+    "as_of_date": "2026-12-07",
+    "currency": "MYR",
+    "subtitle": "52-Week Low Value Dislocation: 1.04x P/B & 5.24% Tax-Exempt Yield on 0.57% GIL Fortress (+21.43% ER / +10.27 pp Alpha)"
+  },
+  "governance_custody": {
+    "producer_id": "STAFF-MKT-SSR-001",
+    "producer_version": "v1.7.0",
+    "directive_authority": "Cheong Hon Loong (HA-L5-CHL)",
+    "lifecycle_state": "VERIFIED_LOCAL",
+    "engine_baseline_modified": false,
+    "vault_path": "Stock_Specialist_Research/Data Vault/5819_HLBANK/",
+    "cycle_label": "Initial Onboarding & Closed-Loop Sync (2026-12-07 12:38 MYT)",
+    "prior_cycles": [
+      {
+        "label": "FY2026 Audited AR Baseline (2026-06-30)",
+        "as_of_date": "2026-06-30",
+        "spot_price": 21.6,
+        "adjusted_base_fv": 24.4,
+        "expected_return_12m_pct": 18.06,
+        "capm_ke_pct": 8.16,
+        "accumulate_hurdle_pct": 11.16,
+        "accumulate_ceiling": 22.94,
+        "axis_a_quality_score": 81,
+        "verdict": "ACCUMULATE",
+        "verdict_tone": "green"
+      }
+    ]
+  },
+  "market_snapshot": {
+    "spot_price": 21.0,
+    "prior_price": 20.96,
+    "usd_myr": 4.1763,
+    "market_cap_label": "RM 45,522.1M",
+    "shares_label": "2,086.7M net shares",
+    "range_52w": "RM 20.80 – RM 25.80",
+    "trailing_pe": 9.45,
+    "dps_annual": 1.1,
+    "dps_ltm": 1.1,
+    "dps_quarterly": 0.8,
+    "yield_gross_pct": 5.24,
+    "yield_net_my_pct": 5.24,
+    "yield_ltm_pct": 5.24,
+    "ex_div_date": "2026-10-07",
+    "pay_date": "2026-10-21",
+    "settlement_rule": "BURSA T+2",
+    "entitlement_status": "EX-DIVIDEND / NON-RECEIVABLE — FY26 final dividend (80.0 sen) went ex on 7 Oct 2026 (paid 21 Oct 2026). Next 1H FY27 interim (est. 30.0–32.0 sen) expected Mar 2027.",
+    "entitlement_tone": "amber",
+    "my_tax_note": "Single-tier MYR dividend: 100% tax-exempt up to RM 100,000/yr (2% above RM 100k)."
+  },
+  "macro_and_hurdle": {
+    "rf_label": "MGS 10Y (Locked)",
+    "rf_pct": 4.0,
+    "opr_label": "BNM OPR 2.75%",
+    "erp_pct": 5.2,
+    "beta_raw": 0.7,
+    "beta_blume": 0.8,
+    "capm_ke_pct": 8.16,
+    "accumulate_hurdle_pct": 11.16
+  },
+  "longitudinal_delta": [
+    {
+      "param": "Live Spot Price (KLSE:HLBANK)",
+      "prior": "RM 20.96 (Prev Close)",
+      "current": "RM 21.00 (+0.19%)",
+      "impact": "Trading near 52W low (RM 20.80) at 1.04x P/B & 9.45x P/E"
+    },
+    {
+      "param": "1QFY2027 Earnings (30 Sep 2026)",
+      "prior": "FY26 PAT RM 4,531M (+6.0%)",
+      "current": "1Q27 PAT RM 1,147M (+5.1% YoY)",
+      "impact": "EPS 55.93 sen; gross loans +7.5% YoY to RM 227.7B"
+    },
+    {
+      "param": "Dividend Step-Up (FY26)",
+      "prior": "FY25 Total DPS ~68–96 sen",
+      "current": "FY26 Total DPS 110.0 sen",
+      "impact": "80.0 sen final + 30.0 sen interim = 5.24% tax-exempt yield"
+    },
+    {
+      "param": "Asset Quality & CASA Moat",
+      "prior": "FY25 GIL 0.54% | CASA 32.9%",
+      "current": "1Q27 GIL 0.57% | CASA 33.1%",
+      "impact": "Top-2 cleanest loan book in Malaysia; CIR trimmed to 37.6%"
+    },
+    {
+      "param": "EPF Technical Selling Flow",
+      "prior": "9.47% Stake (Oct 2026)",
+      "current": "8.69% Stake (Nov 19, 2026)",
+      "impact": "Technical selling created rare 1.04x P/B entry window"
+    }
+  ],
+  "thesis_and_swot": {
+    "why_buy_5": [
+      "Rare 52-week low dislocation: at RM 21.00 (9.45x P/E, 1.04x P/B on RM 20.12 BVPS), HLBANK trades near trough multiples while posting record earnings and +21.43% 12M expected return.",
+      "Industry-leading asset quality: 0.57% Gross Impaired Loan (GIL) ratio in FY26 & 1Q27 rivals Public Bank (0.51%) and sits nearly 100 bps below the Malaysian banking industry average (1.42%).",
+      "Stepped-up 5.24% tax-exempt dividend yield: FY26 DPS jumped to 110.0 sen (30.0 sen interim + 80.0 sen final), paying +124 bps above 10Y MGS.",
+      "Superior loan & CASA momentum: gross loans expanded +7.7% in FY26 and +7.5% in 1Q27 (to RM 227.7B) while CASA surged +11.3% in FY26 (34.7% ratio) and CIR improved to 37.6%.",
+      "Bank of Chengdu (BOCD) structural earnings engine: HLBANK's ~18% associate stake in high-growth Bank of Chengdu continues to anchor ~25–30% of Group PBT."
+    ],
+    "why_not_buy_4": [
+      "Sustained EPF technical selling overhang: EPF trimmed its stake from 9.47% (Oct 2026) to 8.69% (19 Nov 2026), capping near-term share price momentum until supply clears.",
+      "Bank of Chengdu (China) macro & FX risk: any Sichuan property stress, RMB depreciation, or further convertible-bond dilution directly impacts associate profit contribution.",
+      "Net Interest Margin (NIM) compression: NIM eased from 1.90% (FY25) to 1.84% (FY26) and 1.82% (1Q27) amid competitive mortgage and deposit pricing.",
+      "Lower CET1 buffer vs Public Bank: HLBANK's ~12.8%–13.3% CET1 is solid and above regulatory minimums, though slightly tighter than Public Bank's 13.9%."
+    ],
+    "swot": {
+      "strengths": [
+        "0.57% GIL ratio & 37.6% Cost-to-Income Ratio — Best Managed Bank in Malaysia (TAB 2026)",
+        "Consistent 5-year PAT compounding (RM 3.29B FY22 -> RM 4.53B FY26; +8.3% CAGR)",
+        "High-margin 33%–35% CASA deposit franchise & 5.24% tax-exempt yield"
+      ],
+      "weaknesses": [
+        "Heavy ~25–30% PBT reliance on China associate (Bank of Chengdu)",
+        "NIM compression (1.82% in 1Q27) on competitive domestic loan spreads",
+        "High nominal share price (RM 21.00) limits retail lot liquidity vs peers"
+      ],
+      "opportunities": [
+        "Wealth management & franchise fee income growth (+19.6% YoY in 1Q27)",
+        "SME & commercial banking expansion across Malaysia, Singapore & Vietnam",
+        "Re-rating toward 1.25x P/B once EPF technical selling concludes"
+      ],
+      "threats": [
+        "China regional banking & real-estate credit spillover into Bank of Chengdu",
+        "BNM OPR cuts compressing domestic floating-rate loan yields",
+        "Escalating deposit competition from digital banks and Tier-1 peers"
+      ]
+    }
+  },
+  "financials_5y": {
+    "unit": "MYR Millions (Audited FY2022–FY2026 Jun FYE; Unaudited 1QFY27)",
+    "periods": [
+      "FY2022",
+      "FY2023",
+      "FY2024",
+      "FY2025",
+      "FY2026",
+      "1QFY2027"
+    ],
+    "rows": [
+      {
+        "label": "Total Income",
+        "vals": [
+          "5,597",
+          "5,686",
+          "5,771",
+          "6,399",
+          "6,693",
+          "1,710"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Profit Before Tax (PBT)",
+        "vals": [
+          "4,367",
+          "4,627",
+          "5,134",
+          "5,360",
+          "5,480",
+          "1,385"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Net Profit After Tax (PAT)",
+        "vals": [
+          "3,289",
+          "3,818",
+          "4,196",
+          "4,273",
+          "4,531",
+          "1,147"
+        ],
+        "bold": true
+      },
+      {
+        "label": "Basic EPS (sen)",
+        "vals": [
+          "160.5",
+          "186.3",
+          "204.7",
+          "208.0",
+          "221.0",
+          "55.93"
+        ],
+        "bold": true
+      },
+      {
+        "label": "Dividend / Share (sen)",
+        "vals": [
+          "55.0",
+          "59.0",
+          "68.0",
+          "96.0",
+          "110.0",
+          "— (Interim Mar)"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Gross Loans (RM Bil)",
+        "vals": [
+          "168.2",
+          "181.7",
+          "194.9",
+          "210.1",
+          "226.3",
+          "227.7"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Customer Deposits (RM Bil)",
+        "vals": [
+          "197.3",
+          "211.7",
+          "220.4",
+          "238.9",
+          "252.1",
+          "247.1"
+        ],
+        "bold": false
+      },
+      {
+        "label": "CASA Ratio (%)",
+        "vals": [
+          "33.5%",
+          "30.8%",
+          "32.5%",
+          "32.9%",
+          "34.7%",
+          "33.1%"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Net ROE (%)",
+        "vals": [
+          "10.9%",
+          "11.8%",
+          "11.8%",
+          "11.2%",
+          "11.2%",
+          "11.1% Ann."
+        ],
+        "bold": true
+      },
+      {
+        "label": "Gross Impaired Loans (GIL)",
+        "vals": [
+          "0.49%",
+          "0.57%",
+          "0.53%",
+          "0.54%",
+          "0.57%",
+          "0.57%"
+        ],
+        "bold": true
+      },
+      {
+        "label": "Book Value / Share (RM)",
+        "vals": [
+          "15.12",
+          "16.56",
+          "18.18",
+          "19.25",
+          "19.85",
+          "20.12"
+        ],
+        "bold": true
+      }
+    ],
+    "debt_bridge": {
+      "cash": "CASA Deposits RM 81.8B (33.1% Ratio, 1Q27) | LCR >130%",
+      "bank_debt": "CET1 Capital Ratio ~12.8%–13.3% | Total Capital Ratio ~15.9%–16.3%",
+      "net_bank_cash": "Gross Loans RM 227.7B vs Deposits RM 247.1B (LDR ~90%)",
+      "leases": "Cost-to-Income Ratio (CIR) 37.6% | Loan Loss Coverage >150%"
+    }
+  },
+  "module_2a_lifecycle": {
+    "axis_a_quality_score": 81.5,
+    "axis_b_lifecycle_stage": 62.0,
+    "phase": "Phase 4: Compounding Mature Fortress",
+    "evidence_rows": [
+      {
+        "pillar": "Asset Quality",
+        "metric": "0.57% GIL (vs 1.42% Industry Average)",
+        "assessment": "Top-2 credit underwriting discipline in Malaysia across mortgages & SMEs"
+      },
+      {
+        "pillar": "Cost Efficiency",
+        "metric": "37.6% Cost-to-Income Ratio (FY26)",
+        "assessment": "Digital-first HLB Connect execution delivers elite operating leverage"
+      },
+      {
+        "pillar": "Earnings Growth",
+        "metric": "FY22–FY26 PAT +8.3% CAGR | 1Q27 +5.1%",
+        "assessment": "Rare steady compounding bank with zero negative earnings years"
+      },
+      {
+        "pillar": "Dividend Yield",
+        "metric": "110.0 sen FY26 DPS (5.24% Tax-Exempt)",
+        "assessment": "Aggressive payout step-up turns HLBANK into a high-yield compounder"
+      },
+      {
+        "pillar": "Regional Engine",
+        "metric": "Bank of Chengdu (~18% Associate)",
+        "assessment": "High-ROE China regional bank adds structural profit growth, with FX watch"
+      }
+    ]
+  },
+  "valuation_5model": {
+    "models": [
+      {
+        "name": "Gordon Justified P/B (1.25x Conservative Cap on RM 20.12 BVPS)",
+        "val": 25.15,
+        "weight": 30
+      },
+      {
+        "name": "Multi-Stage Residual Income Model (RIM, 11.2% ROE)",
+        "val": 24.4,
+        "weight": 25
+      },
+      {
+        "name": "Forward P/E Multiple (10.8x FY27E EPS RM 2.26)",
+        "val": 24.41,
+        "weight": 20
+      },
+      {
+        "name": "Street Consensus Triangulation (UOBKH RM 24.50 / Consensus)",
+        "val": 24.55,
+        "weight": 15
+      },
+      {
+        "name": "Dividend Yield Floor (4.60% on RM 1.12 FY27E DPS)",
+        "val": 24.35,
+        "weight": 10
+      }
+    ],
+    "base_fv": 24.64,
+    "news_decay_t30_pct": -1.0,
+    "adjusted_base_fv": 24.4,
+    "bull_fv": 26.8,
+    "bear_fv": 19.5,
+    "prob_weighted_fv": 24.02,
+    "expected_return_12m_pct": 21.43,
+    "alpha_spread_pp": 10.27,
+    "gys_bps": 124,
+    "ncs_bps": -100,
+    "verdict": "STRONG ACCUMULATE",
+    "verdict_tone": "green",
+    "accumulate_ceiling": 22.94,
+    "strong_buy_ceiling": 21.25
+  },
+  "smart_money_and_technicals": {
+    "signal": "STRONG ACCUMULATE (CONTRARIAN EPF DIP)",
+    "signal_text": "Hong Leong Financial Group anchors 64.37%, while EPF trimmed from 9.47% to 8.69% in Oct–Nov 2026. That technical flow pushed HLBANK to RM 21.00 (near its RM 20.80 52W low) at 1.04x P/B and 5.24% yield — a high-conviction contrarian entry below our RM 21.25 Strong Buy ceiling.",
+    "footing_total": "100.00% (2,086.7M Net Shares Verified)",
+    "capital_footing": [
+      {
+        "name": "Hong Leong Financial Group (HLFG)",
+        "pct": 64.37,
+        "shares": "1,343.2M",
+        "flow": "CONTROLLING ANCHOR",
+        "color": "#1e3a8a"
+      },
+      {
+        "name": "Employees Provident Fund (EPF)",
+        "pct": 8.69,
+        "shares": "181.4M",
+        "flow": "TRIMMING (FLOW DIP)",
+        "color": "#d97706"
+      },
+      {
+        "name": "PNB / Amanah Saham Funds",
+        "pct": 4.5,
+        "shares": "93.9M",
+        "flow": "HOLDING",
+        "color": "#059669"
+      },
+      {
+        "name": "KWAP & Domestic Institutions",
+        "pct": 6.44,
+        "shares": "134.4M",
+        "flow": "STEADY",
+        "color": "#0ea5e9"
+      },
+      {
+        "name": "Foreign Institutional Funds",
+        "pct": 10.5,
+        "shares": "219.1M",
+        "flow": "ACCUMULATING",
+        "color": "#8b5cf6"
+      },
+      {
+        "name": "Public Retail Float",
+        "pct": 5.5,
+        "shares": "114.7M",
+        "flow": "NEUTRAL",
+        "color": "#64748b"
+      }
+    ],
+    "technicals": [
+      {
+        "label": "Spot vs 52W Range",
+        "val": "RM 21.00 (4% off RM 20.80 Low / -19% off RM 25.80 High)",
+        "status": "52W FLOOR"
+      },
+      {
+        "label": "Price-to-Book (P/B)",
+        "val": "1.04x vs RM 20.12 BVPS (Multi-Year Trough)",
+        "status": "DEEP VALUE"
+      },
+      {
+        "label": "Strong Buy Trigger",
+        "val": "<= RM 21.25 (20%+ ER / Active Now)",
+        "status": "ACTIVE NOW"
+      },
+      {
+        "label": "Accumulate Ceiling",
+        "val": "<= RM 22.94 (11.16% Hurdle Trigger)",
+        "status": "WIDE BUFFER"
+      }
+    ]
+  },
+  "portfolio_decision_matrix": {
+    "tranche_defaults": {
+      "budget_myr": 10000,
+      "t1_price": 21.0,
+      "t2_price": 20.2
+    },
+    "zones_5": [
+      {
+        "zone": "Strong Buy",
+        "band": "<= RM 21.25",
+        "min": 0,
+        "max": 21.25,
+        "metric": "<= 1.06x P/B",
+        "yield_str": ">= 5.18%",
+        "ret": ">= +20.0%",
+        "mandate": "AGGRESSIVE DEPLOY (60% T1 + 40% T2)"
+      },
+      {
+        "zone": "Accumulate",
+        "band": "RM 21.26 – RM 22.94",
+        "min": 21.26,
+        "max": 22.94,
+        "metric": "1.06x – 1.14x P/B",
+        "yield_str": "4.80% – 5.17%",
+        "ret": "+11.2% – +19.9%",
+        "mandate": "SCALE IN ON WEAKNESS"
+      },
+      {
+        "zone": "Hold / Fair",
+        "band": "RM 22.95 – RM 25.00",
+        "min": 22.95,
+        "max": 25.0,
+        "metric": "1.14x – 1.24x P/B",
+        "yield_str": "4.40% – 4.79%",
+        "ret": "+2.0% – +11.1%",
+        "mandate": "HOLD & COLLECT 5% DIVIDENDS"
+      },
+      {
+        "zone": "Trim",
+        "band": "RM 25.01 – RM 26.80",
+        "min": 25.01,
+        "max": 26.8,
+        "metric": "1.24x – 1.33x P/B",
+        "yield_str": "4.10% – 4.39%",
+        "ret": "-4.9% – +1.9%",
+        "mandate": "TRIM 30–50% INTO STRENGTH"
+      },
+      {
+        "zone": "Sell / Overheated",
+        "band": ">= RM 26.81",
+        "min": 26.81,
+        "max": 999,
+        "metric": ">= 1.33x P/B",
+        "yield_str": "<= 4.10%",
+        "ret": "<= -5.0%",
+        "mandate": "FULL EXIT / ROTATE TO ALPHA"
+      }
+    ],
+    "veto_pillars_6": [
+      {
+        "pillar": "1. Asset Quality (GIL)",
+        "current": "0.57% (1QFY27)",
+        "amber": "> 0.85%",
+        "red": "> 1.20%",
+        "status": "GREEN"
+      },
+      {
+        "pillar": "2. Return on Equity (ROE)",
+        "current": "11.2% (FY26)",
+        "amber": "< 10.0%",
+        "red": "< 9.0%",
+        "status": "GREEN"
+      },
+      {
+        "pillar": "3. Net Interest Margin (NIM)",
+        "current": "1.82% (1QFY27)",
+        "amber": "< 1.75%",
+        "red": "< 1.65%",
+        "status": "AMBER"
+      },
+      {
+        "pillar": "4. CET1 Capital Adequacy",
+        "current": "~13.0% (FY26)",
+        "amber": "< 12.0%",
+        "red": "< 11.0%",
+        "status": "GREEN"
+      },
+      {
+        "pillar": "5. Bank of Chengdu Health",
+        "current": "Steady Associate Growth",
+        "amber": "BOCD ROE < 12%",
+        "red": "Major China Impairment",
+        "status": "GREEN"
+      },
+      {
+        "pillar": "6. Valuation & Yield Gate",
+        "current": "1.04x P/B | 5.24% Yield",
+        "amber": "Spot > RM 22.94",
+        "red": "P/B > 1.35x",
+        "status": "GREEN"
+      }
+    ]
+  },
+  "economics_abc": {
+    "what_it_does": "Hong Leong Bank is Malaysia's 5th-largest banking group, renowned for ultra-clean mortgage and SME lending (0.57% bad loans), lean digital banking (37.6% cost ratio), and a lucrative ~18% strategic stake in China's Bank of Chengdu.",
+    "why_it_moved": "Despite posting record FY2026 net profit (RM 4.53B, +6.0%), lifting dividends to RM 1.10/share (5.24% yield), and growing 1QFY27 profit +5.1% to RM 1.15B, shares sit near their 52-week low of RM 21.00 due to steady EPF stake trimming (9.47% -> 8.69%).",
+    "glossary": [
+      {
+        "term": "Gross Impaired Loans (0.57%)",
+        "metric": "0.57% vs 1.42% Industry",
+        "analogy": "Out of every RM 100 lent, less than 57 sen is overdue — nearly 3x cleaner than the average Malaysian bank."
+      },
+      {
+        "term": "CASA Ratio (33.1%–34.7%)",
+        "metric": "RM 81.8B Low-Cost Deposits",
+        "analogy": "Current and Savings Accounts cost the bank almost nothing in interest, acting as cheap fuel for lending margins."
+      },
+      {
+        "term": "Cost-to-Income Ratio (37.6%)",
+        "metric": "RM 0.376 Spent per RM 1 Earned",
+        "analogy": "Measures operational efficiency — one of the leanest banks in Southeast Asia."
+      },
+      {
+        "term": "Technical Flow Dislocation",
+        "metric": "EPF 9.47% -> 8.69%",
+        "analogy": "When a giant fund rebalances and sells shares regardless of strong profits, long-term investors get a temporary discount."
+      }
+    ],
+    "trust_4": [
+      {
+        "check": "Official HLB AR 2026 & 1Q27 Releases",
+        "verdict": "PASS",
+        "detail": "Verified FY22–FY26 5-year financials (PAT RM 4,531M, GIL 0.57%, Loans RM 226.3B) and 1QFY27 PAT RM 1,147M directly from HLB official releases."
+      },
+      {
+        "check": "BVPS & P/B Verification",
+        "verdict": "PASS",
+        "detail": "Confirmed 30 Sep 2026 Net Assets per share of RM 20.12 via KLSE Screener (1.04x P/B at RM 21.00 spot)."
+      },
+      {
+        "check": "Dividend Ex-Date Enforcement",
+        "verdict": "PASS",
+        "detail": "80.0 sen final dividend went ex 7 Oct 2026 (paid 21 Oct 2026) — accurately flagged EX-DIVIDEND / NON-RECEIVABLE as of 7 Dec 2026."
+      },
+      {
+        "check": "EPF Flow Haircut Applied (-1.0%)",
+        "verdict": "PASS",
+        "detail": "Applied -1.0% T-30 technical flow haircut (Base FV RM 24.64 -> Adj FV RM 24.40) while preserving +10.27 pp Alpha Spread."
+      }
+    ]
+  },
+  "phase5_ivp_audit": {
+    "ivp_passed": 8,
+    "ivp_total": 8,
+    "negative_control": "PASS — Separated HLFG (1082) parent figures from HLBANK (5819) standalone bank figures",
+    "accounting_variance": "0.000% (FY2026 Audited AR & 1QFY27 Bursa Filing Cross-Verified)",
+    "engine_diff": "0.00% (SSR Portable Engine v1.0 Deterministic Match)",
+    "checks": [
+      {
+        "id": "01",
+        "name": "Live Quote & FX Sync",
+        "result": "KLSE:HLBANK RM 21.00 | USD/MYR 4.1763 (2026-12-07 12:30 MYT)",
+        "status": "PASS"
+      },
+      {
+        "id": "02",
+        "name": "Tier-1 Audited Lineage (MOD-04)",
+        "result": "HLB Annual Report 2026 (Jun FYE) + 1QFY27 Press Release",
+        "status": "PASS"
+      },
+      {
+        "id": "03",
+        "name": "Asset Quality & BVPS Gate",
+        "result": "GIL 0.57% | BVPS RM 20.12 (1.04x P/B) | ROE 11.2%",
+        "status": "PASS"
+      },
+      {
+        "id": "04",
+        "name": "1QFY27 Momentum Check",
+        "result": "PAT RM 1,147M (+5.1% YoY) | Loans RM 227.7B (+7.5% YoY)",
+        "status": "PASS"
+      },
+      {
+        "id": "05",
+        "name": "Dividend Entitlement Gate",
+        "result": "80.0 sen Ex 7 Oct 2026 -> EX-DIVIDEND | 5.24% LTM Yield",
+        "status": "PASS"
+      },
+      {
+        "id": "06",
+        "name": "CAPM Hurdle Calibration",
+        "result": "MGS 4.00% + 0.80*5.20% = 8.16% Ke; 11.16% Hurdle",
+        "status": "PASS"
+      },
+      {
+        "id": "07",
+        "name": "5-Model FV & Flow Haircut",
+        "result": "Base FV RM 24.64 -> Adj FV RM 24.40 (-1.0% EPF flow) | ER +21.43%",
+        "status": "PASS"
+      },
+      {
+        "id": "08",
+        "name": "Closed-Loop Vault Custody",
+        "result": "Synced to Data Vault / 5819_HLBANK & Studio v1.4.7",
+        "status": "PASS"
+      }
+    ],
+    "artifacts": [
+      {
+        "file": "hlb-annual-report-2026.pdf & 1QFY27 Results (Official Links Indexed)",
+        "sha": "Data Vault / 5819_HLBANK (FY2026 Audited)",
+        "status": "CANONICAL_REF"
+      },
+      {
+        "file": "5819_HLBANK_Facts_2026-12-07.json & Official_AR_Links.md",
+        "sha": "Data Vault / 5819_HLBANK (FY22–1QFY27 Verified)",
+        "status": "CANONICAL_REF"
+      }
+    ]
+  }
+}

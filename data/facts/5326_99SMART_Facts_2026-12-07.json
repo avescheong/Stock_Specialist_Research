@@ -1,0 +1,656 @@
+{
+  "schema_version": "ssr_report_ui.v1",
+  "id": "5326_99SMART",
+  "meta": {
+    "ticker": "5326.KL",
+    "exchange": "BURSA",
+    "company_name": "99 Speed Mart Retail Holdings Berhad",
+    "bloomberg": "99SMART MK",
+    "isin": "MYL5326OO000",
+    "sector": "Consumer Staples (Mini-Market Retail)",
+    "as_of_date": "2026-12-07",
+    "currency": "MYR",
+    "subtitle": "Tier-1 Fortress Compounder (3,217 Outlets, RM 1.07B Cash, Zero Bank Debt, 9M26 PAT +19.8%), But 40.8x P/E Yields Only +3.72% ER (-7.34 pp Below Hurdle)"
+  },
+  "governance_custody": {
+    "producer_id": "STAFF-MKT-SSR-001",
+    "producer_version": "v1.7.0",
+    "directive_authority": "Cheong Hon Loong (HA-L5-CHL)",
+    "lifecycle_state": "VERIFIED_LOCAL",
+    "engine_baseline_modified": false,
+    "vault_path": "Stock_Specialist_Research/Data Vault/5326_99SMART/",
+    "cycle_label": "Initial Onboarding & Closed-Loop Sync (2026-12-07 12:00 MYT)",
+    "prior_cycles": [
+      {
+        "label": "FY2025 Audited IAR Baseline (2025-12-31)",
+        "as_of_date": "2025-12-31",
+        "spot_price": 3.05,
+        "adjusted_base_fv": 3.25,
+        "expected_return_12m_pct": 8.03,
+        "capm_ke_pct": 8.06,
+        "accumulate_hurdle_pct": 11.06,
+        "accumulate_ceiling": 2.97,
+        "axis_a_quality_score": 83,
+        "verdict": "HOLD",
+        "verdict_tone": "amber"
+      }
+    ]
+  },
+  "market_snapshot": {
+    "spot_price": 3.36,
+    "prior_price": 3.25,
+    "usd_myr": 4.1763,
+    "market_cap_label": "RM 28,224.0M",
+    "shares_label": "8,400.00M shares",
+    "range_52w": "RM 2.89 – RM 4.15",
+    "trailing_pe": 40.8,
+    "dps_annual": 0.045,
+    "dps_ltm": 0.045,
+    "dps_quarterly": 0.0225,
+    "yield_gross_pct": 1.34,
+    "yield_net_my_pct": 1.34,
+    "yield_ltm_pct": 1.34,
+    "ex_div_date": "2026-12-01",
+    "pay_date": "2026-12-14",
+    "settlement_rule": "BURSA T+2",
+    "entitlement_status": "EX-DIVIDEND / NON-RECEIVABLE — 2nd interim FY26 (2.25 sen) went ex on 1 Dec 2026 (payable 14 Dec 2026). Next 1st interim FY27 (est. 2.25–2.50 sen) expected Jun 2027.",
+    "entitlement_tone": "amber",
+    "my_tax_note": "Single-tier MYR dividend: 100% tax-exempt up to RM 100,000/yr (2% above RM 100k)."
+  },
+  "macro_and_hurdle": {
+    "rf_label": "MGS 10Y (Locked)",
+    "rf_pct": 4.0,
+    "opr_label": "BNM OPR 2.75%",
+    "erp_pct": 5.2,
+    "beta_raw": 0.67,
+    "beta_blume": 0.78,
+    "capm_ke_pct": 8.06,
+    "accumulate_hurdle_pct": 11.06
+  },
+  "longitudinal_delta": [
+    {
+      "param": "Live Spot Price (KLSE:99SMART)",
+      "prior": "RM 3.25 (Prev Close)",
+      "current": "RM 3.36 (+3.38%)",
+      "impact": "40.8x trailing P/E compresses 12M ER to +3.72%"
+    },
+    {
+      "param": "9MFY2026 Earnings Momentum",
+      "prior": "FY25 PAT RM 607.3M (+30.5%)",
+      "current": "9M26 PAT RM 542.3M (+19.8% YoY)",
+      "impact": "3Q26 PAT RM 189.8M (+16.3%); GP margin hit 20.0%"
+    },
+    {
+      "param": "Balance Sheet Deleveraging",
+      "prior": "RM 90.7M Bank Debt (FY25)",
+      "current": "RM 0 Bank Debt (30 Sep 2026)",
+      "impact": "Cash + ST Inv surged to RM 1,067.8M"
+    },
+    {
+      "param": "Store Network Expansion",
+      "prior": "3,037 Outlets (Dec 2025)",
+      "current": "3,217 Outlets (Sep 2026)",
+      "impact": "+251 YoY; on track for 250/yr & 4,250 by 2030"
+    },
+    {
+      "param": "Audited Statutory Lineage",
+      "prior": "IPO Prospectus (Sep 2024)",
+      "current": "Crowe Malaysia Audited IAR 2025",
+      "impact": "0.000% BS footing variance verified"
+    }
+  ],
+  "thesis_and_swot": {
+    "why_buy_5": [
+      "Unmatched Malaysian mini-market scale: 3,217 outlets (+251 YoY) and 22 distribution centres driving 532M+ annual transactions and 6.8% 3Q26 SSSG.",
+      "Negative working capital cash machine: FY25 OCF of RM 903.3M vs RM 173.3M capex generated RM 730.0M FCF (120.2% FCF/PAT conversion).",
+      "Fortress zero-bank-debt balance sheet: RM 1,067.8M cash & short-term investments vs RM 0 bank borrowings as of 30 Sep 2026 (only MFRS 16 store leases).",
+      "Structural gross margin expansion: GP margin climbed 176 bps from 18.24% (FY21) to 20.0% (9M26) on supplier volume rebates and product-mix optimization.",
+      "High-velocity adjacent growth engines: 99 Bulksales B2B/e-commerce revenue surged +214.8% YoY in FY25, plus disciplined Fuzhou China pilot (5 outlets)."
+    ],
+    "why_not_buy_4": [
+      "Valuation leaves zero margin of safety: at RM 3.36 (40.8x trailing P/E, 35.4x FY27E P/E, 1.34% yield), 12M expected return is just +3.72% (-7.34 pp below 11.06% hurdle).",
+      "Ultra-tight free float (~17% public; Founder Lee Thiam Wah & family hold ~83%, EPF 5.02%) creates liquidity/re-rating concentration risk if cornerstone stakes trim.",
+      "Minimum wage & store labor inflation: operating 3,217+ labor-intensive neighbourhood outlets exposes opex to Malaysia statutory wage hikes and EPF foreign worker levies.",
+      "Fuzhou China overseas execution risk: competing in hyper-competitive Chinese proximity retail carries unproven unit economics compared to Malaysia's dominant moat."
+    ],
+    "swot": {
+      "strengths": [
+        "3,217 outlets & 22 DCs creating insurmountable last-mile proximity moat",
+        "120% FCF/PAT conversion & RM 1.07B cash with RM 0 bank debt",
+        "Consistent GP margin expansion (18.2% to 20.0%) & ~35% ROE"
+      ],
+      "weaknesses": [
+        "Thin ~1.34% dividend yield vs 4.00% MGS 10Y risk-free rate",
+        "High 40.8x P/E multiple vulnerable to any SSSG slowdown",
+        "83% founder concentration & low ~17% free float"
+      ],
+      "opportunities": [
+        "Path to 4,250 Malaysian outlets by 2030 (250/yr runway)",
+        "99 Bulksales B2B platform scaling (+214.8% YoY growth)",
+        "SARA / Rahmah government cash-aid spend funneling directly into 99SMART"
+      ],
+      "threats": [
+        "Rising statutory minimum wages & retail staff turnover",
+        "KK Super Mart, Eco-Shop & e-grocer price competition",
+        "Potential capital drag if China Fuzhou expansion scales prematurely"
+      ]
+    }
+  },
+  "financials_5y": {
+    "unit": "MYR Millions (Crowe Malaysia PLT Audited FY21–FY25; Unaudited 9M26)",
+    "periods": [
+      "FY2021",
+      "FY2022",
+      "FY2023",
+      "FY2024",
+      "FY2025",
+      "9MFY2026"
+    ],
+    "rows": [
+      {
+        "label": "Revenue",
+        "vals": [
+          "7,840.6",
+          "8,078.5",
+          "9,214.1",
+          "9,981.6",
+          "11,433.2",
+          "9,445.2"
+        ],
+        "bold": true
+      },
+      {
+        "label": "Gross Profit",
+        "vals": [
+          "1,430.2",
+          "1,456.5",
+          "1,683.8",
+          "1,893.2",
+          "2,226.5",
+          "1,890.2"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Gross Margin (%)",
+        "vals": [
+          "18.24%",
+          "18.03%",
+          "18.27%",
+          "18.97%",
+          "19.47%",
+          "20.01%"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Adjusted EBITDA",
+        "vals": [
+          "632.5",
+          "545.5",
+          "612.3",
+          "712.6",
+          "871.6",
+          "984.4"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Profit Before Tax (PBT)",
+        "vals": [
+          "551.7",
+          "459.4",
+          "528.1",
+          "633.7",
+          "803.4",
+          "719.1"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Statutory PAT",
+        "vals": [
+          "408.9",
+          "302.0",
+          "390.1",
+          "465.4",
+          "607.3",
+          "542.3"
+        ],
+        "bold": true
+      },
+      {
+        "label": "PAT Margin (%)",
+        "vals": [
+          "5.22%",
+          "3.74%",
+          "4.23%",
+          "4.66%",
+          "5.31%",
+          "5.74%"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Basic EPS (sen)",
+        "vals": [
+          "4.87",
+          "3.59",
+          "4.64",
+          "5.54",
+          "7.23",
+          "6.46"
+        ],
+        "bold": true
+      },
+      {
+        "label": "Dividend / Share (sen)",
+        "vals": [
+          "—",
+          "—",
+          "—",
+          "2.25",
+          "4.50",
+          "4.50 YTD"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Total Assets (BS)",
+        "vals": [
+          "—",
+          "—",
+          "—",
+          "3,654.2",
+          "4,147.3",
+          "4,819.3"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Total Equity / NAV",
+        "vals": [
+          "—",
+          "—",
+          "—",
+          "1,449.5",
+          "1,680.8",
+          "2,034.2"
+        ],
+        "bold": true
+      }
+    ],
+    "debt_bridge": {
+      "cash": "RM 1,067.8M (Cash RM 139.1M + ST Inv RM 928.7M, 30 Sep 2026)",
+      "bank_debt": "RM 0.0M (Fully Paid Off vs RM 90.7M at FY25)",
+      "net_bank_cash": "+RM 1,067.8M (Pure Net Cash Fortress)",
+      "leases": "RM 1,053.4M MFRS 16 Store Leases (RM 841.6M NC + RM 211.8M C)"
+    }
+  },
+  "module_2a_lifecycle": {
+    "axis_a_quality_score": 84.5,
+    "axis_b_lifecycle_stage": 46.0,
+    "phase": "Phase 3: Operating Leverage (Tier-1 Growth Compounder)",
+    "evidence_rows": [
+      {
+        "pillar": "ROIC / ROE Power",
+        "metric": "~36.1% FY25 ROE | 20.0% 9M26 GP Margin",
+        "assessment": "Elite capital efficiency powered by rapid inventory turns and negative working capital"
+      },
+      {
+        "pillar": "Cash Conversion",
+        "metric": "RM 903.3M OCF | RM 730.0M FCF (120.2% of PAT)",
+        "assessment": "Self-funding 250+ new stores/yr entirely from internal cash with zero bank debt"
+      },
+      {
+        "pillar": "Store Runway",
+        "metric": "3,217 Outlets (Sep 2026) -> 4,250 Target (2030)",
+        "assessment": "Multi-year visible unit expansion in East Malaysia, rural Peninsular & B2B Bulksales"
+      },
+      {
+        "pillar": "Moat & Pricing",
+        "metric": "532M+ Annual Txns | 6.8% 3Q26 SSSG",
+        "assessment": "Everyday-low-price (EDLP) household staple destination benefitting from SARA aid"
+      },
+      {
+        "pillar": "Balance Sheet",
+        "metric": "RM 1,067.8M Cash/ST Inv | RM 0 Bank Debt",
+        "assessment": "Zero insolvency risk; MFRS 16 leases fully backed by high-turnover store cashflows"
+      }
+    ]
+  },
+  "valuation_5model": {
+    "models": [
+      {
+        "name": "DCF / Free Cash Flow (WACC 8.06%, TG 3.5%)",
+        "val": 3.45,
+        "weight": 30
+      },
+      {
+        "name": "Forward P/E Multiple (36.0x FY27E EPS 9.50 sen)",
+        "val": 3.42,
+        "weight": 25
+      },
+      {
+        "name": "PEG Growth-Adjusted (1.8x on 19.8% EPS CAGR)",
+        "val": 3.38,
+        "weight": 20
+      },
+      {
+        "name": "EV / Adjusted EBITDA (25.0x FY26E RM 1.11B)",
+        "val": 3.4,
+        "weight": 15
+      },
+      {
+        "name": "Bursa Consumer Staples Peer Benchmark (vs Nestle/MRDIY)",
+        "val": 3.65,
+        "weight": 10
+      }
+    ],
+    "base_fv": 3.44,
+    "news_decay_t30_pct": 0.0,
+    "adjusted_base_fv": 3.44,
+    "bull_fv": 4.0,
+    "bear_fv": 2.85,
+    "prob_weighted_fv": 3.46,
+    "expected_return_12m_pct": 3.72,
+    "alpha_spread_pp": -7.34,
+    "gys_bps": -266,
+    "ncs_bps": 0,
+    "verdict": "HOLD / WATCHLIST",
+    "verdict_tone": "amber",
+    "accumulate_ceiling": 3.14,
+    "strong_buy_ceiling": 2.9
+  },
+  "smart_money_and_technicals": {
+    "signal": "HOLD / WAIT FOR PULLBACK",
+    "signal_text": "Institutional anchor EPF crossed 5.02% substantial shareholder threshold, confirming Tier-1 quality, while founder Lee Thiam Wah & family hold ~83%. However, at RM 3.36 (40.8x P/E), risk-reward favors patience until a pullback to RM 3.14 or below.",
+    "footing_total": "100.00% (8,400.0M Shares Verified)",
+    "capital_footing": [
+      {
+        "name": "Lee Thiam Wah (Founder Direct/Indirect)",
+        "pct": 79.68,
+        "shares": "6,693.1M",
+        "flow": "LOCKED ANCHOR",
+        "color": "#1d4ed8"
+      },
+      {
+        "name": "Lee Family Affiliates",
+        "pct": 3.32,
+        "shares": "278.9M",
+        "flow": "HOLDING",
+        "color": "#3b82f6"
+      },
+      {
+        "name": "Employees Provident Fund (EPF)",
+        "pct": 5.02,
+        "shares": "421.7M",
+        "flow": "ACCUMULATING",
+        "color": "#059669"
+      },
+      {
+        "name": "Domestic Institutional & Unit Trusts",
+        "pct": 5.8,
+        "shares": "487.2M",
+        "flow": "NET BUY",
+        "color": "#0ea5e9"
+      },
+      {
+        "name": "Foreign Institutional Funds",
+        "pct": 3.4,
+        "shares": "285.6M",
+        "flow": "SELECTIVE",
+        "color": "#8b5cf6"
+      },
+      {
+        "name": "Public Retail Float",
+        "pct": 2.78,
+        "shares": "233.5M",
+        "flow": "NEUTRAL",
+        "color": "#64748b"
+      }
+    ],
+    "technicals": [
+      {
+        "label": "Spot vs 52W Range",
+        "val": "RM 3.36 (37% off RM 2.89 Low / -19% off RM 4.15 High)",
+        "status": "MID-RANGE"
+      },
+      {
+        "label": "Trailing P/E Band",
+        "val": "40.8x (Rich vs 35x-36x Fair Compounder Band)",
+        "status": "EXPENSIVE"
+      },
+      {
+        "label": "Accumulate Entry Zone",
+        "val": "<= RM 3.14 (11.06% Hurdle Trigger)",
+        "status": "WAIT"
+      },
+      {
+        "label": "Strong Buy Floor",
+        "val": "<= RM 2.90 (20%+ ER / Near 52W Support)",
+        "status": "DEEP VALUE"
+      }
+    ]
+  },
+  "portfolio_decision_matrix": {
+    "tranche_defaults": {
+      "budget_myr": 10000,
+      "t1_price": 3.14,
+      "t2_price": 2.9
+    },
+    "zones_5": [
+      {
+        "zone": "Strong Buy",
+        "band": "<= RM 2.90",
+        "min": 0,
+        "max": 2.9,
+        "metric": "<= 30.5x FY27E P/E",
+        "yield_str": ">= 1.55%",
+        "ret": ">= +20.2%",
+        "mandate": "AGGRESSIVE DEPLOY (100% Tranche)"
+      },
+      {
+        "zone": "Accumulate",
+        "band": "RM 2.91 – RM 3.14",
+        "min": 2.91,
+        "max": 3.14,
+        "metric": "30.6x – 33.1x FY27E",
+        "yield_str": "1.43% – 1.55%",
+        "ret": "+11.1% – +19.8%",
+        "mandate": "SCALE IN (50% T1 + 50% T2)"
+      },
+      {
+        "zone": "Hold / Fair",
+        "band": "RM 3.15 – RM 3.55",
+        "min": 3.15,
+        "max": 3.55,
+        "metric": "33.2x – 37.4x FY27E",
+        "yield_str": "1.27% – 1.43%",
+        "ret": "-1.8% – +10.6%",
+        "mandate": "HOLD EXISTING / DO NOT CHASE"
+      },
+      {
+        "zone": "Trim",
+        "band": "RM 3.56 – RM 3.95",
+        "min": 3.56,
+        "max": 3.95,
+        "metric": "37.5x – 41.6x FY27E",
+        "yield_str": "1.14% – 1.26%",
+        "ret": "-11.8% – -2.1%",
+        "mandate": "LOCK IN GAINS (TRIM 30–50%)"
+      },
+      {
+        "zone": "Sell / Overheated",
+        "band": ">= RM 3.96",
+        "min": 3.96,
+        "max": 999,
+        "metric": ">= 41.7x FY27E P/E",
+        "yield_str": "<= 1.14%",
+        "ret": "<= -12.0%",
+        "mandate": "FULL EXIT / ROTATE TO ALPHA"
+      }
+    ],
+    "veto_pillars_6": [
+      {
+        "pillar": "1. Gross Margin Floor",
+        "current": "20.01% (9M26)",
+        "amber": "< 18.5%",
+        "red": "< 17.5%",
+        "status": "GREEN"
+      },
+      {
+        "pillar": "2. Same-Store Sales (SSSG)",
+        "current": "+6.8% (3Q26)",
+        "amber": "< +2.5%",
+        "red": "Negative 2Q",
+        "status": "GREEN"
+      },
+      {
+        "pillar": "3. Store Opening Pace",
+        "current": "+251 YoY (3,217)",
+        "amber": "< 180/yr",
+        "red": "< 120/yr",
+        "status": "GREEN"
+      },
+      {
+        "pillar": "4. Cash Conversion (FCF/PAT)",
+        "current": "120.2% (FY25)",
+        "amber": "< 85%",
+        "red": "< 65%",
+        "status": "GREEN"
+      },
+      {
+        "pillar": "5. Net Bank Cash Integrity",
+        "current": "+RM 1.07B (RM 0 Debt)",
+        "amber": "Net Bank Debt",
+        "red": "Net Debt/EBITDA > 1.5x",
+        "status": "GREEN"
+      },
+      {
+        "pillar": "6. Valuation Hurdle Discipline",
+        "current": "+3.72% ER (-7.34 pp)",
+        "amber": "ER < 11.06%",
+        "red": "P/E > 45x",
+        "status": "AMBER"
+      }
+    ]
+  },
+  "economics_abc": {
+    "what_it_does": "99 Speed Mart operates Malaysia's largest mini-market chain (3,217 neighbourhood stores supported by 22 regional distribution centres), selling everyday groceries and household essentials at ultra-low prices through high-volume cash sales and its fast-growing 99 Bulksales B2B platform.",
+    "why_it_moved": "Shares rose +3.38% to RM 3.36 following a strong 3QFY2026 print (PAT RM 189.8M, +16.3% YoY; 9M26 PAT RM 542.3M, +19.8% YoY), full bank-debt payoff, and 20.0% gross margin — but at 40.8x trailing earnings, the market has already priced in years of perfection.",
+    "glossary": [
+      {
+        "term": "Negative Working Capital",
+        "metric": "120.2% FCF / PAT",
+        "analogy": "Customers pay cash at the register today while 99SMART pays suppliers weeks later — suppliers literally fund its new store openings."
+      },
+      {
+        "term": "MFRS 16 Lease Liabilities",
+        "metric": "RM 1,053.4M Leases vs RM 0 Bank Debt",
+        "analogy": "Long-term shop-lot rent contracts recorded as accounting debt, distinct from bank loans (which 99SMART paid down to zero)."
+      },
+      {
+        "term": "Alpha Spread",
+        "metric": "-7.34 pp vs 11.06% Hurdle",
+        "analogy": "Even a Ferrari is a poor trade if you overpay for it — expected return (+3.72%) sits below our 11.06% required hurdle."
+      },
+      {
+        "term": "SSSG (Same-Store Sales)",
+        "metric": "+6.8% in 3Q26",
+        "analogy": "Revenue growth from existing stores open >1 year, proving growth isn't just from opening new outlets."
+      }
+    ],
+    "trust_4": [
+      {
+        "check": "Crowe Malaysia Audited IAR 2025",
+        "verdict": "PASS",
+        "detail": "FY21–FY25 5-Year Highlights & 31 Dec 2025 BS footed to 0.000% variance (Assets RM 4,147.3M = Equity RM 1,680.8M + Liab RM 2,466.4M)."
+      },
+      {
+        "check": "3QFY2026 Unaudited BS Identity",
+        "verdict": "PASS",
+        "detail": "30 Sep 2026 BS footed to 0.000% variance (Assets RM 4,819.3M = Equity RM 2,034.2M + Liab RM 2,785.1M); Bank Debt = RM 0."
+      },
+      {
+        "check": "Dividend Ex-Date Enforcement",
+        "verdict": "PASS",
+        "detail": "2nd interim 2.25 sen went ex 1 Dec 2026 (payable 14 Dec 2026) — correctly flagged EX-DIVIDEND / NON-RECEIVABLE as of 7 Dec 2026."
+      },
+      {
+        "check": "Valuation Discipline Gate",
+        "verdict": "PASS",
+        "detail": "Despite 84.5/100 Axis A Quality, strictly enforced HA-L5-CHL 11.06% hurdle to assign HOLD / WATCHLIST until <= RM 3.14."
+      }
+    ]
+  },
+  "phase5_ivp_audit": {
+    "ivp_passed": 8,
+    "ivp_total": 8,
+    "negative_control": "PASS — High-quality 84.5/100 compounder rejected from Accumulate due to -7.34 pp Alpha Spread",
+    "accounting_variance": "0.000% (FY25 Audited & 3Q26 Unaudited BS Identities Verified)",
+    "engine_diff": "0.00% (SSR Portable Engine v1.0 Deterministic Match)",
+    "checks": [
+      {
+        "id": "01",
+        "name": "Live Quote & FX Sync",
+        "result": "KLSE:99SMART RM 3.36 | USD/MYR 4.1763 (2026-12-07 12:00 MYT)",
+        "status": "PASS"
+      },
+      {
+        "id": "02",
+        "name": "Tier-1 Audited Lineage (MOD-04)",
+        "result": "Crowe Malaysia IAR 2025 + 3QFY2026 Interim Report",
+        "status": "PASS"
+      },
+      {
+        "id": "03",
+        "name": "Balance Sheet Footing Gate",
+        "result": "0.000% variance on FY25 & 3Q26; RM 0 bank debt verified",
+        "status": "PASS"
+      },
+      {
+        "id": "04",
+        "name": "FCF & Working Capital Audit",
+        "result": "FY25 OCF RM 903.3M, Capex RM 173.3M, FCF RM 730.0M (120.2%)",
+        "status": "PASS"
+      },
+      {
+        "id": "05",
+        "name": "Dividend Entitlement Gate",
+        "result": "Ex-Date 1 Dec 2026 -> EX-DIVIDEND / NON-RECEIVABLE",
+        "status": "PASS"
+      },
+      {
+        "id": "06",
+        "name": "CAPM Hurdle Calibration",
+        "result": "MGS 4.00% + 0.78*5.20% = 8.06% Ke; 11.06% Hurdle",
+        "status": "PASS"
+      },
+      {
+        "id": "07",
+        "name": "5-Model Fair Value Convergence",
+        "result": "Base FV RM 3.44 | Bull RM 4.00 | Bear RM 2.85 | ER +3.72%",
+        "status": "PASS"
+      },
+      {
+        "id": "08",
+        "name": "Closed-Loop Vault Custody",
+        "result": "Synced to Data Vault / 5326_99SMART & Studio v1.4.5",
+        "status": "PASS"
+      }
+    ],
+    "artifacts": [
+      {
+        "file": "99SMART-Integrated-Annual-Report-2025.pdf (Official URL Indexed)",
+        "sha": "Data Vault / 5326_99SMART (Crowe Malaysia Audited)",
+        "status": "CANONICAL_REF"
+      },
+      {
+        "file": "5326_99SMART_Facts_2026-12-07.json & Official_AR_Links.md",
+        "sha": "Data Vault / 5326_99SMART (3QFY2026 + IAR 2025 Verified)",
+        "status": "CANONICAL_REF"
+      }
+    ]
+  }
+}

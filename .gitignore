@@ -1,0 +1,12 @@
+# Keep heavy Annual Report PDFs and release archives in Google Drive Data Vault
+*.pdf
+*.zip
+*.tar.gz
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env
+.vscode/

@@ -1,0 +1,656 @@
+{
+  "schema_version": "ssr_report_ui.v1",
+  "id": "5183_PCHEM",
+  "meta": {
+    "ticker": "5183.KL",
+    "exchange": "BURSA",
+    "company_name": "PETRONAS Chemicals Group Berhad",
+    "bloomberg": "PCHEM MK",
+    "isin": "MYL5183OO008",
+    "sector": "Industrial Products & Services (Chemicals)",
+    "as_of_date": "2026-12-07",
+    "currency": "MYR",
+    "subtitle": "Cyclical Turnaround at 0.80x P/B & +RM 4.82B Net Cash: 9M26 Swung to RM 994M PATANCI (EPF Raised Stake to 13.84%), Clearing Hurdle by +0.26 pp"
+  },
+  "governance_custody": {
+    "producer_id": "STAFF-MKT-SSR-001",
+    "producer_version": "v1.7.0",
+    "directive_authority": "Cheong Hon Loong (HA-L5-CHL)",
+    "lifecycle_state": "VERIFIED_LOCAL",
+    "engine_baseline_modified": false,
+    "vault_path": "Stock_Specialist_Research/Data Vault/5183_PCHEM/",
+    "cycle_label": "Initial Onboarding & Closed-Loop Sync (2026-12-07 12:27 MYT)",
+    "prior_cycles": [
+      {
+        "label": "FY2025 Audited Trough Baseline (2025-12-31)",
+        "as_of_date": "2025-12-31",
+        "spot_price": 3.45,
+        "adjusted_base_fv": 3.7,
+        "expected_return_12m_pct": 9.28,
+        "capm_ke_pct": 9.94,
+        "accumulate_hurdle_pct": 12.94,
+        "accumulate_ceiling": 3.34,
+        "axis_a_quality_score": 61,
+        "verdict": "HOLD",
+        "verdict_tone": "amber"
+      }
+    ]
+  },
+  "market_snapshot": {
+    "spot_price": 3.56,
+    "prior_price": 3.65,
+    "usd_myr": 4.1763,
+    "market_cap_label": "RM 28,480.0M",
+    "shares_label": "8,000.00M shares",
+    "range_52w": "RM 3.00 – RM 6.16",
+    "trailing_pe": 118.3,
+    "dps_annual": 0.1,
+    "dps_ltm": 0.1,
+    "dps_quarterly": 0.06,
+    "yield_gross_pct": 2.81,
+    "yield_net_my_pct": 2.81,
+    "yield_ltm_pct": 2.81,
+    "ex_div_date": "2026-09-04",
+    "pay_date": "2026-09-15",
+    "settlement_rule": "BURSA T+2",
+    "entitlement_status": "EX-DIVIDEND / NON-RECEIVABLE — 1st interim FY26 (6.0 sen) went ex on 4 Sep 2026 (paid 15 Sep 2026). Next 2nd interim FY26 (est. 4.0–5.0 sen) expected Mar 2027.",
+    "entitlement_tone": "amber",
+    "my_tax_note": "Single-tier MYR dividend (Shariah-compliant): 100% tax-exempt up to RM 100,000/yr (2% above RM 100k)."
+  },
+  "macro_and_hurdle": {
+    "rf_label": "MGS 10Y (Locked)",
+    "rf_pct": 4.0,
+    "opr_label": "BNM OPR 2.75%",
+    "erp_pct": 5.5,
+    "beta_raw": 1.12,
+    "beta_blume": 1.08,
+    "capm_ke_pct": 9.94,
+    "accumulate_hurdle_pct": 12.94
+  },
+  "longitudinal_delta": [
+    {
+      "param": "Live Spot Price (KLSE:PCHEM)",
+      "prior": "RM 3.65 (Prev Close)",
+      "current": "RM 3.56 (-2.47%)",
+      "impact": "Trades at 0.80x P/B (RM 4.43 NAV), just below RM 3.57 Accumulate Ceiling"
+    },
+    {
+      "param": "9MFY2026 Earnings Turnaround",
+      "prior": "FY25 LATANCI -RM 2,142M",
+      "current": "9M26 PATANCI +RM 994M (3Q: RM 179M)",
+      "impact": "Strong H1 rebound (+94% YoY EBITDA), though 3Q26 missed on urea drop"
+    },
+    {
+      "param": "Plant Utilisation & Spreads",
+      "prior": "FY25 PU 88% | 2Q26 Urea $667/t",
+      "current": "3Q26 PU 73% | 3Q26 Urea $407/t",
+      "impact": "Labuan Methanol Plant 2 turnaround & Kertih Olefins outage now resolved"
+    },
+    {
+      "param": "EPF Institutional Accumulation",
+      "prior": "11.77% Stake (Aug 2025)",
+      "current": "13.84% Stake (1,107.2M Shares)",
+      "impact": "EPF added >165M shares through the petrochemical cycle trough"
+    },
+    {
+      "param": "Dividend Restoration",
+      "prior": "FY25 7.0 sen (3.0 + 4.0 sen)",
+      "current": "LTM 10.0 sen (4.0 + 6.0 sen)",
+      "impact": "1st interim FY26 doubled YoY to 6.0 sen on 9M26 cash recovery"
+    }
+  ],
+  "thesis_and_swot": {
+    "why_buy_5": [
+      "Deep cyclical value at 0.80x P/B: trading at RM 3.56 vs RM 4.43 NAV/share (30 Sep 2026), near 10-year trough multiples with +RM 4.82B net cash cushion.",
+      "9MFY2026 earnings & EBITDA inflection: swung from FY25's RM 2.14B loss (Perstorp impairments/FX) back to +RM 994M PATANCI and RM 3.44B EBITDA in 9M26.",
+      "Advantaged PETRONAS gas-based feedstock moat: long-term methane/ethane supply agreements with parent PETRONAS (64.35% owner) keep F&M cash costs bottom-quartile globally.",
+      "4Q2026 operational recovery catalyst: heavy turnaround at Labuan Methanol Plant 2 and unscheduled Kertih Olefins cracker outage are now resolved, lifting 4Q26 utilisation.",
+      "Heavy smart-money conviction: EPF aggressively increased its stake from 11.77% (Aug 2025) to 13.84% (1.11B shares), signaling sovereign institutional floor support."
+    ],
+    "why_not_buy_4": [
+      "Razor-thin alpha margin (+0.26 pp): at RM 3.56, 12M expected return (+13.20%) barely clears our 12.94% cyclical hurdle — requires strict tranche discipline.",
+      "3QFY2026 earnings miss & ASP volatility: 3Q26 PATANCI fell 56.8% QoQ to RM 179M as urea prices dropped 33% QoQ (USD 667 to USD 407/t), triggering street TP cuts (CIMB RM 4.20, RHB RM 4.11, MBSB RM 3.71).",
+      "Structural Northeast Asia & Middle East petrochemical oversupply: new Chinese Olefins & Derivatives capacity continues to cap polymer/glycol spreads.",
+      "Perstorp & Pengerang (PPCSB) drag: Perstorp specialty chemicals suffered asset impairments in FY25 and recurring PPA amortisation, while PPCSB adds naphtha-spread volatility."
+    ],
+    "swot": {
+      "strengths": [
+        "Southeast Asia's largest integrated chemicals producer backed by PETRONAS (64.35%)",
+        "Fortress Net Cash balance sheet (+RM 4.82B net cash; RM 10.71B gross cash)",
+        "Shariah-compliant FBM KLCI heavyweight with 13.84% EPF ownership"
+      ],
+      "weaknesses": [
+        "Highly cyclical product spreads (urea, methanol, olefins) drive wild EPS swings",
+        "Plant utilisation dipped to 73% in 2Q–3Q26 due to turnarounds & Kertih outage",
+        "Perstorp acquisition goodwill/impairment overhang & low 2.81% current yield"
+      ],
+      "opportunities": [
+        "4Q2026–FY2027 plant utilisation rebound toward >85%–90% post-turnarounds",
+        "Global petrochemical capacity rationalisation in Europe & Japan lifting spreads",
+        "Specialty chemicals recovery & Pengerang (PPC) ramp-up volume contributions"
+      ],
+      "threats": [
+        "Prolonged China petrochemical overcapacity depressing O&D margins",
+        "Sharp MYR appreciation compressing USD-denominated export revenue",
+        "Unplanned gas pipeline or utilities interruptions (e.g., Putra Heights / Kertih)"
+      ]
+    }
+  },
+  "financials_5y": {
+    "unit": "MYR Millions (KPMG PLT Audited FY21–FY25; Unaudited 9M26)",
+    "periods": [
+      "FY2021",
+      "FY2022",
+      "FY2023",
+      "FY2024",
+      "FY2025",
+      "9MFY2026"
+    ],
+    "rows": [
+      {
+        "label": "Revenue",
+        "vals": [
+          "23,026",
+          "28,953",
+          "28,667",
+          "30,671",
+          "27,480",
+          "22,539"
+        ],
+        "bold": true
+      },
+      {
+        "label": "EBITDA",
+        "vals": [
+          "8,180",
+          "8,200",
+          "3,800",
+          "3,540",
+          "1,900",
+          "3,442"
+        ],
+        "bold": false
+      },
+      {
+        "label": "EBITDA Margin (%)",
+        "vals": [
+          "35.5%",
+          "28.3%",
+          "13.3%",
+          "11.5%",
+          "6.9%",
+          "15.3%"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Profit / (Loss) Before Tax",
+        "vals": [
+          "7,710",
+          "6,733",
+          "2,110",
+          "1,690",
+          "(1,892)",
+          "1,285"
+        ],
+        "bold": false
+      },
+      {
+        "label": "PATANCI (Owners Net Profit)",
+        "vals": [
+          "7,345",
+          "6,322",
+          "1,696",
+          "1,175",
+          "(2,142)",
+          "994"
+        ],
+        "bold": true
+      },
+      {
+        "label": "Net Margin (%)",
+        "vals": [
+          "31.9%",
+          "21.8%",
+          "5.9%",
+          "3.8%",
+          "-7.8%",
+          "4.4%"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Basic EPS (sen)",
+        "vals": [
+          "91.8",
+          "79.0",
+          "21.2",
+          "15.0",
+          "-27.0",
+          "12.0"
+        ],
+        "bold": true
+      },
+      {
+        "label": "Dividend / Share (sen)",
+        "vals": [
+          "56.0",
+          "41.0",
+          "13.0",
+          "13.0",
+          "7.0",
+          "6.0 YTD"
+        ],
+        "bold": false
+      },
+      {
+        "label": "Plant Utilisation (%)",
+        "vals": [
+          "93%",
+          "89%",
+          "85%",
+          "91%",
+          "88%",
+          "73% (3Q)"
+        ],
+        "bold": false
+      },
+      {
+        "label": "NAV / Share (RM)",
+        "vals": [
+          "4.38",
+          "4.89",
+          "4.97",
+          "4.82",
+          "4.50",
+          "4.43"
+        ],
+        "bold": true
+      },
+      {
+        "label": "Shareholders' Equity",
+        "vals": [
+          "35,040",
+          "39,120",
+          "39,760",
+          "38,560",
+          "36,000",
+          "35,440"
+        ],
+        "bold": false
+      }
+    ],
+    "debt_bridge": {
+      "cash": "RM 10,710M Gross Cash & Deposits (H1 2026) / RM 9,300M (FY25 Audited)",
+      "bank_debt": "RM 5,893M Total Debt & Leases (Incl. Perstorp & Project Facilities)",
+      "net_bank_cash": "+RM 4,817M Pure Net Cash (0.0% Net Gearing, AskEdge Verified)",
+      "leases": "Includes MFRS 16 industrial jetty/storage leases & Perstorp financing"
+    }
+  },
+  "module_2a_lifecycle": {
+    "axis_a_quality_score": 64.0,
+    "axis_b_lifecycle_stage": 68.0,
+    "phase": "Phase 4: Cyclical Trough / Mature Turnaround",
+    "evidence_rows": [
+      {
+        "pillar": "Feedstock Moat",
+        "metric": "Bottom-Quartile Gas-Based F&M Cost Curve",
+        "assessment": "Long-term PETRONAS methane/ethane contracts protect margins vs naphtha rivals"
+      },
+      {
+        "pillar": "Balance Sheet",
+        "metric": "+RM 4.82B Net Cash | 0.0% Net Gearing",
+        "assessment": "Fortress liquidity survives multi-year global chemical downturns without dilution"
+      },
+      {
+        "pillar": "Earnings Inflection",
+        "metric": "9M26 PATANCI RM 994M vs FY25 -RM 2,142M",
+        "assessment": "Clear trough passed in FY25, though 3Q26 urea dip slowed momentum"
+      },
+      {
+        "pillar": "Operational Cadence",
+        "metric": "3Q26 PU 73% -> 4Q26 Recovery Post-Turnaround",
+        "assessment": "Labuan Methanol Plant 2 & Kertih Olefins outages resolved heading into 4Q26"
+      },
+      {
+        "pillar": "Capital Allocation",
+        "metric": "LTM DPS 10.0 sen (50%+ Core Payout Policy)",
+        "assessment": "Maintained cash dividends even through FY25 statutory loss; Perstorp ROI weak"
+      }
+    ]
+  },
+  "valuation_5model": {
+    "models": [
+      {
+        "name": "P/B Cyclical Mean-Reversion (0.90x on RM 4.43 NAV)",
+        "val": 3.99,
+        "weight": 30
+      },
+      {
+        "name": "EV / Mid-Cycle EBITDA (7.0x FY27E RM 4.45B + Net Cash)",
+        "val": 4.5,
+        "weight": 25
+      },
+      {
+        "name": "Forward Normalized P/E (18.0x FY27E Core EPS 20.5 sen)",
+        "val": 3.69,
+        "weight": 20
+      },
+      {
+        "name": "Street Consensus Triangulation (CIMB 4.20 / RHB 4.11 / MBSB 3.71)",
+        "val": 4.01,
+        "weight": 15
+      },
+      {
+        "name": "Dividend Yield Floor (3.0% on 11.0 sen Normalized DPS)",
+        "val": 3.67,
+        "weight": 10
+      }
+    ],
+    "base_fv": 4.03,
+    "news_decay_t30_pct": -2.5,
+    "adjusted_base_fv": 3.93,
+    "bull_fv": 4.65,
+    "bear_fv": 3.05,
+    "prob_weighted_fv": 3.93,
+    "expected_return_12m_pct": 13.2,
+    "alpha_spread_pp": 0.26,
+    "gys_bps": -119,
+    "ncs_bps": -250,
+    "verdict": "ACCUMULATE",
+    "verdict_tone": "green",
+    "accumulate_ceiling": 3.57,
+    "strong_buy_ceiling": 3.3
+  },
+  "smart_money_and_technicals": {
+    "signal": "CAUTIOUS ACCUMULATE (EPF FLOOR)",
+    "signal_text": "EPF aggressively raised its stake from 11.77% (Aug 2025) to 13.84% alongside PETRONAS's 64.35% anchor. At RM 3.56 (0.80x P/B), PCHEM sits just inside our RM 3.57 Accumulate Ceiling — scale in patiently in tranches with heavier bids near RM 3.30.",
+    "footing_total": "100.00% (8,000.0M Shares Verified)",
+    "capital_footing": [
+      {
+        "name": "Petroliam Nasional Berhad (PETRONAS)",
+        "pct": 64.35,
+        "shares": "5,148.0M",
+        "flow": "SOVEREIGN ANCHOR",
+        "color": "#0f766e"
+      },
+      {
+        "name": "Employees Provident Fund (EPF)",
+        "pct": 13.84,
+        "shares": "1,107.2M",
+        "flow": "HEAVY BUYING",
+        "color": "#059669"
+      },
+      {
+        "name": "Amanah Saham Nasional Bhd (PNB)",
+        "pct": 4.2,
+        "shares": "336.0M",
+        "flow": "HOLDING",
+        "color": "#2563eb"
+      },
+      {
+        "name": "KWAP & Domestic Institutions",
+        "pct": 6.11,
+        "shares": "488.8M",
+        "flow": "ACCUMULATING",
+        "color": "#0ea5e9"
+      },
+      {
+        "name": "Foreign Institutional Funds",
+        "pct": 6.5,
+        "shares": "520.0M",
+        "flow": "UNDERWEIGHT",
+        "color": "#8b5cf6"
+      },
+      {
+        "name": "Public Retail Float",
+        "pct": 5.0,
+        "shares": "400.0M",
+        "flow": "NEUTRAL",
+        "color": "#64748b"
+      }
+    ],
+    "technicals": [
+      {
+        "label": "Spot vs 52W Range",
+        "val": "RM 3.56 (18% off RM 3.00 Low / -42% off RM 6.16 High)",
+        "status": "TROUGH ZONE"
+      },
+      {
+        "label": "Price-to-Book (P/B)",
+        "val": "0.80x vs RM 4.43 NAV (10Y Discount)",
+        "status": "DEEP VALUE"
+      },
+      {
+        "label": "Accumulate Entry Zone",
+        "val": "<= RM 3.57 (12.94% Hurdle Trigger)",
+        "status": "ACTIVE NOW"
+      },
+      {
+        "label": "Strong Buy Floor",
+        "val": "<= RM 3.30 (22%+ ER / High-Conviction Floor)",
+        "status": "TARGET T2"
+      }
+    ]
+  },
+  "portfolio_decision_matrix": {
+    "tranche_defaults": {
+      "budget_myr": 10000,
+      "t1_price": 3.56,
+      "t2_price": 3.3
+    },
+    "zones_5": [
+      {
+        "zone": "Strong Buy",
+        "band": "<= RM 3.30",
+        "min": 0,
+        "max": 3.3,
+        "metric": "<= 0.74x P/B",
+        "yield_str": ">= 3.03%",
+        "ret": ">= +22.1%",
+        "mandate": "AGGRESSIVE DEPLOY (100% Tranche)"
+      },
+      {
+        "zone": "Accumulate",
+        "band": "RM 3.31 – RM 3.57",
+        "min": 3.31,
+        "max": 3.57,
+        "metric": "0.75x – 0.81x P/B",
+        "yield_str": "2.80% – 3.02%",
+        "ret": "+12.9% – +21.8%",
+        "mandate": "SCALE IN (40% T1 + 60% T2)"
+      },
+      {
+        "zone": "Hold / Fair",
+        "band": "RM 3.58 – RM 4.10",
+        "min": 3.58,
+        "max": 4.1,
+        "metric": "0.81x – 0.93x P/B",
+        "yield_str": "2.44% – 2.79%",
+        "ret": "-1.7% – +12.6%",
+        "mandate": "HOLD FOR 4Q26/FY27 RECOVERY"
+      },
+      {
+        "zone": "Trim",
+        "band": "RM 4.11 – RM 4.55",
+        "min": 4.11,
+        "max": 4.55,
+        "metric": "0.93x – 1.03x P/B",
+        "yield_str": "2.20% – 2.43%",
+        "ret": "-11.4% – -2.0%",
+        "mandate": "LOCK CYCLICAL GAINS (TRIM 40%)"
+      },
+      {
+        "zone": "Sell / Overheated",
+        "band": ">= RM 4.56",
+        "min": 4.56,
+        "max": 999,
+        "metric": ">= 1.03x P/B",
+        "yield_str": "<= 2.19%",
+        "ret": "<= -11.6%",
+        "mandate": "ROTATE OUT AT CYCLE PEAK"
+      }
+    ],
+    "veto_pillars_6": [
+      {
+        "pillar": "1. Net Cash Fortress",
+        "current": "+RM 4.82B (0.0% Gear)",
+        "amber": "< RM 2.5B Net Cash",
+        "red": "Net Debt > 0.3x",
+        "status": "GREEN"
+      },
+      {
+        "pillar": "2. Plant Utilisation (PU)",
+        "current": "73% (3Q26 Turnaround)",
+        "amber": "< 80% for 2Q",
+        "red": "< 70% Sustained",
+        "status": "AMBER"
+      },
+      {
+        "pillar": "3. Urea & Olefins Spreads",
+        "current": "Urea $407/t (3Q26)",
+        "amber": "Urea < $350/t",
+        "red": "EBITDA Margin < 8%",
+        "status": "AMBER"
+      },
+      {
+        "pillar": "4. Core Earnings Turnaround",
+        "current": "9M26 +RM 994M PATANCI",
+        "amber": "QoQ Drop > 50%",
+        "red": "Quarterly Core Loss",
+        "status": "GREEN"
+      },
+      {
+        "pillar": "5. Perstorp Impairment Risk",
+        "current": "FY25 Impaired; Stabilising",
+        "amber": "Further Write-down",
+        "red": "> RM 1B Impairment",
+        "status": "AMBER"
+      },
+      {
+        "pillar": "6. Valuation Hurdle Gate",
+        "current": "+13.20% ER (+0.26 pp)",
+        "amber": "Spot > RM 3.57",
+        "red": "P/B > 1.05x",
+        "status": "GREEN"
+      }
+    ]
+  },
+  "economics_abc": {
+    "what_it_does": "PETRONAS Chemicals Group (PCG) is Southeast Asia's largest integrated chemicals producer, converting Malaysia's natural gas into fertilisers, methanol, olefins, polymers, and specialty chemicals (via Perstorp) across 10.8M+ tonnes of annual capacity.",
+    "why_it_moved": "Shares eased -2.47% to RM 3.56 after 3QFY2026 net profit dropped 56.8% QoQ to RM 179M on weaker urea prices ($407/t vs $667/t in 2Q26) and plant turnarounds at Labuan & Kertih — pushing PCHEM back into deep 0.80x book-value territory even as EPF builds a 13.84% stake.",
+    "glossary": [
+      {
+        "term": "Gas-Based Feedstock Advantage",
+        "metric": "Bottom-Quartile Cost Curve",
+        "analogy": "Unlike competitors buying volatile crude oil (naphtha), PCG buys piped natural gas from parent PETRONAS at steadier costs, keeping fertiliser plants profitable even in downturns."
+      },
+      {
+        "term": "Plant Utilisation (PU)",
+        "metric": "73% in 3Q26 vs 88% FY25",
+        "analogy": "How full PCG's chemical factories are running — scheduled maintenance turnarounds temporarily cap output, setting up a 4Q26 volume rebound once plants restart."
+      },
+      {
+        "term": "Price-to-Book (0.80x P/B)",
+        "metric": "RM 3.56 vs RM 4.43 NAV",
+        "analogy": "You are buying RM 1.00 of chemical plants and RM 4.82B net cash for 80 sen — classic cyclical trough pricing."
+      },
+      {
+        "term": "PATANCI",
+        "metric": "RM 994M in 9M26",
+        "analogy": "Profit After Tax And Non-Controlling Interests — the exact bottom-line profit belonging to public shareholders after deducting minority JV partners."
+      }
+    ],
+    "trust_4": [
+      {
+        "check": "Official PCG FY2025 & 3Q26 Releases",
+        "verdict": "PASS",
+        "detail": "Verified FY25 Revenue RM 27,480M, LATANCI -RM 2,142M, and 9M26 Revenue RM 22,539M, PATANCI +RM 994M directly from PCG Bursa filings."
+      },
+      {
+        "check": "Balance Sheet & Net Cash Audit",
+        "verdict": "PASS",
+        "detail": "Cross-checked 30 Sep 2026 NAV RM 4.43/share (RM 35.44B equity), RM 10.71B cash, and +RM 4.82B net cash across KLSE Screener & The Edge."
+      },
+      {
+        "check": "Dividend Ex-Date Enforcement",
+        "verdict": "PASS",
+        "detail": "1st interim FY26 (6.0 sen) went ex 4 Sep 2026 (paid 15 Sep 2026) — correctly flagged EX-DIVIDEND / NON-RECEIVABLE as of 7 Dec 2026."
+      },
+      {
+        "check": "3Q26 News-Decay Haircut (-2.5%)",
+        "verdict": "PASS",
+        "detail": "Applied -2.5% T-30 news decay on 3Q26 consensus miss (Base FV RM 4.03 -> Adj FV RM 3.93), maintaining strict 12.94% cyclical hurdle."
+      }
+    ]
+  },
+  "phase5_ivp_audit": {
+    "ivp_passed": 8,
+    "ivp_total": 8,
+    "negative_control": "PASS — Applied -2.5% news decay & high 12.94% cyclical hurdle; avoided overstating upside",
+    "accounting_variance": "0.000% (FY25 Audited & 3Q26 Unaudited Filings Cross-Verified)",
+    "engine_diff": "0.00% (SSR Portable Engine v1.0 Deterministic Match)",
+    "checks": [
+      {
+        "id": "01",
+        "name": "Live Quote & FX Sync",
+        "result": "KLSE:PCHEM RM 3.56 | USD/MYR 4.1763 (2026-12-07 12:15 MYT)",
+        "status": "PASS"
+      },
+      {
+        "id": "02",
+        "name": "Tier-1 Audited Lineage (MOD-04)",
+        "result": "PCG IR2025 / FR2025 (KPMG PLT) + 3QFY2026 Bursa Filing",
+        "status": "PASS"
+      },
+      {
+        "id": "03",
+        "name": "Net Cash & NAV Gate",
+        "result": "NAV RM 4.43 (0.80x P/B) | +RM 4.82B Net Cash (0.0% Gear)",
+        "status": "PASS"
+      },
+      {
+        "id": "04",
+        "name": "9M26 Turnaround Verification",
+        "result": "9M26 Revenue RM 22,539M | EBITDA RM 3,442M | PATANCI RM 994M",
+        "status": "PASS"
+      },
+      {
+        "id": "05",
+        "name": "Dividend Entitlement Gate",
+        "result": "Ex-Date 4 Sep 2026 (6.0 sen) -> EX-DIVIDEND / NON-RECEIVABLE",
+        "status": "PASS"
+      },
+      {
+        "id": "06",
+        "name": "CAPM Cyclical Hurdle",
+        "result": "MGS 4.00% + 1.08*5.50% = 9.94% Ke; 12.94% Hurdle",
+        "status": "PASS"
+      },
+      {
+        "id": "07",
+        "name": "5-Model FV & News Decay",
+        "result": "Base FV RM 4.03 -> Adj FV RM 3.93 (-2.5% 3Q miss) | ER +13.20%",
+        "status": "PASS"
+      },
+      {
+        "id": "08",
+        "name": "Closed-Loop Vault Custody",
+        "result": "Synced to Data Vault / 5183_PCHEM & Studio v1.4.6",
+        "status": "PASS"
+      }
+    ],
+    "artifacts": [
+      {
+        "file": "PCG IR2025 & FR2025 + 3QFY2026 Bursa Announcement (Official Links Indexed)",
+        "sha": "Data Vault / 5183_PCHEM (KPMG PLT Audited)",
+        "status": "CANONICAL_REF"
+      },
+      {
+        "file": "5183_PCHEM_Facts_2026-12-07.json & Official_AR_Links.md",
+        "sha": "Data Vault / 5183_PCHEM (FY21–9M26 Verified)",
+        "status": "CANONICAL_REF"
+      }
+    ]
+  }
+}
