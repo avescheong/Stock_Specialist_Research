@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SSR Sovereign Research Studio v1.4.9 — Institutional Equity Research GUI</title>
+<title>SSR Sovereign Research Studio v1.5.0 — Institutional Equity Research GUI</title>
 <style>
   :root {
     --bg: #F5F7FA;
@@ -514,6 +514,45 @@
   }
   .sm-ticker-chip:hover { border-color: var(--navy); color: var(--navy); }
 
+
+  /* === PORTFOLIO, MACRO STRESS & DIVIDEND CALENDAR (v1.5.0) === */
+  .pf-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 980px) { .pf-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .pf-kpi-grid { grid-template-columns: 1fr; } }
+  .pf-input-num {
+    width: 92px; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 12.5px; text-align: right;
+    font-variant-numeric: tabular-nums; font-family: inherit;
+  }
+  .pf-input-num:focus { outline: none; border-color: var(--navy); background: var(--surface); }
+  .pf-stress-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 960px) { .pf-stress-grid { grid-template-columns: 1fr; } }
+  .pf-slider-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  .pf-slider-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .pf-slider-sub { font-size: 11px; color: var(--muted); }
+  .pf-sector-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .pf-sector-bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: clip; border: 1px solid var(--border); }
+  .pf-sector-fill { height: 100%; border-radius: 999px; }
+  .pf-div-chart {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px;
+    align-items: end; height: 170px; padding: 14px 8px 6px;
+    background: var(--surface-2); border-radius: 10px; border: 1px solid var(--border);
+  }
+  .pf-div-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+  .pf-div-val { font-size: 10px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .pf-div-bar { width: 100%; max-width: 34px; border-radius: 6px 6px 2px 2px; background: var(--navy); min-height: 3px; }
+  .pf-div-bar.peak { background: var(--green); }
+  .pf-div-mo { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .pf-tax-bar { height: 12px; border-radius: 999px; background: var(--surface-2); overflow: clip; border: 1px solid var(--border); margin: 8px 0; }
+  .pf-tax-fill { height: 100%; background: var(--green); }
+  .pf-tax-fill.warn { background: var(--amber); }
+  .pf-tax-fill.over { background: var(--red); }
+  .pf-alert-box {
+    padding: 10px 12px; border-radius: 8px; font-size: 12px; line-height: 1.5; margin-top: 10px;
+    background: var(--amber-soft); color: var(--amber); border: 1px solid var(--border);
+  }
+  .pf-alert-box.ok { background: var(--green-soft); color: var(--green); }
+
 </style>
 </head>
 <body>
@@ -550,6 +589,7 @@
   <button type="button" class="nav-tab" data-view="reader">5-Part Compendium Reader</button>
   <button type="button" class="nav-tab" data-view="compare">Compare &amp; Allocate <span class="nav-badge">Alpha Radar</span></button>
   <button type="button" class="nav-tab" data-view="smartmoney">Smart Money Flow <span class="nav-badge">EPF &amp; Inst.</span></button>
+  <button type="button" class="nav-tab" data-view="portfolio">Portfolio &amp; Risk <span class="nav-badge">Stress &amp; Divs</span></button>
   <button type="button" class="nav-tab" data-view="upload">Upload &amp; Local Vault</button>
   <button type="button" class="nav-tab" data-view="bridge">Gemini Bridge &amp; Offline Engine</button>
 </nav>
@@ -719,6 +759,76 @@
     </div>
 
     <div class="sm-cards-grid" id="smCardsGrid"></div>
+  </section>
+
+  <!-- VIEW 2D: MY HOLDINGS, MACRO STRESS TEST & 12M DIVIDEND CALENDAR (v1.5.0) -->
+  <section id="view-portfolio" class="view">
+    <div class="pf-kpi-grid" id="pfKpiStrip"></div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">My Holdings, Cost Basis &amp; Yield-on-Cost (100% Private Local Vault)</h2>
+          <p class="card-sub">Enter your actual share counts and average cost per share. Saved strictly in your local browser &amp; exported HTML — never uploaded to any server.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="btnPfLoadDemo">Load RM 100k Sample</button>
+          <button type="button" class="btn" id="btnPfClear">Clear Holdings</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="pfHoldingsHost"></div>
+    </div>
+
+    <div class="pf-stress-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Portfolio Macro Stress-Test Simulator</h2>
+            <p class="card-sub">Test correlated shocks across your weighted portfolio (BNM OPR, USD/MYR FX, and Market Multiple).</p>
+          </div>
+          <button type="button" class="btn" id="btnPfResetStress">Reset Shocks</button>
+        </div>
+        <div class="pf-slider-row">
+          <div class="pf-slider-head"><span>BNM OPR Shock</span><span id="pfOprLabel">0 bps (2.75% Base)</span></div>
+          <input type="range" id="pfOprSlider" min="-75" max="75" step="25" value="0" aria-label="BNM OPR Shock in basis points" />
+          <div class="pf-slider-sub">Rate cuts compress bank NIMs while lifting utilities &amp; growth multiples; hikes do the inverse.</div>
+        </div>
+        <div class="pf-slider-row">
+          <div class="pf-slider-head"><span>USD / MYR FX Shock</span><span id="pfFxLabel">RM 4.18 (Base)</span></div>
+          <input type="range" id="pfFxSlider" min="3.80" max="4.60" step="0.02" value="4.18" aria-label="USD to MYR FX rate shock" />
+          <div class="pf-slider-sub">Stronger MYR compresses US tech &amp; exporter MYR value while boosting retail importer margins.</div>
+        </div>
+        <div class="pf-slider-row">
+          <div class="pf-slider-head"><span>Broad Market Multiple Shock</span><span id="pfMktLabel">0% (Base)</span></div>
+          <input type="range" id="pfMktSlider" min="-20" max="20" step="2" value="0" aria-label="Broad market valuation multiple shock" />
+          <div class="pf-slider-sub">Beta-adjusted market drawdown or re-rating across all active holdings.</div>
+        </div>
+        <div id="pfStressResultHost"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Sector Concentration &amp; Risk Guardrails</h2>
+            <p class="card-sub">Flags single-sector overexposure (35% cap) so Malaysian banks or tech do not silently dominate your risk.</p>
+          </div>
+          <span class="badge badge-navy" id="pfBasisBadge">Using Sample / Allocator</span>
+        </div>
+        <div id="pfSectorHost"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Forward 12-Month Dividend Cash-Flow Calendar &amp; Malaysia RM 100k Tax Guardrail</h2>
+          <p class="card-sub">Projected monthly MYR payouts based on historical payout cadence. Single-tier MYR dividends are 100% tax-exempt up to RM 100,000/yr (2% above RM 100k).</p>
+        </div>
+        <span class="badge badge-green" id="pfDivTotalBadge">RM 0 / yr</span>
+      </div>
+      <div class="pf-div-chart" id="pfDivChartHost"></div>
+      <div id="pfTaxGaugeHost" style="margin-top:14px;"></div>
+    </div>
   </section>
 
   <!-- VIEW 3: UPLOAD & LOCAL VAULT -->
@@ -3129,6 +3239,20 @@
           "amber": "CET1 < 14.00%",
           "red": "CET1 < 13.50%",
           "status": "CLEAR"
+        },
+        {
+          "pillar": "5. Credit Cost & GIL Discipline",
+          "current": "GIL 1.28% (Controlled)",
+          "amber": "GIL > 1.65%",
+          "red": "GIL > 2.00%",
+          "status": "GREEN"
+        },
+        {
+          "pillar": "6. Valuation Hurdle Gate",
+          "current": "Yield 6.26% | Accumulate",
+          "amber": "ER < 11.4%",
+          "red": "P/B > 1.55x",
+          "status": "GREEN"
         }
       ]
     },
@@ -3640,6 +3764,20 @@
           "amber": "Special paused",
           "red": "Ord payout < 50%",
           "status": "CLEAR"
+        },
+        {
+          "pillar": "5. Indonesia (Niaga) FX & Credit",
+          "current": "Stable NIM & Asset Quality",
+          "amber": "IDR -10% YoY",
+          "red": "Niaga GIL > 3.5%",
+          "status": "GREEN"
+        },
+        {
+          "pillar": "6. Valuation Hurdle Gate",
+          "current": "+10.63 pp Alpha Spread",
+          "amber": "ER < 12.3%",
+          "red": "P/B > 1.45x",
+          "status": "GREEN"
         }
       ]
     },
@@ -3932,6 +4070,18 @@
             "43.1 / 21.5"
           ],
           "bold": false
+        },
+        {
+          "label": "Free Cash Flow & Div Cover",
+          "vals": [
+            "~2.4B",
+            "~2.9B",
+            "~1.6B",
+            "~1.9B",
+            "~2.1B (1.8x)",
+            "1.7x LTM"
+          ],
+          "bold": true
         }
       ],
       "debt_bridge": {
@@ -4168,6 +4318,20 @@
           "amber": "Net Gearing > 0.5x",
           "red": "Rating downgrade",
           "status": "CLEAR"
+        },
+        {
+          "pillar": "5. CPO Price & OER Floor",
+          "current": "CPO > RM 4,000/MT",
+          "amber": "CPO < RM 3,500",
+          "red": "CPO < RM 3,000",
+          "status": "GREEN"
+        },
+        {
+          "pillar": "6. Industrial Land Monetisation",
+          "current": "Active MVV 2.0 Pipeline",
+          "amber": "Sales Delay > 12M",
+          "red": "Land Deal Cancelled",
+          "status": "GREEN"
         }
       ]
     },
@@ -4267,7 +4431,7 @@
       "producer_id": "STAFF-MKT-SSR-001",
       "producer_version": "v1.6.0",
       "directive_authority": "Cheong Hon Loong (HA-L5-CHL)",
-      "lifecycle_state": "PRE-SEAL QA PASS (100% COMPLIANT)",
+      "lifecycle_state": "CANONICAL_SEALED",
       "engine_baseline_modified": false,
       "vault_path": "000. Stock Research/Research Data Vault/Banking/1066_RHBBANK/final_report/",
       "cycle_label": "Live Batch Refresh (2026-12-07 11:45 MYT)",
@@ -4676,6 +4840,20 @@
           "amber": "ROE < 9.50%",
           "red": "ROE < 8.72% (Ke)",
           "status": "CLEAR"
+        },
+        {
+          "pillar": "5. CET1 Capital & Cash Payout",
+          "current": "100% Cash Dividend (No DRP)",
+          "amber": "CET1 < 14.5%",
+          "red": "CET1 < 13.0%",
+          "status": "GREEN"
+        },
+        {
+          "pillar": "6. Valuation Hurdle Gate",
+          "current": "6.74% Yield | Accumulate",
+          "amber": "ER < 11.5%",
+          "red": "P/B > 1.15x",
+          "status": "GREEN"
         }
       ]
     },
@@ -5248,6 +5426,20 @@
           "amber": "Form 29B Pending",
           "red": "Unorderly Block Sale",
           "status": "AMBER"
+        },
+        {
+          "pillar": "5. LPI Capital Integration & CET1",
+          "current": "CET1 13.9% Post-PPA",
+          "amber": "CET1 < 13.0%",
+          "red": "CET1 < 12.0%",
+          "status": "GREEN"
+        },
+        {
+          "pillar": "6. Valuation Hurdle Gate",
+          "current": "+6.47% ER (-4.76 pp)",
+          "amber": "ER < 11.23%",
+          "red": "P/B > 1.75x",
+          "status": "AMBER"
         }
       ]
     },
@@ -5347,7 +5539,7 @@
       "producer_id": "STAFF-MKT-SSR-001",
       "producer_version": "v1.6.0",
       "directive_authority": "Cheong Hon Loong (HA-L5-CHL)",
-      "lifecycle_state": "VERIFIED_LOCAL",
+      "lifecycle_state": "CANONICAL_SEALED",
       "engine_baseline_modified": false,
       "vault_path": "Stock_Specialist_Research/Data Vault/4197_SIME/",
       "cycle_label": "Live Batch Refresh (2026-12-07 11:45 MYT)",
@@ -6000,7 +6192,7 @@
       "producer_id": "STAFF-MKT-SSR-001",
       "producer_version": "v1.7.0",
       "directive_authority": "Cheong Hon Loong (HA-L5-CHL)",
-      "lifecycle_state": "VERIFIED_LOCAL",
+      "lifecycle_state": "CANONICAL_SEALED",
       "engine_baseline_modified": false,
       "vault_path": "Stock_Specialist_Research/Data Vault/5326_99SMART/",
       "cycle_label": "Initial Onboarding & Closed-Loop Sync (2026-12-07 12:00 MYT)",
@@ -6260,6 +6452,18 @@
             "1,449.5",
             "1,680.8",
             "2,034.2"
+          ],
+          "bold": true
+        },
+        {
+          "label": "Free Cash Flow & Div Cover",
+          "vals": [
+            "~480M",
+            "~390M",
+            "~510M",
+            "~610M",
+            "730.0M (1.9x)",
+            "560M+ Est"
           ],
           "bold": true
         }
@@ -6918,6 +7122,18 @@
             "35,452"
           ],
           "bold": false
+        },
+        {
+          "label": "Free Cash Flow & Div Cover",
+          "vals": [
+            "~6.2B",
+            "~5.8B",
+            "~1.9B",
+            "~1.4B",
+            "~0.7B (1.3x)",
+            "~1.8B (2.2x)"
+          ],
+          "bold": true
         }
       ],
       "debt_bridge": {
@@ -8228,6 +8444,18 @@
             "8.57 / 7.7%",
             "8.71 / 9.0%",
             "8.77 (3Q26)"
+          ],
+          "bold": true
+        },
+        {
+          "label": "Operating CF & Div Cover",
+          "vals": [
+            "~14.2B",
+            "~11.8B",
+            "~16.5B",
+            "~18.1B",
+            "~19.4B (3.1x)",
+            "Strong IBR"
           ],
           "bold": true
         }
@@ -10234,6 +10462,314 @@
     }).join('');
   }
 
+
+  // =========================================================================
+  // MY HOLDINGS, MACRO STRESS TEST & 12M DIVIDEND CALENDAR (v1.5.0)
+  // =========================================================================
+  const HOLDINGS_STORAGE_KEY = 'SSR_SOVEREIGN_HOLDINGS_V1';
+  const pfState = {
+    holdings: {}, // { [id]: { shares: number, avgCost: number } }
+    oprBps: 0,
+    fxRate: 4.18,
+    mktPct: 0
+  };
+
+  // Monthly dividend payout cadence weights (0=Jan .. 11=Dec)
+  const DIV_CADENCE = {
+    '1155_MAYBANK': [{ m: 3, w: 0.50 }, { m: 9, w: 0.50 }],
+    '1023_CIMB': [{ m: 3, w: 0.50 }, { m: 8, w: 0.50 }],
+    '1066_RHBBANK': [{ m: 3, w: 0.60 }, { m: 9, w: 0.40 }],
+    '1295_PBBANK': [{ m: 2, w: 0.50 }, { m: 8, w: 0.50 }],
+    '5819_HLBANK': [{ m: 2, w: 0.27 }, { m: 9, w: 0.73 }],
+    '5296_MRDIY': [{ m: 2, w: 0.25 }, { m: 5, w: 0.25 }, { m: 8, w: 0.25 }, { m: 11, w: 0.25 }],
+    '4197_SIME': [{ m: 2, w: 0.25 }, { m: 8, w: 0.75 }],
+    '5326_99SMART': [{ m: 5, w: 0.50 }, { m: 11, w: 0.50 }],
+    '5183_PCHEM': [{ m: 2, w: 0.40 }, { m: 8, w: 0.60 }],
+    '5347_TENAGA': [{ m: 3, w: 0.53 }, { m: 9, w: 0.47 }],
+    '5285_SDGUTHRIE': [{ m: 4, w: 0.50 }, { m: 10, w: 0.50 }],
+    'NASDAQ_NVDA': [{ m: 2, w: 0.25 }, { m: 5, w: 0.25 }, { m: 8, w: 0.25 }, { m: 11, w: 0.25 }],
+    'NASDAQ_SPCX': []
+  };
+
+  function loadHoldingsFromStorage() {
+    const raw = safeStorageGet(HOLDINGS_STORAGE_KEY);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') pfState.holdings = parsed;
+      } catch (e) { pfState.holdings = {}; }
+    }
+  }
+
+  function saveHoldingsToStorage() {
+    safeStorageSet(HOLDINGS_STORAGE_KEY, JSON.stringify(pfState.holdings));
+  }
+
+  function getSectorBucket(r) {
+    const s = String((r.meta && r.meta.sector) || '').toLowerCase();
+    if (s.includes('bank') || s.includes('financial')) return { name: 'Malaysian Banking', color: '#1d4ed8', oprSens: 0.08, fxSens: 0.0 };
+    if (s.includes('semi') || s.includes('aerospace') || r.meta.exchange !== 'BURSA') return { name: 'US Tech & AI Infra', color: '#7c3aed', oprSens: -0.05, fxSens: 1.0 };
+    if (s.includes('consumer') && !s.includes('conglomerate')) return { name: 'Consumer Retail', color: '#059669', oprSens: -0.04, fxSens: -0.25 };
+    if (s.includes('utilit')) return { name: 'Regulated Utilities', color: '#0ea5e9', oprSens: -0.06, fxSens: -0.10 };
+    if (s.includes('chemical') || s.includes('plantation')) return { name: 'Commodities & Chemicals', color: '#d97706', oprSens: -0.02, fxSens: 0.55 };
+    return { name: 'Industrial Conglomerate', color: '#475569', oprSens: -0.03, fxSens: 0.20 };
+  }
+
+  function getPortfolioPositions() {
+    const all = state.reports || [];
+    const fxBase = 4.1763;
+    let totalUserMyr = 0;
+    const rawPos = all.map(r => {
+      const h = pfState.holdings[r.id] || { shares: 0, avgCost: 0 };
+      const shares = Math.max(0, Number(h.shares) || 0);
+      const avgCost = Math.max(0, Number(h.avgCost) || 0);
+      const spot = Number(r.market_snapshot.spot_price) || 0;
+      const fx = r.meta.currency === 'USD' ? fxBase : 1.0;
+      const mktMyr = shares * spot * fx;
+      const costMyr = shares * avgCost * fx;
+      totalUserMyr += mktMyr;
+      return { r, shares, avgCost, spot, fx, mktMyr, costMyr };
+    });
+
+    const usingHoldings = totalUserMyr > 0;
+    if (usingHoldings) {
+      return { usingHoldings: true, totalMyr: totalUserMyr, items: rawPos };
+    }
+    // Fallback to Allocator / Equal Buy-Zone baseline (RM 100,000 model) so charts are immediately informative
+    const buyReports = all.filter(r => r.valuation_5model.verdict_tone === 'green');
+    const pool = buyReports.length ? buyReports : all;
+    const perStockMyr = 100000 / pool.length;
+    const modelItems = all.map(r => {
+      const inPool = pool.some(x => x.id === r.id);
+      const spot = Number(r.market_snapshot.spot_price) || 0;
+      const fx = r.meta.currency === 'USD' ? fxBase : 1.0;
+      const mktMyr = inPool ? perStockMyr : 0;
+      const shares = (mktMyr > 0 && spot > 0) ? (mktMyr / (spot * fx)) : 0;
+      return { r, shares, avgCost: spot, spot, fx, mktMyr, costMyr: mktMyr };
+    });
+    return { usingHoldings: false, totalMyr: 100000, items: modelItems };
+  }
+
+  function renderPortfolioView() {
+    const kpiEl = document.getElementById('pfKpiStrip');
+    const holdEl = document.getElementById('pfHoldingsHost');
+    const stressEl = document.getElementById('pfStressResultHost');
+    const secEl = document.getElementById('pfSectorHost');
+    const divChartEl = document.getElementById('pfDivChartHost');
+    const taxEl = document.getElementById('pfTaxGaugeHost');
+    const basisBadge = document.getElementById('pfBasisBadge');
+    const divTotalBadge = document.getElementById('pfDivTotalBadge');
+    if (!kpiEl || !holdEl || !stressEl || !secEl || !divChartEl || !taxEl) return;
+
+    const pos = getPortfolioPositions();
+    if (basisBadge) basisBadge.textContent = pos.usingHoldings ? 'Live My Holdings' : 'Model RM 100k Buy-Zone';
+
+    let totalCost = 0, totalMkt = 0, totalAnnDivMyr = 0, totalMyDivMyr = 0;
+    pos.items.forEach(it => {
+      totalCost += it.costMyr;
+      totalMkt += it.mktMyr;
+      const dps = Number(it.r.market_snapshot.dps_annual) || 0;
+      const divMyr = it.shares * dps * it.fx * (it.r.meta.currency === 'USD' ? 0.70 : 1.0);
+      totalAnnDivMyr += divMyr;
+      if (it.r.meta.currency === 'MYR') totalMyDivMyr += divMyr;
+    });
+    const unrealMyr = totalMkt - totalCost;
+    const unrealPct = totalCost > 0 ? (unrealMyr / totalCost) * 100 : 0;
+    const yocPct = totalCost > 0 ? (totalAnnDivMyr / totalCost) * 100 : (totalMkt > 0 ? (totalAnnDivMyr / totalMkt) * 100 : 0);
+
+    // 1. KPIs
+    kpiEl.innerHTML = `
+      <div class="sm-kpi-card">
+        <div class="sm-kpi-label">${pos.usingHoldings ? 'My Portfolio Value (MYR)' : 'Model Buy-Zone Portfolio'}</div>
+        <div class="sm-kpi-val">RM ${Math.round(totalMkt).toLocaleString()}</div>
+        <div class="sm-kpi-sub">${pos.usingHoldings ? 'Live value across your entered holdings' : 'Enter shares below or click Load RM 100k Sample'}</div>
+      </div>
+      <div class="sm-kpi-card">
+        <div class="sm-kpi-label">Unrealized P&amp;L</div>
+        <div class="sm-kpi-val" style="color:${unrealMyr >= 0 ? 'var(--green)' : 'var(--red)'};">${unrealMyr >= 0 ? '+' : ''}RM ${Math.round(unrealMyr).toLocaleString()} (${unrealPct >= 0 ? '+' : ''}${unrealPct.toFixed(1)}%)</div>
+        <div class="sm-kpi-sub">Total Cost Basis: RM ${Math.round(totalCost).toLocaleString()}</div>
+      </div>
+      <div class="sm-kpi-card">
+        <div class="sm-kpi-label">Projected Annual Net Div</div>
+        <div class="sm-kpi-val" style="color:var(--green);">RM ${Math.round(totalAnnDivMyr).toLocaleString()}/yr</div>
+        <div class="sm-kpi-sub">~RM ${Math.round(totalAnnDivMyr / 12).toLocaleString()}/mo &middot; Yield-on-Cost: <strong>${yocPct.toFixed(2)}%</strong></div>
+      </div>
+      <div class="sm-kpi-card">
+        <div class="sm-kpi-label">MY RM 100k Div Tax Status</div>
+        <div class="sm-kpi-val" style="color:${totalMyDivMyr > 100000 ? 'var(--amber)' : 'var(--green)'};">${totalMyDivMyr > 100000 ? '2% Excess Applies' : '100% Tax-Exempt'}</div>
+        <div class="sm-kpi-sub">RM ${Math.round(totalMyDivMyr).toLocaleString()} / RM 100,000 exempt threshold</div>
+      </div>
+    `;
+
+    // 2. Holdings Table
+    const rowsHtml = (state.reports || []).map(r => {
+      const h = pfState.holdings[r.id] || { shares: 0, avgCost: 0 };
+      const sh = Number(h.shares) || 0;
+      const ac = Number(h.avgCost) || 0;
+      const spot = Number(r.market_snapshot.spot_price) || 0;
+      const fx = r.meta.currency === 'USD' ? 4.1763 : 1.0;
+      const mkt = sh * spot * fx;
+      const cost = sh * ac * fx;
+      const pnl = mkt - cost;
+      const pnlPct = cost > 0 ? (pnl / cost) * 100 : 0;
+      const wt = pos.usingHoldings && totalMkt > 0 ? (mkt / totalMkt) * 100 : 0;
+      const dps = Number(r.market_snapshot.dps_annual) || 0;
+      const annDiv = sh * dps * fx * (r.meta.currency === 'USD' ? 0.70 : 1.0);
+      const yoc = ac > 0 ? ((dps * (r.meta.currency === 'USD' ? 0.70 : 1.0)) / ac) * 100 : 0;
+      const vTone = r.valuation_5model.verdict_tone === 'green' ? 'badge-green' : (r.valuation_5model.verdict_tone === 'red' ? 'badge-red' : 'badge-amber');
+      const curSym = r.meta.currency === 'USD' ? '$' : 'RM ';
+      return `
+        <tr>
+          <td>
+            <strong style="cursor:pointer;color:var(--navy);" data-pf-open="${escapeHtml(r.id)}">${escapeHtml(r.meta.ticker)}</strong>
+            <div style="font-size:11px;color:var(--muted);">${escapeHtml(r.meta.company_name)}</div>
+          </td>
+          <td style="text-align:right;font-weight:700;">${curSym}${spot.toFixed(2)}</td>
+          <td style="text-align:right;"><input type="number" min="0" step="100" class="pf-input-num" data-pf-shares="${escapeHtml(r.id)}" value="${sh || ''}" placeholder="0" aria-label="Shares for ${escapeHtml(r.meta.ticker)}" /></td>
+          <td style="text-align:right;"><input type="number" min="0" step="0.01" class="pf-input-num" data-pf-cost="${escapeHtml(r.id)}" value="${ac || ''}" placeholder="${spot.toFixed(2)}" aria-label="Average cost for ${escapeHtml(r.meta.ticker)}" /></td>
+          <td style="text-align:right;font-weight:700;">RM ${Math.round(mkt).toLocaleString()}</td>
+          <td style="text-align:right;">${wt > 0 ? wt.toFixed(1) + '%' : '—'}</td>
+          <td style="text-align:right;color:${pnl >= 0 ? 'var(--green)' : 'var(--red)'};font-weight:700;">${sh > 0 && ac > 0 ? ((pnl >= 0 ? '+' : '') + pnlPct.toFixed(1) + '%') : '—'}</td>
+          <td style="text-align:right;">${sh > 0 ? (yoc.toFixed(2) + '% (RM ' + Math.round(annDiv).toLocaleString() + ')') : '—'}</td>
+          <td><span class="badge ${vTone}">${escapeHtml(r.valuation_5model.verdict)}</span></td>
+        </tr>
+      `;
+    }).join('');
+
+    holdEl.innerHTML = `
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Counter</th>
+            <th style="text-align:right;">Spot</th>
+            <th style="text-align:right;">Shares Held</th>
+            <th style="text-align:right;">Avg Cost</th>
+            <th style="text-align:right;">Value (MYR)</th>
+            <th style="text-align:right;">Weight</th>
+            <th style="text-align:right;">P&amp;L %</th>
+            <th style="text-align:right;">YoC (Net Div)</th>
+            <th>SSR Verdict</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    `;
+
+    // 3. Sector Concentration
+    const secMap = {};
+    pos.items.forEach(it => {
+      if (it.mktMyr <= 0) return;
+      const b = getSectorBucket(it.r);
+      if (!secMap[b.name]) secMap[b.name] = { name: b.name, color: b.color, myr: 0, count: 0 };
+      secMap[b.name].myr += it.mktMyr;
+      secMap[b.name].count += 1;
+    });
+    const secList = Object.values(secMap).sort((a, b) => b.myr - a.myr);
+    const maxSec = secList.length ? secList[0] : null;
+    const maxSecPct = (maxSec && totalMkt > 0) ? (maxSec.myr / totalMkt) * 100 : 0;
+
+    secEl.innerHTML = secList.map(s => {
+      const pct = totalMkt > 0 ? (s.myr / totalMkt) * 100 : 0;
+      const over = pct > 35;
+      return `
+        <div class="pf-sector-row">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+            <span><strong>${escapeHtml(s.name)}</strong> (${s.count})</span>
+            <span style="font-weight:700;color:${over ? 'var(--amber)' : 'var(--text)'};">${pct.toFixed(1)}% &middot; RM ${Math.round(s.myr).toLocaleString()}</span>
+          </div>
+          <div class="pf-sector-bar"><div class="pf-sector-fill" style="width:${Math.min(100, pct)}%;background:${over ? 'var(--amber)' : s.color};"></div></div>
+        </div>
+      `;
+    }).join('') + (maxSecPct > 35
+      ? `<div class="pf-alert-box"><strong>Concentration Guardrail Triggered:</strong> ${escapeHtml(maxSec.name)} represents <strong>${maxSecPct.toFixed(1)}%</strong> of active capital (above 35% cap). Consider balancing new tranches into Regulated Utilities (Tenaga), Consumer Retail (MRDIY), or Conglomerates (Sime Darby).</div>`
+      : `<div class="pf-alert-box ok"><strong>Balanced Sector Allocation:</strong> Top sector (${maxSec ? escapeHtml(maxSec.name) : '—'}) sits at <strong>${maxSecPct.toFixed(1)}%</strong>, safely within the 35% single-sector guardrail.</div>`
+    );
+
+    // 4. Macro Stress Test Calculation
+    const oprSteps = pfState.oprBps / 25; // e.g., -2 for -50bps
+    const fxDeltaPct = (pfState.fxRate - 4.18) / 4.18;
+    const mktShock = pfState.mktPct / 100;
+    let stressedTotal = 0;
+    let worst = null, best = null;
+
+    pos.items.forEach(it => {
+      if (it.mktMyr <= 0) return;
+      const b = getSectorBucket(it.r);
+      const beta = Number((it.r.macro_and_hurdle && it.r.macro_and_hurdle.beta_blume) || 0.85);
+      // Sector sensitivity to OPR (25bps step) + FX % move + beta-adjusted market shock
+      const impactPct = (oprSteps * b.oprSens * 0.25) + (fxDeltaPct * b.fxSens) + (mktShock * beta);
+      const stressedVal = it.mktMyr * (1 + impactPct);
+      stressedTotal += stressedVal;
+      const rec = { ticker: it.r.meta.ticker, pct: impactPct * 100 };
+      if (!worst || rec.pct < worst.pct) worst = rec;
+      if (!best || rec.pct > best.pct) best = rec;
+    });
+
+    const netDeltaMyr = stressedTotal - totalMkt;
+    const netDeltaPct = totalMkt > 0 ? (netDeltaMyr / totalMkt) * 100 : 0;
+    document.getElementById('pfOprLabel').textContent = (pfState.oprBps >= 0 ? '+' : '') + pfState.oprBps + ' bps (' + (2.75 + pfState.oprBps / 100).toFixed(2) + '%)';
+    document.getElementById('pfFxLabel').textContent = 'RM ' + pfState.fxRate.toFixed(2);
+    document.getElementById('pfMktLabel').textContent = (pfState.mktPct >= 0 ? '+' : '') + pfState.mktPct + '%';
+
+    stressEl.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+        <div class="sm-kpi-card" style="background:var(--surface-2);">
+          <div class="sm-kpi-label">Stressed Portfolio Value</div>
+          <div class="sm-kpi-val" style="color:${netDeltaMyr >= 0 ? 'var(--green)' : 'var(--red)'};">RM ${Math.round(stressedTotal).toLocaleString()}</div>
+          <div class="sm-kpi-sub">Net Shock: <strong>${netDeltaMyr >= 0 ? '+' : ''}RM ${Math.round(netDeltaMyr).toLocaleString()} (${netDeltaPct >= 0 ? '+' : ''}${netDeltaPct.toFixed(2)}%)</strong></div>
+        </div>
+        <div class="sm-kpi-card" style="background:var(--surface-2);">
+          <div class="sm-kpi-label">Shock Extremes</div>
+          <div class="sm-kpi-sub" style="margin-top:4px;">Most Resilient: <strong style="color:var(--green);">${best ? escapeHtml(best.ticker) + ' (' + (best.pct >= 0 ? '+' : '') + best.pct.toFixed(1) + '%)' : '—'}</strong></div>
+          <div class="sm-kpi-sub">Most Vulnerable: <strong style="color:var(--red);">${worst ? escapeHtml(worst.ticker) + ' (' + (worst.pct >= 0 ? '+' : '') + worst.pct.toFixed(1) + '%)' : '—'}</strong></div>
+        </div>
+      </div>
+    `;
+
+    // 5. 12-Month Dividend Cash-Flow Calendar & RM 100k Tax Guardrail
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const moTotals = new Array(12).fill(0);
+    pos.items.forEach(it => {
+      if (it.mktMyr <= 0) return;
+      const dps = Number(it.r.market_snapshot.dps_annual) || 0;
+      const annDiv = it.shares * dps * it.fx * (it.r.meta.currency === 'USD' ? 0.70 : 1.0);
+      const cad = DIV_CADENCE[it.r.id] || [{ m: 3, w: 0.5 }, { m: 9, w: 0.5 }];
+      cad.forEach(c => { moTotals[c.m] += annDiv * c.w; });
+    });
+
+    const maxMo = Math.max(1, ...moTotals);
+    if (divTotalBadge) divTotalBadge.textContent = 'RM ' + Math.round(totalAnnDivMyr).toLocaleString() + ' / yr';
+    divChartEl.innerHTML = moTotals.map((v, idx) => {
+      const hPct = Math.round((v / maxMo) * 100);
+      const isPeak = v >= maxMo * 0.75 && v > 0;
+      return `
+        <div class="pf-div-col" title="${months[idx]}: RM ${Math.round(v).toLocaleString()}">
+          <div class="pf-div-val">${v >= 100 ? ('RM ' + Math.round(v).toLocaleString()) : (v > 0 ? Math.round(v) : '')}</div>
+          <div class="pf-div-bar ${isPeak ? 'peak' : ''}" style="height:${Math.max(3, Math.round(hPct * 0.82))}%;"></div>
+          <div class="pf-div-mo">${months[idx]}</div>
+        </div>
+      `;
+    }).join('');
+
+    const taxPct = Math.min(100, (totalMyDivMyr / 100000) * 100);
+    const excessMyr = Math.max(0, totalMyDivMyr - 100000);
+    const estTax = excessMyr * 0.02;
+    const taxCls = totalMyDivMyr > 100000 ? 'over' : (totalMyDivMyr > 80000 ? 'warn' : '');
+    taxEl.innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">
+        <span>Malaysia Single-Tier Dividend Tax-Exempt Allowance (RM 100,000 / yr)</span>
+        <span>RM ${Math.round(totalMyDivMyr).toLocaleString()} (${taxPct.toFixed(1)}% Used)</span>
+      </div>
+      <div class="pf-tax-bar"><div class="pf-tax-fill ${taxCls}" style="width:${taxPct}%;"></div></div>
+      <div style="font-size:12px;color:var(--text-2);">
+        ${excessMyr > 0
+          ? `Estimated 2% Malaysia Dividend Tax on excess RM ${Math.round(excessMyr).toLocaleString()}: <strong style="color:var(--red);">RM ${Math.round(estTax).toLocaleString()}/yr</strong> (Net after-tax MYR dividends: RM ${Math.round(totalMyDivMyr - estTax).toLocaleString()}/yr).`
+          : `Remaining tax-free MYR dividend headroom: <strong style="color:var(--green);">RM ${Math.round(100000 - totalMyDivMyr).toLocaleString()}/yr</strong> (0% Malaysia dividend tax).`
+        }
+      </div>
+    `;
+  }
+
   function switchView(viewName) {
     state.activeView = viewName;
     document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
@@ -10241,6 +10777,7 @@
     if (viewName === 'reader') renderReader();
     else if (viewName === 'compare') renderCompareView();
     else if (viewName === 'smartmoney') renderSmartMoneyView();
+    else if (viewName === 'portfolio') renderPortfolioView();
     else if (viewName === 'upload') renderUploadView();
     else if (viewName === 'bridge') { renderBridgePreflight(); syncBridgePromptPreview(); }
     else renderWatchlist();
@@ -10253,6 +10790,7 @@
     renderBridgePreflight();
     if (state.activeView === 'compare') renderCompareView();
     if (state.activeView === 'smartmoney') renderSmartMoneyView();
+    if (state.activeView === 'portfolio') renderPortfolioView();
   }
 
   // Topbar Controls
@@ -10945,6 +11483,82 @@
         state.sim = { spot: Number(nr.market_snapshot.spot_price) || 0, fx: Number(nr.market_snapshot.usd_myr) || 4.1763 };
       }
       switchView('reader');
+    });
+  }
+
+
+  // Portfolio & Risk event listeners (v1.5.0)
+  loadHoldingsFromStorage();
+  const pfHoldingsEl = document.getElementById('pfHoldingsHost');
+  if (pfHoldingsEl) {
+    pfHoldingsEl.addEventListener('input', (e) => {
+      const shId = e.target.dataset.pfShares;
+      const cId = e.target.dataset.pfCost;
+      if (shId) {
+        if (!pfState.holdings[shId]) pfState.holdings[shId] = { shares: 0, avgCost: 0 };
+        pfState.holdings[shId].shares = Math.max(0, Number(e.target.value) || 0);
+        saveHoldingsToStorage();
+        renderPortfolioView();
+      } else if (cId) {
+        if (!pfState.holdings[cId]) pfState.holdings[cId] = { shares: 0, avgCost: 0 };
+        pfState.holdings[cId].avgCost = Math.max(0, Number(e.target.value) || 0);
+        saveHoldingsToStorage();
+        renderPortfolioView();
+      }
+    });
+    pfHoldingsEl.addEventListener('click', (e) => {
+      const openId = e.target.dataset.pfOpen;
+      if (!openId) return;
+      state.activeId = openId;
+      state.activeCycleIdx = 0;
+      state.activePart = 1;
+      const nr = getActiveReport();
+      if (nr && nr.market_snapshot) {
+        state.sim = { spot: Number(nr.market_snapshot.spot_price) || 0, fx: Number(nr.market_snapshot.usd_myr) || 4.1763 };
+      }
+      switchView('reader');
+    });
+  }
+  const btnPfDemo = document.getElementById('btnPfLoadDemo');
+  if (btnPfDemo) {
+    btnPfDemo.addEventListener('click', () => {
+      pfState.holdings = {
+        '5296_MRDIY': { shares: 15000, avgCost: 1.12 },
+        '4197_SIME': { shares: 8000, avgCost: 2.15 },
+        '1023_CIMB': { shares: 2500, avgCost: 7.10 },
+        '5819_HLBANK': { shares: 800, avgCost: 21.20 },
+        '5347_TENAGA': { shares: 1400, avgCost: 13.10 },
+        '1155_MAYBANK': { shares: 1500, avgCost: 10.10 },
+        '5183_PCHEM': { shares: 2500, avgCost: 3.75 }
+      };
+      saveHoldingsToStorage();
+      renderPortfolioView();
+      showToast('Loaded RM 100k sample portfolio (edit any share count or cost directly).', '');
+    });
+  }
+  const btnPfClear = document.getElementById('btnPfClear');
+  if (btnPfClear) {
+    btnPfClear.addEventListener('click', () => {
+      pfState.holdings = {};
+      saveHoldingsToStorage();
+      renderPortfolioView();
+      showToast('Cleared local holdings.', '');
+    });
+  }
+  const oprS = document.getElementById('pfOprSlider');
+  if (oprS) oprS.addEventListener('input', (e) => { pfState.oprBps = Number(e.target.value) || 0; renderPortfolioView(); });
+  const fxS = document.getElementById('pfFxSlider');
+  if (fxS) fxS.addEventListener('input', (e) => { pfState.fxRate = Number(e.target.value) || 4.18; renderPortfolioView(); });
+  const mktS = document.getElementById('pfMktSlider');
+  if (mktS) mktS.addEventListener('input', (e) => { pfState.mktPct = Number(e.target.value) || 0; renderPortfolioView(); });
+  const btnPfResetStress = document.getElementById('btnPfResetStress');
+  if (btnPfResetStress) {
+    btnPfResetStress.addEventListener('click', () => {
+      pfState.oprBps = 0; pfState.fxRate = 4.18; pfState.mktPct = 0;
+      if (oprS) oprS.value = '0';
+      if (fxS) fxS.value = '4.18';
+      if (mktS) mktS.value = '0';
+      renderPortfolioView();
     });
   }
 

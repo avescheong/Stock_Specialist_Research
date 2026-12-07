@@ -1,9 +1,9 @@
-# ANTIGRAVITY HANDOVER — SSR Sovereign Research Studio v1.4.9
+# ANTIGRAVITY HANDOVER — SSR Sovereign Research Studio v1.5.0
 
 - **Target GitHub Repo:** `https://github.com/avescheong/Stock_Specialist_Research.git`
-- **Branch:** `main` (GitHub Pages root serves `index.html`)
-- **Release Contents:**
-  - `index.html` & `SSR_Sovereign_Studio_v1.4.9_Offline.html` (445 KB, 13 audited counters, Graft-audited Smart Money Flow Tracker, 0 JS SEVERE, 0 MWG warnings)
-  - `data/ssr_portfolio_snapshot_v1.4.9.json` & `data/facts/*.json` (canonical structured baselines)
-  - `README.md`, `.gitignore`, `push_to_github.sh`, `push_to_github.bat`
-- **One-Command Deploy:** Run `./push_to_github.sh` (or `push_to_github.bat` on Windows). If `origin/main` already has prior commits, run `git pull --rebase origin main` before `git push -u origin main`.
+- **Branch:** `main` (GitHub Pages serves `index.html`)
+- **What's New in v1.5.0:**
+  - 6/6 Veto Pillar standardization across all 13 counters + FCF/Div Coverage rows + 11/11 Bursa counters `CANONICAL_SEALED`
+  - New **Portfolio & Risk** view tab: local-only My Holdings & Cost Basis tracker, Portfolio Macro Stress Test (OPR/FX/Market shocks), 35% Sector Concentration Guardrail, and 12-Month Dividend Calendar + Malaysia RM 100k Tax Gauge
+  - Comprehensive Personal Closed-Loop Self-Hosting `README.md`
+- **One-Command Deploy:** Run `./push_to_github.sh` (or `push_to_github.bat` on Windows).

@@ -1,37 +1,67 @@
-# SSR Sovereign Research Studio (`v1.4.9`)
+# SSR Sovereign Research Studio (`v1.5.0`)
+### Personal AI Stock Researcher — Closed-Loop Self-Hosting Architecture
 
-Institutional-grade, **100% offline-first** equity research GUI and **Smart Money Flow Tracker** covering **13 audited Bursa Malaysia & US Tech counters** under the HA-L5-CHL CAPM Hurdle methodology.
+**SSR Sovereign Research Studio** is a private, **100% offline-first, self-hosted personal equity research workstation** built for disciplined Bursa Malaysia and global equity investing. It replaces scattered spreadsheets, static PDFs, and ephemeral AI chats with a **closed-loop, auditable research system** where you own 100% of your data, valuation models, and private portfolio holdings.
 
-- **Live Web App (GitHub Pages):** `https://avescheong.github.io/Stock_Specialist_Research/` (served from `index.html`)
-- **Active Build:** `SSR_Sovereign_Studio_v1.4.9_Offline.html` (Zero CDN, Light + Dark Mode, Print A4 PDF, `0` JS errors, `CLS = 0`)
-- **Canonical Primary PDF Vault:** Stored in Google Drive (`Stock_Specialist_Research / Data Vault/`, 13 stock folders / 133 canonical files — heavy `.pdf` binaries are intentionally excluded from Git via `.gitignore`)
+- **Live Self-Hosted App (GitHub Pages):** `https://avescheong.github.io/Stock_Specialist_Research/` (served directly from `index.html`)
+- **Zero-Backend Privacy:** No external database, no third-party CDNs, no tracking, and no cloud login required. Your personal share counts and cost basis live strictly in your own browser (`localStorage`) and your own exported HTML file.
+- **Active Build:** `SSR_Sovereign_Studio_v1.5.0_Offline.html` (13 audited counters, **6/6 veto pillars across all 13 counters**, Light + Dark Mode, Print A4 PDF, `0` JS errors, `0` MWG warnings, `CLS = 0`).
 
-## Coverage Universe (As of 2026-12-07, USD/MYR 4.1763)
+---
+
+## The Closed-Loop Self-Hosting Concept
+
+Most investors lose their research trail across disconnected chat threads and broker PDFs. This system operates as a **3-Pillar Closed Loop**:
+
+1. **Canonical Primary Data Vault (Google Drive — `Data Vault/`):**
+   Every covered stock has a dedicated vault folder holding its official audited Annual Reports (`.pdf`), quarterly Bursa filings, and verified `*_Facts_*.json` baselines (13 stock folders / 133 canonical files). Heavy `.pdf` binaries stay in Google Drive (excluded from Git via `.gitignore`) so this GitHub repo stays ultra-fast (< 1 MB).
+2. **Deterministic AI Research Engine (`SSR Staff v1.7.0` + `HA-L5-CHL` Hurdle):**
+   Whenever you onboard a new ticker (`@SSR <ticker>`) or run a live market refresh, the AI research engine pulls live quotes/FX, cross-checks primary audited filings (`0.000%` Balance Sheet footing variance), runs a deterministic 5-model valuation against your CAPM hurdle (`MGS 10Y + Blume Beta × ERP + 300 bps`), and enforces strict ex-dividend & news-decay rules.
+3. **Self-Hosted Sovereign GUI (`index.html` on GitHub Pages + Local Offline HTML):**
+   Updated reports write directly back into the single-file Studio HTML (`SSR_Sovereign_Studio_v1.5.0_Offline.html`), which you publish to GitHub Pages or open offline on any laptop/phone. You can also export a self-contained snapshot via **Save HTML** or import delta updates anytime via **Update Data (Prompt Pack)**.
+
+---
+
+## Seven Built-In Decision Views
+
+1. **Watchlist Hub (13):** Actionable Buy/Hold/Trim KPIs, valuation range bars, MYR/Native currency lens, and instant search/filter/sort.
+2. **5-Part Compendium Reader:** Executive Thesis & SWOT, 5-Year Audited Financials (with FCF/Dividend Coverage & Debt Bridge), 5-Model Valuation + Interactive What-If Simulator, Smart Money & Technicals, and Phase 5 IVP Audit Trail.
+3. **Compare & Allocate (`Alpha Radar`):** Interactive Quality vs. Hurdle Alpha scatter plot paired with a live capital allocator.
+4. **Smart Money Flow (`EPF & Inst.`):** Auto-aggregated institutional cross-holdings roll-up for **EPF (KWSP)**, **PNB / ASNB**, **KWAP**, **Sovereign Anchors** (Khazanah, PETRONAS, HLFG), and **Foreign / 13F funds** with 100% stacked capital-footing bars and live Buying vs. Trimming filters.
+5. **Portfolio & Risk (`Stress & Divs` — NEW in v1.5.0):**
+   - **Private My Holdings & Cost Basis:** Track actual shares held, average cost, unrealized P&L, portfolio weights, and Yield-on-Cost locally.
+   - **Portfolio Macro Stress-Test Simulator:** Stress-test correlated portfolio impact from **BNM OPR shocks (`±75 bps`)**, **USD/MYR FX moves (`3.80–4.60`)**, and **Market Multiple shocks (`±20%`)**.
+   - **Sector Concentration Guardrail:** Automatic 35% single-sector cap warning (preventing unintentional over-concentration in Malaysian banks or US tech).
+   - **Forward 12-Month Dividend Calendar & RM 100k Tax Guardrail:** Jan–Dec projected MYR cash-flow bar chart + live tracking against Malaysia's **RM 100,000/yr 2% dividend tax threshold**.
+6. **Upload & Local Vault:** Drag-and-drop JSON or Markdown report ingestion with schema auto-adaptation.
+7. **Gemini Bridge & Offline Engine:** One-click prompt pack generator for rapid closed-loop refreshes.
+
+---
+
+## Audited Coverage Universe (As of 2026-12-07 | USD/MYR 4.1763)
 
 | Ticker | Company | Spot | Adj. FV | 12M ER | Alpha vs Hurdle | Net Yield | Verdict | Custody |
 |---|---|---:|---:|---:|---:|---:|---|---|
 | `5296.KL` | MR D.I.Y. Group (M) Berhad | RM 1.05 | RM 1.45 | +44.29% | +32.66 pp | 6.19% | **STRONG ACCUMULATE** | `CANONICAL_SEALED` |
-| `4197.KL` | Sime Darby Berhad | RM 2.06 | RM 2.48 | +27.18% | +15.34 pp | 6.80% | **STRONG ACCUMULATE** | `VERIFIED_LOCAL` |
+| `4197.KL` | Sime Darby Berhad | RM 2.06 | RM 2.48 | +27.18% | +15.34 pp | 6.80% | **STRONG ACCUMULATE** | `CANONICAL_SEALED` |
 | `1023.KL` | CIMB Group Holdings Berhad | RM 7.25 | RM 8.47 | +22.90% | +10.63 pp | 6.07% | **ACCUMULATE** | `CANONICAL_SEALED` |
 | `5819.KL` | Hong Leong Bank Berhad | RM 21.00 | RM 24.40 | +21.43% | +10.27 pp | 5.24% | **STRONG ACCUMULATE** | `CANONICAL_SEALED` |
 | `5347.KL` | Tenaga Nasional Berhad | RM 12.82 | RM 14.96 | +20.83% | +9.41 pp | 4.13% | **STRONG ACCUMULATE** | `CANONICAL_SEALED` |
-| `1066.KL` | RHB Bank Berhad | RM 7.42 | RM 8.46 | +20.75% | +9.03 pp | 6.74% | **ACCUMULATE** | `PRE-SEAL QA PASS (100% COMPLIANT)` |
+| `1066.KL` | RHB Bank Berhad | RM 7.42 | RM 8.46 | +20.75% | +9.03 pp | 6.74% | **ACCUMULATE** | `CANONICAL_SEALED` |
 | `1155.KL` | Malayan Banking Berhad (Maybank) | RM 10.22 | RM 11.20 | +15.85% | +4.59 pp | 6.26% | **ACCUMULATE** | `CANONICAL_SEALED` |
 | `NASDAQ:SPCX` | Space Exploration Technologies Corp. (SpaceX) | $132.01 | $152.37 | +15.42% | +0.61 pp | 0.00% | **HOLD (EVENT-CAPPED)** | `CUSTODY_PENDING` |
 | `5183.KL` | PETRONAS Chemicals Group Berhad | RM 3.56 | RM 3.93 | +13.20% | +0.26 pp | 2.81% | **ACCUMULATE** | `CANONICAL_SEALED` |
 | `NASDAQ:NVDA` | NVIDIA Corporation | $138.81 | $158.95 | +15.01% | -1.15 pp | 0.50% | **HOLD** | `CUSTODY_PENDING` |
 | `5285.KL` | SD Guthrie Berhad | RM 5.85 | RM 6.18 | +9.32% | -1.52 pp | 3.68% | **HOLD** | `CANONICAL_SEALED` |
 | `1295.KL` | Public Bank Berhad | RM 4.62 | RM 4.69 | +6.47% | -4.76 pp | 4.87% | **HOLD / WATCH** | `CANONICAL_SEALED` |
-| `5326.KL` | 99 Speed Mart Retail Holdings Berhad | RM 3.36 | RM 3.44 | +3.72% | -7.34 pp | 1.34% | **HOLD / WATCHLIST** | `VERIFIED_LOCAL` |
+| `5326.KL` | 99 Speed Mart Retail Holdings Berhad | RM 3.36 | RM 3.44 | +3.72% | -7.34 pp | 1.34% | **HOLD / WATCHLIST** | `CANONICAL_SEALED` |
 
-## Key Studio Views
+---
 
-1. **Watchlist Hub (13):** Live Buy/Hold/Trim KPIs, valuation range bars, search/filter/sort, and instant MYR/Native lens switching.
-2. **5-Part Compendium Reader:** Executive Summary, 5-Year Audited Financials & Debt Bridge, 5-Model Valuation & Interactive What-If Simulator, Smart Money & Technicals, and Phase 5 IVP Audit Trail.
-3. **Compare & Allocate (Alpha Radar):** Interactive Quality vs. Hurdle Alpha scatter plot + dynamic capital allocator.
-4. **Smart Money Flow (`EPF & Inst.`):** Cross-holdings roll-up for EPF (KWSP), PNB/ASNB, KWAP, Sovereign Anchors (Khazanah, PETRONAS, HLFG), and Foreign/13F funds with 100% stacked footing bars and live Buying vs. Trimming filters.
-5. **Upload & Local Vault + Gemini Bridge:** Drag-and-drop JSON/Markdown ingestion, self-contained HTML export, and closed-loop prompt pack sync.
+## Self-Hosting & 1-Click GitHub Publishing
 
-## Quick Publish to GitHub
+1. **Local / Offline Use:** Double-click `index.html` (or `SSR_Sovereign_Studio_v1.5.0_Offline.html`) in any modern browser — works 100% offline with zero dependencies.
+2. **Publish to Your GitHub Repo:** Run `./push_to_github.sh` (macOS/Linux/Git Bash) or `push_to_github.bat` (Windows) from this folder to commit and push to `https://github.com/avescheong/Stock_Specialist_Research.git`.
+3. **Enable GitHub Pages:** In GitHub **Settings → Pages**, choose **Deploy from a branch** → `main` → `/ (root)` to access your personal research desk anywhere at `https://avescheong.github.io/Stock_Specialist_Research/`.
 
-Run `./push_to_github.sh` (macOS/Linux/Git Bash) or double-click `push_to_github.bat` (Windows) from this folder to commit and push straight to `https://github.com/avescheong/Stock_Specialist_Research.git`.
+*Disclaimer: Personal investment research workspace built for educational and private decision-support use only; not licensed financial advice.*
