@@ -1,9 +1,9 @@
 {
   "schema": "ssr_live_prices.v1",
   "source": "GitHub Actions (yfinance free tier)",
-  "updated_utc": "2026-12-11 11:36 UTC",
-  "updated_myt": "2026-12-11 19:36 MYT",
-  "usd_myr": 4.1705,
+  "updated_utc": "2026-12-12 03:25 UTC",
+  "updated_myt": "2026-12-12 11:25 MYT",
+  "usd_myr": 4.1444,
   "fresh_count": 17,
   "counters": {
     "5296_MRDIY": {
@@ -14,14 +14,14 @@
     },
     "NASDAQ_NVDA": {
       "symbol": "NVDA",
-      "spot": 125.57,
-      "day_chg_pct": -5.46,
+      "spot": 127.53,
+      "day_chg_pct": 1.56,
       "status": "fresh"
     },
     "NASDAQ_SPCX": {
       "symbol": "SPCX",
-      "spot": 139.22,
-      "day_chg_pct": 0.9,
+      "spot": 144.76,
+      "day_chg_pct": 3.98,
       "status": "fresh"
     },
     "1155_MAYBANK": {
@@ -94,20 +94,20 @@
   "etfs": {
     "0828EA_GOLDETF": {
       "symbol": "0828EA.KL",
-      "spot": 4.7,
-      "day_chg_pct": -0.84,
+      "spot": 4.74,
+      "day_chg_pct": -1.04,
       "status": "fresh"
     },
     "US_GLD": {
       "symbol": "GLD",
-      "spot": 338.14,
-      "day_chg_pct": -4.13,
+      "spot": 340.79,
+      "day_chg_pct": 0.78,
       "status": "fresh"
     },
     "US_SLV": {
       "symbol": "SLV",
-      "spot": 39.27,
-      "day_chg_pct": -7.62,
+      "spot": 39.32,
+      "day_chg_pct": 0.13,
       "status": "fresh"
     }
   }
