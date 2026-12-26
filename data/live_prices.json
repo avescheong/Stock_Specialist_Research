@@ -1,9 +1,9 @@
 {
   "schema": "ssr_live_prices.v1",
   "source": "GitHub Actions (yfinance free tier)",
-  "updated_utc": "2026-12-25 17:15 UTC",
-  "updated_myt": "2026-12-26 01:15 MYT",
-  "usd_myr": 4.1565,
+  "updated_utc": "2026-12-26 02:22 UTC",
+  "updated_myt": "2026-12-26 10:22 MYT",
+  "usd_myr": 4.1671,
   "fresh_count": 17,
   "counters": {
     "5296_MRDIY": {
