@@ -1,9 +1,9 @@
 {
   "schema": "ssr_live_prices.v1",
   "source": "GitHub Actions (yfinance free tier)",
-  "updated_utc": "2027-01-01 02:45 UTC",
-  "updated_myt": "2027-01-01 10:45 MYT",
-  "usd_myr": 4.1692,
+  "updated_utc": "2027-01-01 18:15 UTC",
+  "updated_myt": "2027-01-02 02:15 MYT",
+  "usd_myr": 4.177,
   "fresh_count": 17,
   "counters": {
     "5296_MRDIY": {
@@ -95,7 +95,7 @@
     "0828EA_GOLDETF": {
       "symbol": "0828EA.KL",
       "spot": 4.57,
-      "day_chg_pct": -1.51,
+      "day_chg_pct": 0.0,
       "status": "fresh"
     },
     "US_GLD": {
