@@ -1,93 +1,93 @@
 {
   "schema": "ssr_live_prices.v1",
   "source": "GitHub Actions (yfinance free tier)",
-  "updated_utc": "2026-12-31 17:56 UTC",
-  "updated_myt": "2027-01-01 01:56 MYT",
-  "usd_myr": 4.177,
+  "updated_utc": "2027-01-01 02:45 UTC",
+  "updated_myt": "2027-01-01 10:45 MYT",
+  "usd_myr": 4.1692,
   "fresh_count": 17,
   "counters": {
     "5296_MRDIY": {
       "symbol": "5296.KL",
       "spot": 1.11,
-      "day_chg_pct": 1.83,
+      "day_chg_pct": 0.0,
       "status": "fresh"
     },
     "NASDAQ_NVDA": {
       "symbol": "NVDA",
-      "spot": 134.2499,
-      "day_chg_pct": -1.77,
+      "spot": 134.85,
+      "day_chg_pct": -1.33,
       "status": "fresh"
     },
     "NASDAQ_SPCX": {
       "symbol": "SPCX",
-      "spot": 149.7499,
-      "day_chg_pct": -0.83,
+      "spot": 152.34,
+      "day_chg_pct": 0.89,
       "status": "fresh"
     },
     "1155_MAYBANK": {
       "symbol": "1155.KL",
-      "spot": 10.26,
-      "day_chg_pct": -0.58,
+      "spot": 10.46,
+      "day_chg_pct": 1.95,
       "status": "fresh"
     },
     "1023_CIMB": {
       "symbol": "1023.KL",
-      "spot": 7.75,
-      "day_chg_pct": 1.84,
+      "spot": 7.8,
+      "day_chg_pct": 0.65,
       "status": "fresh"
     },
     "5285_SDGUTHRIE": {
       "symbol": "5285.KL",
-      "spot": 5.91,
-      "day_chg_pct": 0.34,
+      "spot": 6.02,
+      "day_chg_pct": 1.86,
       "status": "fresh"
     },
     "1066_RHBBANK": {
       "symbol": "1066.KL",
-      "spot": 7.6,
-      "day_chg_pct": 1.33,
+      "spot": 7.49,
+      "day_chg_pct": -1.45,
       "status": "fresh"
     },
     "1295_PBBANK": {
       "symbol": "1295.KL",
-      "spot": 4.62,
-      "day_chg_pct": 0.22,
+      "spot": 4.67,
+      "day_chg_pct": 1.08,
       "status": "fresh"
     },
     "4197_SIME": {
       "symbol": "4197.KL",
-      "spot": 2.22,
-      "day_chg_pct": 0.45,
+      "spot": 2.26,
+      "day_chg_pct": 1.8,
       "status": "fresh"
     },
     "5326_99SMART": {
       "symbol": "5326.KL",
-      "spot": 3.19,
-      "day_chg_pct": -1.24,
+      "spot": 3.25,
+      "day_chg_pct": 1.88,
       "status": "fresh"
     },
     "5183_PCHEM": {
       "symbol": "5183.KL",
-      "spot": 3.63,
-      "day_chg_pct": -2.68,
+      "spot": 3.7,
+      "day_chg_pct": 1.93,
       "status": "fresh"
     },
     "5819_HLBANK": {
       "symbol": "5819.KL",
-      "spot": 21.26,
-      "day_chg_pct": 1.72,
+      "spot": 21.46,
+      "day_chg_pct": 0.94,
       "status": "fresh"
     },
     "5347_TENAGA": {
       "symbol": "5347.KL",
-      "spot": 12.68,
-      "day_chg_pct": 1.12,
+      "spot": 12.94,
+      "day_chg_pct": 2.05,
       "status": "fresh"
     },
     "5238_AAGB": {
       "symbol": "5238.KL",
-      "spot": 0.475,
-      "day_chg_pct": 4.4,
+      "spot": 0.46,
+      "day_chg_pct": -3.16,
       "status": "fresh"
     }
   },
@@ -100,14 +100,14 @@
     },
     "US_GLD": {
       "symbol": "GLD",
-      "spot": 326.97,
-      "day_chg_pct": 1.47,
+      "spot": 326.88,
+      "day_chg_pct": 1.44,
       "status": "fresh"
     },
     "US_SLV": {
       "symbol": "SLV",
-      "spot": 38.07,
-      "day_chg_pct": 4.53,
+      "spot": 38.03,
+      "day_chg_pct": 4.42,
       "status": "fresh"
     }
   }
